@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module One: Reveal Your Patterns | Foundations of Self</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #faf5ee; font-family: 'Lato', sans-serif; color: #4a3728; min-height: 100vh; padding: 0 0 72px; line-height: 1.75; }
+
+    .top-bar { padding: 26px 26px 0; display: flex; align-items: center; justify-content: space-between; max-width: 760px; margin: 0 auto; }
+    .brand { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; }
+    .brand a { color: inherit; text-decoration: none; }
+    .saved { font-size: 11px; color: #9a7d6e; font-style: italic; opacity: 0; transition: opacity .3s; }
+    .saved.show { opacity: 1; }
+
+    /* HERO */
+    .hero { position: relative; overflow: hidden; border-radius: 0 0 32px 32px; margin-bottom: 48px; }
+    .hero-img { width: 100%; height: 420px; object-fit: cover; display: block; filter: brightness(.55); }
+    .hero-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 28px; text-align: center; }
+    .section-tag { font-size: 9px; letter-spacing: 5px; text-transform: uppercase; color: #e8d4b8; display: block; margin-bottom: 16px; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 6vw, 3rem); color: #fff; line-height: 1.2; font-weight: 400; margin-bottom: 20px; }
+    .hero-quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(.9rem, 2.5vw, 1.1rem); color: #e8d4b8; max-width: 540px; line-height: 1.65; }
+
+    /* TOOLBAR */
+    .toolbar { text-align: center; margin: 0 auto 44px; }
+    .btn-soft { background: transparent; border: 1.5px solid #e8d9c4; color: #9a7d6e; border-radius: 50px; padding: 9px 20px; font-size: 13px; font-family: 'Lato', sans-serif; cursor: pointer; transition: all .2s; margin: 0 4px; }
+    .btn-soft:hover { border-color: #c4967a; color: #5c2318; }
+
+    /* CONTENT SECTIONS */
+    .content { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+
+    /* TEACHING BLOCKS */
+    .teaching { margin-bottom: 48px; }
+    .teach-label { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: #c4967a; margin-bottom: 10px; }
+    .teach-title { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 4vw, 2rem); color: #5c2318; font-weight: 400; line-height: 1.3; margin-bottom: 18px; }
+    .teach-body { font-size: .97rem; color: #4a3728; line-height: 1.85; }
+    .teach-body p { margin-bottom: 16px; }
+    .teach-body p:last-child { margin-bottom: 0; }
+    .teach-img { width: 100%; border-radius: 20px; margin-top: 28px; display: block; }
+    .teach-pull { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.08rem; color: #5c2318; border-left: 3px solid #c4967a; padding: 12px 18px; margin: 24px 0; background: #f9f3eb; border-radius: 0 12px 12px 0; line-height: 1.65; }
+
+    /* PATTERN CARDS */
+    .pattern-intro { margin-bottom: 24px; font-size: .97rem; color: #4a3728; line-height: 1.85; }
+    .pattern-cards { display: flex; flex-direction: column; gap: 14px; margin-top: 24px; }
+    .pattern-card { background: #fff; border-radius: 18px; padding: 22px 24px; box-shadow: 0 3px 20px rgba(92,35,24,.07); }
+    .pattern-num { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 4px; }
+    .pattern-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: #5c2318; font-weight: 400; margin-bottom: 2px; }
+    .pattern-tag { font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; color: #c4967a; margin-bottom: 12px; }
+    .pattern-desc { font-size: .9rem; color: #6b5144; line-height: 1.75; }
+    .pattern-desc p { margin-bottom: 8px; }
+    .pattern-desc p:last-child { margin-bottom: 0; }
+
+    .divider { width: 40px; height: 1px; background: #c4967a; margin: 44px auto; opacity: .35; }
+
+    /* TASK CARDS */
+    .task-intro { font-size: .97rem; color: #4a3728; line-height: 1.85; margin-bottom: 24px; }
+    .action-cards { display: flex; flex-direction: column; gap: 12px; }
+    .action-card { background: #fff; border-radius: 18px; padding: 20px 22px; box-shadow: 0 3px 20px rgba(92,35,24,.07); display: flex; gap: 16px; align-items: flex-start; }
+    .action-num { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #c4967a; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: .9rem; color: #c4967a; }
+    .action-body { flex: 1; }
+    .action-label { font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; margin-bottom: 4px; }
+    .action-desc { font-size: .86rem; color: #9a7d6e; font-style: italic; margin-bottom: 10px; }
+    .action-link { display: inline-block; font-size: .86rem; color: #9a7d6e; text-decoration: none; border: 1px solid #e8d9c4; border-radius: 30px; padding: 6px 16px; transition: all .2s; }
+    .action-link:hover { color: #5c2318; border-color: #c4967a; }
+
+    /* JOURNAL SECTIONS */
+    .journal-section { margin-bottom: 32px; }
+    .s-head { margin-bottom: 16px; }
+    .s-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #5c2318; font-weight: 400; }
+    .s-sub { font-size: .9rem; color: #9a7d6e; font-style: italic; margin-top: 3px; }
+    .card { background: #fff; border-radius: 22px; padding: 28px 26px; box-shadow: 0 4px 32px rgba(92,35,24,.07); }
+    .pull { background: #f9f3eb; border-left: 3px solid #c4967a; border-radius: 0 12px 12px 0; padding: 14px 18px; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; color: #5c2318; margin-bottom: 22px; }
+    .prompt { margin-bottom: 22px; }
+    .prompt:last-child { margin-bottom: 0; }
+    .q { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.02rem; color: #5c2318; line-height: 1.6; margin-bottom: 10px; }
+    .q::before { content: '\2726  '; color: #c4967a; font-style: normal; font-size: .8rem; }
+
+    textarea { width: 100%; background: #fdfaf6; border: 1px solid #e8d9c4; border-radius: 12px; padding: 13px 15px; font-family: 'Lato', sans-serif; font-size: .96rem; color: #4a3728; resize: vertical; min-height: 92px; line-height: 1.7; outline: none; transition: border-color .2s; }
+    textarea:focus { border-color: #c4967a; }
+    textarea::placeholder { color: #c9b8a6; font-style: italic; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip { background: #f9f3eb; border: 1px solid #e8d9c4; border-radius: 30px; padding: 6px 14px; font-size: .9rem; color: #6b5144; cursor: pointer; transition: all .18s; user-select: none; }
+    .chip:hover { border-color: #c4967a; }
+    .chip.on { background: #c4967a; border-color: #c4967a; color: #fff; }
+
+    /* CLOSING */
+    .closing-card { background: linear-gradient(135deg, #f6ede1, #faf5ee); border: 1px solid #e8d9c4; border-radius: 22px; padding: 36px 30px; text-align: center; }
+    .closing-card p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; line-height: 1.95; color: #5c2318; }
+    .sign { color: #c4967a; display: block; margin-top: 14px; }
+    .nav-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+    .link-btn { font-size: 13px; color: #9a7d6e; text-decoration: none; border: 1px solid #e8d9c4; border-radius: 30px; padding: 8px 18px; transition: all .2s; }
+    .link-btn:hover { color: #5c2318; border-color: #c4967a; }
+
+    @media (max-width: 600px) {
+      .hero-img { height: 300px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar, .top-bar .saved, .nav-links, .action-link { display: none; }
+      .card, .pattern-card, .action-card { box-shadow: none; border: 1px solid #e8d9c4; }
+      textarea { border: 1px solid #ccc; background: #fff; min-height: 120px; }
+      .hero { border-radius: 0; }
+      .hero-img { height: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span class="brand"><a href="/my-workbook">My Workbook</a></span>
+    <span class="saved" id="saved">saved</span>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <img class="hero-img" src="/melissa-meditation.jpg" alt="Module One">
+    <div class="hero-overlay">
+      <span class="section-tag">Foundations of Self &middot; Module One</span>
+      <h1>Reveal Your Patterns</h1>
+      <p class="hero-quote">"What you repeat is not who you are. It is what you learned to do to feel safe. See it with love, and it begins to loosen its hold."</p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn-soft" onclick="window.print()">Print or save a copy</button>
+    <button class="btn-soft" onclick="clearAll()">Clear my entries</button>
+  </div>
+
+  <div class="content">
+
+    <!-- TEACHING 1 -->
+    <div class="teaching">
+      <div class="teach-label">The Foundation</div>
+      <div class="teach-title">We Can't Change What We Can't See</div>
+      <div class="teach-body">
+        <p>Most of us don't even realise the foundation we're built on. It was formed unconsciously through adaptation, protection and survival, long before we had language for what we were feeling.</p>
+        <p>Our earliest adaptations weren't choices. They were responses to the family nervous system we grew inside of. We learned how to belong, how to stay connected, how to remain safe. And in doing so, those adaptations slowly became our identity. A personality we created to cope, standing in front of the self that lives beneath it.</p>
+        <p>Not because we were unaware or unwilling to see them. But because our survival once depended on not seeing them clearly.</p>
+        <p>This is where Foundations of Self begins. I see beneath your patterns, the behaviours you repeat, to the beliefs (the personal lie) they were built on. Before we can rewire anything, we have to be able to see it.</p>
+      </div>
+    </div>
+
+    <!-- TEACHING 2 -->
+    <div class="teaching">
+      <div class="teach-label">Why Change Feels Hard</div>
+      <div class="teach-title">When Growth Triggers the Nervous System</div>
+      <div class="teach-body">
+        <p>What many people don't realise is that growth can trigger a very specific kind of guilt. Not logical guilt, but nervous system guilt. Separating from family patterns can feel like betrayal, abandonment, disloyalty or danger. So even when we know something isn't aligned anymore, our body pulls us back into what feels familiar.</p>
+        <p>Familiarity becomes mistaken for love. Repetition becomes mistaken for safety. And the nervous system receives a quiet payoff: I belong, I'm still connected, I'm safe. Even if it costs us ourselves.</p>
+        <p>This is why we repeat patterns we consciously want to leave. Not because we are weak, but because we are unconsciously loyal. Loyal to the version of us that kept the peace, loyal to the role that maintained connection, loyal to adaptations that once protected us.</p>
+        <div class="teach-pull">Until we can see this clearly, we remain caught in a painful loop: "I know better, so why can't I change?"</div>
+      </div>
+      <img class="teach-img" src="/melissa-meditate.jpg" alt="">
+    </div>
+
+    <!-- TEACHING 3 -->
+    <div class="teaching">
+      <div class="teach-label">How Real Change Happens</div>
+      <div class="teach-title">The Shift Happens Through Capacity</div>
+      <div class="teach-body">
+        <p>Real change does not happen through force. It happens through capacity. The capacity to stay present, to witness what shaped us, to see clearly without collapsing, dissociating or abandoning ourselves.</p>
+        <p>This is nervous system work. Not just calming, not just coping, but revealing the unconscious programs that quietly run our lives so they no longer have to. When we can see what shaped us, we are no longer trapped inside it. And that is where real change begins.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- THE 5 PATTERNS -->
+    <div class="teaching">
+      <div class="teach-label">Your Starting Point</div>
+      <div class="teach-title">The 5 Survival Patterns That Quietly Run Your Life</div>
+      <div class="pattern-intro">
+        <p>When we grow up inside a family system, our nervous system learns what is required to stay safe and connected. Sometimes that means performing, sometimes controlling, sometimes avoiding, sometimes abandoning ourselves.</p>
+        <p>Over time these adaptations become automatic, shaping how we love, how we communicate, how we respond to stress and how we see ourselves.</p>
+        <p>Below are five common survival patterns that quietly shape many people's lives. You may recognise one, or you may see yourself in several.</p>
+      </div>
+      <div class="pattern-cards">
+        <div class="pattern-card">
+          <div class="pattern-num">Pattern 1</div>
+          <div class="pattern-name">The People Pleaser</div>
+          <div class="pattern-tag">Safety Through Approval</div>
+          <div class="pattern-desc">
+            <p>The people pleaser learned that harmony and connection were maintained by keeping others happy, so the nervous system becomes highly attuned to the emotions and needs of others. You may notice yourself saying yes when you want to say no, avoiding conflict, or feeling responsible for other people's emotions.</p>
+            <p>While this pattern can create deep empathy and care for others, it often leads to self-abandonment.</p>
+          </div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-num">Pattern 2</div>
+          <div class="pattern-name">The Over-Explainer</div>
+          <div class="pattern-tag">Safety Through Justification</div>
+          <div class="pattern-desc">
+            <p>The over-explainer often develops in environments where choices, feelings or boundaries were questioned or misunderstood. The nervous system learns to stay safe by explaining everything. You may notice yourself over-explaining decisions, feeling anxious about being misunderstood, or talking more when you feel uncomfortable.</p>
+            <p>Beneath this pattern is often a deep desire to feel seen and understood.</p>
+          </div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-num">Pattern 3</div>
+          <div class="pattern-name">The High Achiever</div>
+          <div class="pattern-tag">Safety Through Performance</div>
+          <div class="pattern-desc">
+            <p>The high achiever learned that recognition and approval came through achievement, so the nervous system becomes wired toward productivity, success and striving. You may notice yourself struggling to rest without guilt, tying your worth to productivity, or feeling like nothing is ever enough.</p>
+            <p>While this pattern can create incredible drive, it can also lead to exhaustion and disconnection from your true self.</p>
+          </div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-num">Pattern 4</div>
+          <div class="pattern-name">The Over-Functioner</div>
+          <div class="pattern-tag">Safety Through Control</div>
+          <div class="pattern-desc">
+            <p>The over-functioner often learned early in life that stability required them to take responsibility, so control became the nervous system's way of reducing uncertainty. You may notice yourself taking responsibility for everything, struggling to ask for help, or carrying more than your fair share.</p>
+            <p>This pattern can create strength and leadership, but often at the cost of internal pressure and burnout.</p>
+          </div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-num">Pattern 5</div>
+          <div class="pattern-name">The Over-Giver</div>
+          <div class="pattern-tag">Safety Through Self-Abandonment</div>
+          <div class="pattern-desc">
+            <p>The over-giver learned that love and connection came through giving and supporting others, so their own needs slowly moved into the background. You may notice yourself giving more than you receive, feeling uncomfortable receiving support, or staying in situations where you feel depleted.</p>
+            <p>This pattern often looks generous on the surface, but healing requires learning to reconnect with your own needs and voice.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- TASK -->
+    <div class="journal-section">
+      <div class="s-head">
+        <div class="s-title">Before You Journal</div>
+        <div class="s-sub">Two things to do first. Come back here when you are ready.</div>
+      </div>
+      <p class="task-intro">The purpose of this task is to move this from something you understand intellectually into something you can actually see operating in your own life. Let your body settle before your mind starts explaining.</p>
+      <div class="action-cards">
+        <div class="action-card">
+          <div class="action-num">1</div>
+          <div class="action-body">
+            <div class="action-label">Take the quiz</div>
+            <div class="action-desc">Find out which pattern, or patterns, run loudest in you right now.</div>
+            <a class="action-link" href="/quiz" target="_blank">Take the Survival Pattern Quiz</a>
+          </div>
+        </div>
+        <div class="action-card">
+          <div class="action-num">2</div>
+          <div class="action-body">
+            <div class="action-label">Listen first</div>
+            <div class="action-desc">The Reveal Your Patterns meditation, about 9 minutes. Let your body arrive before your pen does.</div>
+            <a class="action-link" href="/reveal-your-patterns" target="_blank">Listen to the meditation</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- JOURNAL 1: PATTERNS -->
+    <div class="journal-section">
+      <div class="s-head">
+        <div class="s-title">Your Patterns Are Behaviours</div>
+        <div class="s-sub">You cannot always see a belief. You can see a behaviour, because it repeats.</div>
+      </div>
+      <div class="card">
+        <p class="q" style="margin-bottom:12px;">Read the list below. Tap the ones that feel true for you right now.</p>
+        <div class="chips" id="chips">
+          <span class="chip">overgiving</span>
+          <span class="chip">people pleasing</span>
+          <span class="chip">overfunctioning</span>
+          <span class="chip">overexplaining</span>
+          <span class="chip">going quiet</span>
+          <span class="chip">achieving and never landing</span>
+          <span class="chip">staying busy</span>
+          <span class="chip">controlling the outcome</span>
+          <span class="chip">rescuing everyone</span>
+          <span class="chip">saying yes when I mean no</span>
+        </div>
+        <div class="prompt">
+          <p class="q">Add your own if something else comes up for you.</p>
+          <textarea id="q_own_pattern" placeholder="Something else I notice in myself..."></textarea>
+        </div>
+        <div class="prompt">
+          <p class="q">The one that feels loudest this week is...</p>
+          <textarea id="q_loudest" placeholder="The loudest one is..."></textarea>
+        </div>
+        <div class="prompt">
+          <p class="q">The last time I caught myself doing it, what was happening around me, and what was I feeling?</p>
+          <textarea id="q_lasttime" placeholder="It was when..."></textarea>
+        </div>
+        <div class="prompt">
+          <p class="q">Where does it sit in my body? Describe the sensation. How old does it feel?</p>
+          <textarea id="q_body_sense" placeholder="I notice it in my..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- JOURNAL 2: BELIEF -->
+    <div class="journal-section">
+      <div class="s-head">
+        <div class="s-title">Underneath the Behaviour Is a Belief</div>
+        <div class="s-sub">Your personal lie. Formed young, before you had words for it.</div>
+      </div>
+      <div class="card">
+        <div class="prompt">
+          <p class="q">If I stopped doing this thing, what am I afraid would happen?</p>
+          <textarea id="q_afraid" placeholder="I am afraid that..."></textarea>
+        </div>
+        <div class="prompt">
+          <p class="q">Whose voice, or whose life, does that fear echo? Where might I have first learned it?</p>
+          <textarea id="q_echo" placeholder="It sounds like..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- JOURNAL 3: SAFETY -->
+    <div class="journal-section">
+      <div class="s-head">
+        <div class="s-title">Safety Is Familiar, Not Comfortable</div>
+        <div class="s-sub">Your body is not choosing happiness. It is choosing what it knows.</div>
+      </div>
+      <div class="card">
+        <div class="pull">The known can hurt and still feel safer than the unknown.</div>
+        <div class="prompt">
+          <p class="q">What is the payoff of staying exactly as I am? What do I not have to feel, risk or receive?</p>
+          <textarea id="q_payoff" placeholder="If I stay as I am, I do not have to..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- JOURNAL 4: RECEIVING -->
+    <div class="journal-section">
+      <div class="s-head">
+        <div class="s-title">Receiving Is a Worthiness Thing</div>
+        <div class="s-sub">Most of us are not blocked from receiving. We simply do not yet believe we are allowed.</div>
+      </div>
+      <div class="card">
+        <div class="prompt">
+          <p class="q">Finish this sentence a few times, honestly. I would let myself receive this if...</p>
+          <textarea id="q_receive_if" placeholder="I would let myself receive this if..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- JOURNAL 5: LOVING RETURN -->
+    <div class="journal-section">
+      <div class="s-head">
+        <div class="s-title">The Loving Return</div>
+        <div class="s-sub">When you catch the pattern, this is the practice.</div>
+      </div>
+      <div class="card">
+        <div class="pull">Notice the behaviour. Feel it in your body. Hear the story starting in your mind. Then come home to yourself, gently.<br><br>It is okay. I know this does not feel safe. You can create this time. We are safe.</div>
+        <div class="prompt">
+          <p class="q">Write the words you most need to hear from yourself when the old pattern rises.</p>
+          <textarea id="q_loving_return" placeholder="What I need to hear is..." style="min-height:130px;"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- HEARTFELT REFLECTIONS -->
+    <div class="journal-section">
+      <div class="s-head">
+        <div class="s-title">Heartfelt Reflections</div>
+        <div class="s-sub">Take your time with these. There is no right answer.</div>
+      </div>
+      <div class="card">
+        <div class="prompt">
+          <p class="q">Which of the five patterns felt most familiar to you, and where do you see it showing up right now?</p>
+          <textarea id="q_ref1" placeholder="The pattern that felt most familiar..."></textarea>
+        </div>
+        <div class="prompt">
+          <p class="q">What do you think this pattern was once protecting you from?</p>
+          <textarea id="q_ref2" placeholder="I think it was protecting me from..."></textarea>
+        </div>
+        <div class="prompt">
+          <p class="q">What intention can you set as you move into Module Two, becoming the observer of your mind?</p>
+          <textarea id="q_ref3" placeholder="As I move into Module Two, I intend to..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- CLOSING -->
+    <div class="closing-card">
+      <p>
+        As we close this module, I want you to honour your own courage for looking this closely at yourself. Seeing a pattern is not the same as being stuck in it. It is the first step out.<br><br>
+        For the first time, you get to choose you, moment by moment, breath by breath. That choosing is not selfishness. It is finally coming home to yourself.<br><br>
+        Every pattern you have just named was once wisdom. It kept you safe. Now you get to choose whether it still needs to run the show.
+        <span class="sign">Big love Melissa x</span>
+      </p>
+      <div class="nav-links">
+        <a class="link-btn" href="/my-workbook">Back to My Workbook</a>
+        <a class="link-btn" href="/week1-observer">On to Module Two</a>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <script>
+    var KEY = 'fos_m1_';
+    var savedEl = document.getElementById('saved');
+    var saveTimer;
+
+    function flashSaved() {
+      savedEl.classList.add('show');
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(function () { savedEl.classList.remove('show'); }, 1200);
+    }
+
+    var areas = document.querySelectorAll('textarea');
+    areas.forEach(function (t) {
+      try { var v = localStorage.getItem(KEY + t.id); if (v !== null) t.value = v; } catch (e) {}
+      t.addEventListener('input', function () {
+        try { localStorage.setItem(KEY + t.id, t.value); } catch (e) {}
+        flashSaved();
+      });
+    });
+
+    var chipWrap = document.getElementById('chips');
+    var chosen = {};
+    try { chosen = JSON.parse(localStorage.getItem(KEY + 'chips') || '{}'); } catch (e) { chosen = {}; }
+    Array.prototype.forEach.call(chipWrap.children, function (c) {
+      if (chosen[c.textContent]) c.classList.add('on');
+      c.addEventListener('click', function () {
+        c.classList.toggle('on');
+        chosen[c.textContent] = c.classList.contains('on');
+        try { localStorage.setItem(KEY + 'chips', JSON.stringify(chosen)); } catch (e) {}
+        flashSaved();
+      });
+    });
+
+    function clearAll() {
+      if (!confirm('Clear everything you have written here? This will not affect any other page.')) return;
+      areas.forEach(function (t) { t.value = ''; try { localStorage.removeItem(KEY + t.id); } catch (e) {} });
+      Array.prototype.forEach.call(chipWrap.children, function (c) { c.classList.remove('on'); });
+      try { localStorage.removeItem(KEY + 'chips'); } catch (e) {}
+      chosen = {};
+    }
+  </script>
+</body>
+</html>
