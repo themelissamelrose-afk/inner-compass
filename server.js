@@ -135,7 +135,7 @@ const PUBLIC_ROUTES = new Set([
   '/sacred-presence-meditation', '/shame-work',
   '/beneath-the-pattern', '/reflect', '/reset', '/reset-audio', '/workshop',
   '/survival-pattern-quiz',
-  '/my-workbook', '/module-one', '/module-two', '/module-three', '/sacred-six-breath', '/awakened-breath',
+  '/my-workbook', '/module-one', '/module-two', '/module-three', '/module-four', '/sacred-six-breath', '/awakened-breath',
 ]);
 const PUBLIC_API_PREFIXES = ['/api/login', '/api/register', '/api/webinar-register', '/api/subscribe', '/api/webhook', '/api/activate', '/api/admin', '/api/quiz-register'];
 
@@ -911,6 +911,9 @@ app.get('/module-three', (req, res) => {
 });
 app.get('/awakened-breath', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'awakened-breath.html'));
+});
+app.get('/module-four', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'module-four.html'));
 });
 app.get('/full-moon-aries', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'full-moon-aries.html'));
