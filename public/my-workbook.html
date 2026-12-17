@@ -39,8 +39,13 @@
     .mod-desc { font-size: .88rem; color: #9a7d6e; font-style: italic; margin-bottom: 12px; }
 
     .mod-links { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
-    .mod-link { font-size: .82rem; color: #9a7d6e; text-decoration: none; border: 1px solid #e8d9c4; border-radius: 30px; padding: 5px 13px; transition: all .2s; }
+    .mod-link { font-size: .82rem; color: #9a7d6e; text-decoration: none; border: 1px solid #e8d9c4; border-radius: 30px; padding: 5px 13px; transition: all .2s; display: inline-flex; align-items: center; gap: 6px; }
     .mod-link:hover { color: #5c2318; border-color: #c4967a; }
+    .mod-link[data-type="meditation"] { border-color: #d4b8e0; }
+    .mod-link[data-type="breathwork"] { border-color: #a8c8d8; }
+    .mod-link[data-type="quiz"] { border-color: #c4967a; }
+    .mod-link[data-type="process"] { border-color: #b8c8a8; }
+    .mod-link[data-type="journal"] { background: #fdf8f3; font-weight: 700; color: #5c2318; border-color: #c4967a; }
 
     .tick-btn { background: transparent; border: 1.5px solid #e8d9c4; border-radius: 50px; padding: 5px 16px; font-size: .82rem; color: #9a7d6e; font-family: 'Lato', sans-serif; cursor: pointer; transition: all .2s; }
     .tick-btn:hover { border-color: #c4967a; color: #5c2318; }
@@ -108,16 +113,20 @@
       {
         num: 1, title: 'Reveal Your Patterns',
         desc: 'See the behaviour. Feel what is beneath it.',
-        links: [{ label: 'Module One', href: '/module-one' }],
+        links: [
+          { label: 'Workbook', href: '/module-one', type: 'journal' },
+          { label: 'Quiz: Find Your Pattern', href: '/quiz', type: 'quiz' },
+          { label: 'Meditation: Reveal Your Patterns', href: '/reveal-your-patterns', type: 'meditation' }
+        ],
         key: 'fos_workbook_m1'
       },
       {
         num: 2, title: 'Become the Observer of Your Mind',
         desc: 'Step back from the story and witness yourself with curiosity.',
         links: [
-          { label: 'Observer Journal', href: '/week1-observer' },
-          { label: 'Become the Observer', href: '/become-observer' },
-          { label: 'Heart Awakening', href: '/heart-awakening' }
+          { label: 'Workbook', href: '/week1-observer', type: 'journal' },
+          { label: 'Process: Become the Observer', href: '/become-observer', type: 'process' },
+          { label: 'Meditation: Heart Awakening', href: '/heart-awakening', type: 'meditation' }
         ],
         key: 'fos_workbook_m2'
       },
@@ -125,9 +134,9 @@
         num: 3, title: 'Uncover Your Personal Lie',
         desc: 'Find the belief that has been running the whole show.',
         links: [
-          { label: 'Personal Lie Journal', href: '/week2-personal-lie' },
-          { label: 'Personal Lie', href: '/personal-lie' },
-          { label: 'Centred Breath', href: '/centred-breath' }
+          { label: 'Workbook', href: '/week2-personal-lie', type: 'journal' },
+          { label: 'Process: Personal Lie', href: '/personal-lie', type: 'process' },
+          { label: 'Breathwork: Centred Breath', href: '/centred-breath', type: 'breathwork' }
         ],
         key: 'fos_workbook_m3'
       },
@@ -135,9 +144,9 @@
         num: 4, title: 'Reconnect to Your Body',
         desc: 'Come home to the place where it all lives.',
         links: [
-          { label: 'Body Map', href: '/week3-body-map' },
-          { label: 'Body Awareness', href: '/body-awareness' },
-          { label: 'Grounding Breath', href: '/grounding-breath' }
+          { label: 'Workbook', href: '/week3-body-map', type: 'journal' },
+          { label: 'Process: Body Awareness', href: '/body-awareness', type: 'process' },
+          { label: 'Breathwork: Grounding Breath', href: '/grounding-breath', type: 'breathwork' }
         ],
         key: 'fos_workbook_m4'
       },
@@ -145,8 +154,8 @@
         num: 5, title: 'Reset Your Nervous System',
         desc: 'Teach the body it is safe right now.',
         links: [
-          { label: 'Nervous System Journal', href: '/week4-nervous-system' },
-          { label: 'Nervous System', href: '/nervous-system' }
+          { label: 'Workbook', href: '/week4-nervous-system', type: 'journal' },
+          { label: 'Process: Nervous System Check-in', href: '/nervous-system', type: 'process' }
         ],
         key: 'fos_workbook_m5'
       },
@@ -154,9 +163,9 @@
         num: 6, title: 'Shift from Blame to Self-Responsibility',
         desc: 'Reclaim your power by owning your part in your own story.',
         links: [
-          { label: 'Flip It Journal', href: '/week5-flip-it' },
-          { label: 'Blame Observation', href: '/blame-observation' },
-          { label: 'Return to Presence', href: '/return-to-presence' }
+          { label: 'Workbook', href: '/week5-flip-it', type: 'journal' },
+          { label: 'Process: Blame Observation', href: '/blame-observation', type: 'process' },
+          { label: 'Meditation: Return to Presence', href: '/return-to-presence', type: 'meditation' }
         ],
         key: 'fos_workbook_m6'
       },
@@ -164,8 +173,8 @@
         num: 7, title: 'Leave Shame Behind',
         desc: 'Release the weight you were never meant to carry.',
         links: [
-          { label: 'Shame Journal', href: '/week6-shame' },
-          { label: 'Shame Work', href: '/shame-work' }
+          { label: 'Workbook', href: '/week6-shame', type: 'journal' },
+          { label: 'Process: Shame Work', href: '/shame-work', type: 'process' }
         ],
         key: 'fos_workbook_m7'
       },
@@ -173,10 +182,10 @@
         num: 8, title: 'Reprogram and Expand',
         desc: 'Rewire the story and open to everything that is coming.',
         links: [
-          { label: 'Gratitude Activation', href: '/gratitude-activation' },
-          { label: 'Future Self Journal', href: '/future-self-journal' },
-          { label: 'Rewiring Practice', href: '/rewiring-22x11' },
-          { label: 'Receiving Breath', href: '/receiving-breath' }
+          { label: 'Process: Gratitude Activation', href: '/gratitude-activation', type: 'process' },
+          { label: 'Journal: Future Self', href: '/future-self-journal', type: 'journal' },
+          { label: 'Process: Rewiring 22x11', href: '/rewiring-22x11', type: 'process' },
+          { label: 'Breathwork: Receiving Breath', href: '/receiving-breath', type: 'breathwork' }
         ],
         key: 'fos_workbook_m8'
       }
@@ -224,7 +233,7 @@
       MODULES.forEach(function (m) {
         var done = isDone(m.key);
         var linksHtml = m.links.map(function (l) {
-          return '<a class="mod-link" href="' + l.href + '">' + l.label + '</a>';
+          return '<a class="mod-link" href="' + l.href + '" data-type="' + (l.type||'') + '">' + l.label + '</a>';
         }).join('');
         var card = document.createElement('div');
         card.className = 'mod-card' + (done ? ' done' : '');
