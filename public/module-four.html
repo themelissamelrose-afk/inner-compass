@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module Four: Reconnecting to Your Body | Foundations of Self</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf5ee;
+    --burgundy: #5c2318;
+    --rose: #c4967a;
+    --brown: #4a3728;
+    --muted: #9a7d6e;
+    --light-rose: #f0e4d8;
+    --warm-white: #fdf9f4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--brown); line-height: 1.8; }
+
+  /* NAV */
+  .top-nav { background: var(--warm-white); border-bottom: 1px solid var(--light-rose); padding: 14px 24px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 100; }
+  .top-nav a { color: var(--muted); text-decoration: none; font-size: 13px; letter-spacing: 0.5px; }
+  .top-nav a:hover { color: var(--rose); }
+  .top-nav span { color: var(--light-rose); }
+
+  /* HERO */
+  .hero { position: relative; overflow: hidden; }
+  .hero img { width: 100%; max-height: 520px; object-fit: cover; display: block; }
+  .hero-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(74,55,40,0.6)); padding: 40px 48px 36px; }
+  .hero-eyebrow { font-family: 'Lato', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.75); margin-bottom: 8px; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); color: #fff; line-height: 1.15; }
+
+  /* CONTAINERS */
+  .container { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 52px 0; border-bottom: 1px solid var(--light-rose); }
+  .section:last-child { border-bottom: none; }
+
+  /* QUOTE */
+  .opening-quote { background: var(--burgundy); color: #fff; padding: 52px 48px; text-align: center; }
+  .opening-quote blockquote { font-family: 'Playfair Display', serif; font-size: clamp(1.2rem, 3vw, 1.65rem); font-style: italic; line-height: 1.6; max-width: 640px; margin: 0 auto 16px; }
+  .opening-quote cite { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.7; font-style: normal; }
+
+  /* SECTION HEADERS */
+  .section-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--rose); margin-bottom: 10px; }
+  h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 3.5vw, 2.1rem); color: var(--burgundy); margin-bottom: 20px; line-height: 1.3; }
+  h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--burgundy); margin-bottom: 14px; }
+  p { margin-bottom: 16px; font-size: 15.5px; color: var(--brown); }
+  p:last-child { margin-bottom: 0; }
+
+  /* DIVIDER IMAGE */
+  .divider-img { width: 100%; display: block; margin: 0; }
+
+  /* CHIPS */
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .chip { background: var(--light-rose); color: var(--brown); border: 1.5px solid transparent; padding: 8px 16px; border-radius: 50px; font-size: 14px; cursor: pointer; transition: all 0.2s; user-select: none; }
+  .chip:hover { border-color: var(--rose); }
+  .chip.selected { background: var(--rose); color: #fff; border-color: var(--rose); }
+
+  /* JOURNAL BLOCKS */
+  .journal-block { background: var(--warm-white); border-left: 3px solid var(--rose); padding: 24px 28px; border-radius: 0 12px 12px 0; margin: 20px 0; }
+  .journal-block label { display: block; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.05rem; color: var(--burgundy); margin-bottom: 10px; }
+  .journal-block textarea { width: 100%; min-height: 90px; border: 1px solid #e8d5c4; border-radius: 8px; padding: 12px 14px; font-family: 'Lato', sans-serif; font-size: 14.5px; color: var(--brown); background: #fff; resize: vertical; outline: none; transition: border-color 0.2s; }
+  .journal-block textarea:focus { border-color: var(--rose); }
+  .autosave-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; letter-spacing: 0.3px; }
+
+  /* TEACHING CARDS */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 20px; }
+  .teaching-card { background: var(--warm-white); border: 1px solid var(--light-rose); border-radius: 12px; padding: 22px; }
+  .teaching-card .icon { font-size: 1.5rem; margin-bottom: 10px; }
+  .teaching-card h4 { font-family: 'Playfair Display', serif; color: var(--burgundy); font-size: 1rem; margin-bottom: 8px; }
+  .teaching-card p { font-size: 14px; margin: 0; }
+
+  /* TABLE */
+  .styled-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14.5px; }
+  .styled-table th { background: var(--burgundy); color: #fff; padding: 12px 16px; text-align: left; font-weight: 600; letter-spacing: 0.5px; font-size: 13px; }
+  .styled-table td { padding: 12px 16px; border-bottom: 1px solid var(--light-rose); vertical-align: top; }
+  .styled-table tr:last-child td { border-bottom: none; }
+  .styled-table tr:nth-child(even) td { background: var(--warm-white); }
+  .styled-table td:first-child { font-weight: 600; color: var(--burgundy); min-width: 140px; }
+
+  /* BODY MAP */
+  .body-map-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 20px; }
+  @media (max-width: 600px) { .body-map-wrap { grid-template-columns: 1fr; } }
+  .body-map-panel { background: var(--warm-white); border: 1px solid var(--light-rose); border-radius: 14px; padding: 24px; text-align: center; }
+  .body-map-panel h4 { font-family: 'Playfair Display', serif; color: var(--burgundy); margin-bottom: 16px; }
+  .body-map-panel svg { max-width: 160px; cursor: crosshair; }
+  .dot { cursor: pointer; }
+  .body-map-note { width: 100%; border: 1px solid #e8d5c4; border-radius: 8px; padding: 10px 12px; font-family: 'Lato', sans-serif; font-size: 13.5px; color: var(--brown); background: #fff; resize: vertical; min-height: 70px; margin-top: 12px; outline: none; }
+  .body-map-note:focus { border-color: var(--rose); }
+  .map-legend { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+
+  /* SOMATIC PRACTICES */
+  .practice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 20px; }
+  .practice-item { background: var(--warm-white); border: 1px solid var(--light-rose); border-radius: 10px; padding: 18px; }
+  .practice-item .area { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--rose); margin-bottom: 6px; }
+  .practice-item p { font-size: 13.5px; margin: 0; line-height: 1.6; }
+
+  /* ACTION CARDS */
+  .action-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 24px; }
+  .action-card { border-radius: 12px; padding: 20px 22px; text-decoration: none; display: block; transition: transform 0.2s, box-shadow 0.2s; }
+  .action-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(92,35,24,0.1); }
+  .action-card .tag { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 8px; font-weight: 700; }
+  .action-card .title { font-family: 'Playfair Display', serif; font-size: 1.05rem; line-height: 1.3; }
+  .action-card.breathwork { background: #e8f4f0; }
+  .action-card.breathwork .tag { color: #2a7a5a; }
+  .action-card.breathwork .title { color: #1a4a3a; }
+  .action-card.process { background: #f0e8f4; }
+  .action-card.process .tag { color: #5a2a7a; }
+  .action-card.process .title { color: #3a1a4a; }
+  .action-card.workbook { background: var(--light-rose); }
+  .action-card.workbook .tag { color: var(--burgundy); }
+  .action-card.workbook .title { color: var(--burgundy); }
+
+  /* GROUNDING BREATH */
+  .breath-stages { display: flex; flex-direction: column; gap: 0; margin: 20px 0; counter-reset: stage; }
+  .breath-stage { display: flex; align-items: flex-start; gap: 18px; padding: 18px 20px; border-left: 2px solid var(--light-rose); position: relative; }
+  .breath-stage::before { content: counter(stage); counter-increment: stage; min-width: 32px; height: 32px; background: var(--rose); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+  .breath-stage:first-child { border-top-left-radius: 4px; }
+  .breath-stage:last-child { border-bottom-left-radius: 4px; }
+  .breath-stage h4 { font-family: 'Playfair Display', serif; color: var(--burgundy); font-size: 1rem; margin-bottom: 4px; }
+  .breath-stage p { font-size: 14px; margin: 0; }
+
+  /* EXPANSION TASK */
+  .day-tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .day-tab { padding: 8px 18px; border: 1.5px solid var(--light-rose); border-radius: 50px; background: transparent; color: var(--muted); font-family: 'Lato', sans-serif; font-size: 13.5px; cursor: pointer; transition: all 0.2s; }
+  .day-tab.active { background: var(--burgundy); color: #fff; border-color: var(--burgundy); }
+  .day-panel { display: none; }
+  .day-panel.active { display: block; }
+
+  /* PROGRESS */
+  .progress-bar { background: var(--light-rose); border-radius: 50px; height: 6px; margin: 12px 0 20px; }
+  .progress-fill { background: var(--rose); height: 6px; border-radius: 50px; transition: width 0.4s; }
+
+  /* CLOSING */
+  .closing-section { background: var(--burgundy); color: #fff; padding: 56px 48px; text-align: center; }
+  .closing-section h2 { color: #fff; margin-bottom: 16px; }
+  .closing-section p { color: rgba(255,255,255,0.8); max-width: 540px; margin: 0 auto 32px; }
+  .closing-nav { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 13px 28px; border-radius: 50px; font-family: 'Lato', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.5px; text-decoration: none; transition: all 0.2s; }
+  .btn-light { background: #fff; color: var(--burgundy); }
+  .btn-light:hover { background: var(--light-rose); }
+  .btn-outline { border: 2px solid rgba(255,255,255,0.5); color: #fff; }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+  /* PRINT */
+  .print-btn { display: inline-flex; align-items: center; gap: 7px; background: transparent; border: 1.5px solid var(--light-rose); color: var(--muted); padding: 8px 18px; border-radius: 50px; font-size: 13px; cursor: pointer; font-family: 'Lato', sans-serif; transition: all 0.2s; }
+  .print-btn:hover { border-color: var(--rose); color: var(--rose); }
+  .print-actions { display: flex; justify-content: flex-end; padding: 16px 24px; }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box { background: linear-gradient(135deg, #fdf0e8, #f5e4d4); border-left: 4px solid var(--rose); border-radius: 0 12px 12px 0; padding: 22px 24px; margin: 20px 0; }
+  .highlight-box p { margin: 0; font-style: italic; color: var(--burgundy); font-size: 15px; }
+
+  /* MIND VS BODY */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+  @media (max-width: 540px) { .two-col { grid-template-columns: 1fr; } }
+  .two-col-panel { border-radius: 12px; padding: 22px; }
+  .two-col-panel.mind { background: #f0eaf8; }
+  .two-col-panel.body { background: #e8f4f0; }
+  .two-col-panel h4 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 14px; }
+  .two-col-panel.mind h4 { color: #4a2a7a; }
+  .two-col-panel.body h4 { color: #2a5a4a; }
+  .two-col-panel ul { padding-left: 18px; font-size: 14px; line-height: 2; }
+
+  /* SAFE BODY CHECK */
+  .safe-check { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 16px; }
+  .safe-check .check-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--warm-white); border: 1.5px solid transparent; border-radius: 8px; cursor: pointer; transition: all 0.2s; font-size: 14px; }
+  .safe-check .check-item:hover { border-color: var(--rose); }
+  .safe-check .check-item.selected { background: var(--light-rose); border-color: var(--rose); }
+  .safe-check .check-item input { accent-color: var(--rose); width: 16px; height: 16px; }
+
+  @media (max-width: 600px) {
+    .hero-overlay { padding: 24px 20px; }
+    .opening-quote { padding: 36px 24px; }
+    .closing-section { padding: 40px 24px; }
+  }
+  @media print {
+    .top-nav, .print-actions, .print-btn { display: none; }
+    .section { page-break-inside: avoid; }
+    textarea { border: 1px solid #ccc; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <a href="/my-workbook">My Workbook</a>
+  <span>/</span>
+  <a href="#">Module Four</a>
+</nav>
+
+<div class="print-actions">
+  <button class="print-btn" onclick="window.print()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    Print Workbook
+  </button>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <img src="/body-reconnection-cover.png" alt="Module Four: Body Reconnection Workbook Cover">
+  <div class="hero-overlay">
+    <div class="hero-eyebrow">Foundations of Self</div>
+    <h1>Module Four: Reconnecting to Your Body</h1>
+  </div>
+</div>
+
+<!-- OPENING QUOTE -->
+<div class="opening-quote">
+  <blockquote>"The body always remembers what the mind tries to forget. Reconnection is not about fixing, it's about feeling safe enough to come home."</blockquote>
+  <cite>Melissa Melrose</cite>
+</div>
+
+<!-- PROGRESS -->
+<div class="container" style="padding-top:24px;">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+    <span style="font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;">Module Progress</span>
+    <span style="font-size:12px;color:var(--rose);font-weight:700;" id="progress-pct">0%</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+</div>
+
+<!-- WHY RECONNECTING MATTERS -->
+<div class="container">
+  <div class="section">
+    <div class="section-label">The Foundation</div>
+    <h2>Why Reconnecting to the Body Matters</h2>
+    <p>For many of us, we have learned to live from the neck up. The mind becomes the commander and the body is left behind, navigating life through thinking, analysing, planning and doing, but rarely arriving in the present moment of physical experience.</p>
+    <p>When we disconnect from the body, we also disconnect from our deepest intelligence. The body holds wisdom the mind cannot access. It stores our experiences, our unprocessed emotions and our unspoken truths. It speaks to us through sensation, discomfort, tension, ease and flow.</p>
+    <p>Reconnecting to your body is not about fixing anything. It is about rebuilding trust. It is about learning to listen to the signals your body has been sending all along, and finally feeling safe enough to be present within your own skin.</p>
+
+    <div class="highlight-box">
+      <p>"Your body is not a machine to manage. It is a living, feeling, communicating partner in your life. When you learn to listen, everything shifts."</p>
+    </div>
+
+    <div class="card-grid" style="margin-top:28px;">
+      <div class="teaching-card">
+        <div class="icon">🧠</div>
+        <h4>Living "From the Neck Up"</h4>
+        <p>Overthinking, intellectualising feelings, difficulty knowing what you feel in your body. The mind takes over when the body feels unsafe.</p>
+      </div>
+      <div class="teaching-card">
+        <div class="icon">🌿</div>
+        <h4>The Body Stores What the Mind Avoids</h4>
+        <p>Unprocessed emotions live in the body as tension, pain and illness. Somatic reconnection is a pathway to releasing what has been held.</p>
+      </div>
+      <div class="teaching-card">
+        <div class="icon">💫</div>
+        <h4>Safety is the Key</h4>
+        <p>The nervous system will only allow full embodiment when it feels safe. Gentle, compassionate practices rebuild that trust over time.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DO YOU FEEL SAFE -->
+<div class="container">
+  <div class="section">
+    <div class="section-label">Honest Check-In</div>
+    <h2>Do You Feel Safe in Your Body?</h2>
+    <p>Before we move into the practices of this module, let us pause for an honest, compassionate check-in. There is no right or wrong answer here. Many of us have spent years learning to feel unsafe in our bodies because of pain, trauma, illness, criticism or simply not being taught how to inhabit ourselves.</p>
+
+    <div class="journal-block">
+      <label>Right now, as you bring awareness to your body, what do you notice? Describe what it feels like to be in your body today.</label>
+      <textarea id="safe-body" placeholder="Take a breath and write whatever arises..."></textarea>
+      <div class="autosave-note">Autosaved as you write</div>
+    </div>
+
+    <p style="margin-top:24px;">Select any signs that feel familiar to you:</p>
+    <div class="chips" id="unsafe-chips">
+      <div class="chip" data-id="u1">Hypervigilance / always on alert</div>
+      <div class="chip" data-id="u2">Feeling numb or disconnected</div>
+      <div class="chip" data-id="u3">Difficulty sensing body signals</div>
+      <div class="chip" data-id="u4">Chronic muscle tension or pain</div>
+      <div class="chip" data-id="u5">Digestive issues</div>
+      <div class="chip" data-id="u6">Difficulty breathing deeply</div>
+      <div class="chip" data-id="u7">Living "from the neck up"</div>
+      <div class="chip" data-id="u8">Body feels foreign or against me</div>
+      <div class="chip" data-id="u9">Easily overwhelmed by sensation</div>
+      <div class="chip" data-id="u10">Trouble being present in my body</div>
+    </div>
+
+    <div class="journal-block" style="margin-top:20px;">
+      <label>What has caused you to feel unsafe in your body? (Include what your body has been through, what has been said about it, or what you have experienced.)</label>
+      <textarea id="unsafe-cause" placeholder="Write with compassion for yourself..."></textarea>
+      <div class="autosave-note">Autosaved as you write</div>
+    </div>
+  </div>
+</div>
+
+<!-- BODY AS COMMUNICATOR -->
+<div class="container">
+  <div class="section">
+    <div class="section-label">Somatic Wisdom</div>
+    <h2>Your Body is a Powerful Communicator</h2>
+    <p>Your body speaks to you all day, every day. It sends signals through sensation, emotion, appetite, energy, posture and breath. The language of the body is not verbal, it is felt.</p>
+    <p>Science now understands that the body has its own intelligence. The gut is often called the "second brain" and contains over 100 million nerve cells. The heart generates the largest electromagnetic field in the body, one that can be measured several metres away. The fascia (connective tissue) holds memory and emotion throughout every system.</p>
+    <p>When we learn to decode the body's language, we gain access to a form of wisdom that is deeper than thought. The body does not lie. It reflects exactly what is true for us in any given moment.</p>
+
+    <div class="card-grid" style="margin-top:20px;">
+      <div class="teaching-card">
+        <div class="icon">💚</div>
+        <h4>The Gut Brain</h4>
+        <p>Over 100 million nerve cells in the gut. Your gut feeling is not metaphor, it is biology. Anxiety, fear and intuition all begin here.</p>
+      </div>
+      <div class="teaching-card">
+        <div class="icon">❤️</div>
+        <h4>The Heart's Intelligence</h4>
+        <p>The heart generates a field 60 times stronger than the brain. Heart coherence affects cognition, emotion regulation and cellular repair.</p>
+      </div>
+      <div class="teaching-card">
+        <div class="icon">🌊</div>
+        <h4>Fascia and Memory</h4>
+        <p>Connective tissue throughout the body holds emotional and physical memory. Somatic release works at this cellular level.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUESTIONS TO ASK -->
+<div class="container">
+  <div class="section">
+    <div class="section-label">Body Intelligence Practice</div>
+    <h2>Questions to Ask Your Body</h2>
+    <p>These questions shift you out of the analytical mind and into direct communication with your body. Sit quietly, place one hand on your heart or belly, take three slow breaths, and gently ask each question. Write whatever comes, even if it feels surprising or unexpected.</p>
+
+    <div class="journal-block">
+      <label>What are you trying to tell me right now?</label>
+      <textarea id="body-q1" placeholder="Let the answer come without editing it..."></textarea>
+      <div class="autosave-note">Autosaved as you write</div>
+    </div>
+    <div class="journal-block">
+      <label>What do you need from me today?</label>
+      <textarea id="body-q2" placeholder="Rest? Movement? Touch? Stillness? Nourishment?"></textarea>
+      <div class="autosave-note">Autosaved as you write</div>
+    </div>
+    <div class="journal-block">
+      <label>Where am I holding tension right now? What might that tension be protecting?</label>
+      <textarea id="body-q3" placeholder="Notice without trying to fix..."></textarea>
+      <div class="autosave-note">Autosaved as you write</div>
+    </div>
+    <div class="journal-block">
+      <label>What emotion is present in my body right now, and where do I feel it?</label>
+      <textarea id="body-q4" placeholder="Scan from head to toe and notice..."></textarea>
+      <div class="autosave-note">Autosaved as you write</div>
+    </div>
+    <div class="journal-block">
+      <label>What do you most need me to know?</label>
+      <textarea id="body-q5" placeholder="This one often surprises us..."></textarea>
+      <div class="autosave-note">Autosaved as you write</div>
+    </div>
+  </div>
+</div>
+
+<!-- REMINDERS IMAGE -->
+<img src="/body-reconnect-reminders.png" alt="Reconnect to Your Body Reminders" class="divider-img">
+
+<!-- BODY RECONNECT EXERCISE -->
+<div class="container">
+  <div class="section">
+    <div class="section-label">Embodiment Practice</div>
+    <h2>Body Reconnect Exercise</h2>
+    <p>This is a gentle body scan practice. Find a comfortable position, seated or lying down. Close your eyes if that feels safe. Take three deep breaths to arrive. Then slowly move your attention through your body from head to toe, noticing without judging.</p>
+
+    <div class="card-grid" style="margin-top:0;">
+      <div class="teaching-card">
+        <div class="icon">👆</div>
+        <h4>Step 1: Arrive</h4>
+        <p>Three slow breaths. Feel your body making contact with the seat or floor. You are here. You are present.</p>
+      </div>
+      <div class="teaching-card">
+        <div class="icon">🔍</div>
+        <h4>Step 2: Scan</h4>
+        <p>Move attention slowly from head to toe. Notice temperature, tension, ease, sensation. Do not try to change anything, just observe.</p>
+      </div>
+      <div class="teaching-card">
+        <div class="icon">📝</div>
+        <h4>Step 3: Record</h4>
+        <p>Write what you noticed. Where did you feel tension? Where did you feel ease? Any areas that felt numb or absent?</p>
+      </div>
+    </div>
+
+    <div class="journal-block" style="margin-top:24px;">
+      <label>What did you notice in your body scan? Where did you feel tension, ease, numbness or sensation?</label>
+      <textarea id="body-scan" placeholder="Note areas of your body and what you felt there..."></textarea>
+      <div class="autosave-note">Autosaved as you write</div>
+    </div>
+    <div class="journal-block">
+      <label>Was there any area of your body that felt difficult to connect with or that felt absent? What might that area be holding?</label>
+      <textarea id="body-absent" placeholder="Write with compassion, not analysis..."></textarea>
+      <div class="autosave-note">Autosaved as you write</div>
+    </div>
+  </div>
+</div>
+
+<!-- MIND VS BODY -->
+<div class="container">
+  <div class="section">
+    <div class="section-label">Awareness Practice</div>
+    <h2>Mind vs Body</h2>
+    <p>Most of us have been trained to understand ourselves through the mind. This module invites you to also understand yourself through the body. These are two very different ways of knowing.</p>
+
+    <div class="two-col">
+      <div class="two-col-panel mind">
+        <h4>The Mind's Language</h4>
+        <ul>
+          <li>Thoughts and analysis</li>
+          <li>Stories and interpretations</li>
+          <li>Past and future focus</li>
+          <li>Logic and reasoning</li>
+          <li>Planning and problem-solving</li>
+          <li>Judgement and comparison</li>
+        </ul>
+      </div>
+      <div class="two-col-panel body">
+        <h4>The Body's Language</h4>
+        <ul>
+          <li>Sensation and feeling</li>
+          <li>Direct experience</li>
+          <li>Present moment focus</li>
+          <li>Instinct and intuition</li>
+          <li>Contraction and expansion</li>
+          <li>Warmth, weight and breath</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="journal-block" style="margin-top:24px;">
+      <label>When you think about a current challenge in your life, what does your MIND say about it? Then, what does your BODY feel about it?</label>
+      <textarea id="mind-vs-body" placeholder="Mind says... Body feels..." style="min-height:110px;"></textarea>
+      <div class="autosave-note">Autosaved as you write</div>
+    </div>
+  </div>
+</div>
+
+<!-- BODY MAPS -->
+<div class="container">
+  <div class="section">
+    <div class="section-label">Mapping Exercise</div>
+    <h2>Your Body Maps</h2>
+    <p>Use these maps to track where you feel physical sensations and where emotions live in your body. Click on the body outline to place markers, or use the notes area to describe what you notice in each region.</p>
+
+    <div class="body-map-wrap">
+      <!-- Physical Map -->
+      <div class="body-map-panel">
+        <h4>Physical Body Map</h4>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Where do you feel physical sensations, tension, pain or ease?</p>
+        <svg id="physical-map" viewBox="0 0 120 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Head -->
+          <ellipse cx="60" cy="28" rx="20" ry="22" fill="#f0e4d8" stroke="#c4967a" stroke-width="1.5"/>
+          <!-- Neck -->
+          <rect x="53" y="49" width="14" height="14" rx="3" fill="#f0e4d8" stroke="#c4967a" stroke-width="1.5"/>
+          <!-- Torso -->
+          <rect x="34" y="62" width="52" height="70" rx="8" fill="#f0e4d8" stroke="#c4967a" stroke-width="1.5"/>
+          <!-- Left Arm -->
+          <rect x="14" y="62" width="20" height="68" rx="10" fill="#f0e4d8" stroke="#c4967a" stroke-width="1.5"/>
+          <!-- Right Arm -->
+          <rect x="86" y="62" width="20" height="68" rx="10" fill="#f0e4d8" stroke="#c4967a" stroke-width="1.5"/>
+          <!-- Hips -->
+          <rect x="32" y="130" width="56" height="30" rx="6" fill="#f0e4d8" stroke="#c4967a" stroke-width="1.5"/>
+          <!-- Left Leg -->
+          <rect x="34" y="158" width="22" height="82" rx="11" fill="#f0e4d8" stroke="#c4967a" stroke-width="1.5"/>
+          <!-- Right Leg -->
+          <rect x="64" y="158" width="22" height="82" rx="11" fill="#f0e4d8" stroke="#c4967a" stroke-width="1.5"/>
+          <!-- Left Foot -->
+          <ellipse cx="45" cy="244" rx="12" ry="7" fill="#f0e4d8" stroke="#c4967a" stroke-width="1.5"/>
+          <!-- Right Foot -->
+          <ellipse cx="75" cy="244" rx="12" ry="7" fill="#f0e4d8" stroke="#c4967a" stroke-width="1.5"/>
+          <!-- Dots group for clicks -->
+          <g id="physical-dots"></g>
+        </svg>
+        <div class="map-legend">Click the body to mark areas of tension, pain or sensation. Colour: red = tension, blue = numbness, green = ease.</div>
+        <textarea class="body-map-note" id="physical-map-notes" placeholder="Describe what you noticed in different areas of your body..."></textarea>
+      </div>
+
+      <!-- Emotional Map -->
+      <div class="body-map-panel">
+        <h4>Emotional Body Map</h4>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Where do emotions live in your body? Where do you feel them most?</p>
+        <svg id="emotional-map" viewBox="0 0 120 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Same body outline -->
+          <ellipse cx="60" cy="28" rx="20" ry="22" fill="#e8f4f0" stroke="#6aab8e" stroke-width="1.5"/>
+          <rect x="53" y="49" width="14" height="14" rx="3" fill="#e8f4f0" stroke="#6aab8e" stroke-width="1.5"/>
+          <rect x="34" y="62" width="52" height="70" rx="8" fill="#e8f4f0" stroke="#6aab8e" stroke-width="1.5"/>
+          <rect x="14" y="62" width="20" height="68" rx="10" fill="#e8f4f0" stroke="#6aab8e" stroke-width="1.5"/>
+          <rect x="86" y="62" width="20" height="68" rx="10" fill="#e8f4f0" stroke="#6aab8e" stroke-width="1.5"/>
+          <rect x="32" y="130" width="56" height="30" rx="6" fill="#e8f4f0" stroke="#6aab8e" stroke-width="1.5"/>
+          <rect x="34" y="158" width="22" height="82" rx="11" fill="#e8f4f0" stroke="#6aab8e" stroke-width="1.5"/>
+          <rect x="64" y="158" width="22" height="82" rx="11" fill="#e8f4f0" stroke="#6aab8e" stroke-width="1.5"/>
+          <ellipse cx="45" cy="244" rx="12" ry="7" fill="#e8f4f0" stroke="#6aab8e" stroke-width="1.5"/>
+          <ellipse cx="75" cy="244" rx="12" ry="7" fill="#e8f4f0" stroke="#6aab8e" stroke-width="1.5"/>
+          <g id="emotional-dots"></g>
+        </svg>
+        <div class="map-legend">Click to mark where emotions live. Colour: purple = grief/sadness, orange = anger, yellow = anxiety/fear, pink = love/joy.</div>
+        <textarea class="body-map-note" id="emotional-map-notes" placeholder="Where does grief live? Anxiety? Joy? Anger? Note what emotions sit where..."></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHERE WE STORE EMOTIONS -->
+<div class="container">
+  <div class="section">
+    <div class="section-label">Somatic Understanding</div>
+    <h2>Where We Store Unprocessed Emotions</h2>
+    <p>The body stores unprocessed emotion as physical sensation. Research in psychoneuroimmunology and somatic experiencing shows that specific body regions correspond to specific emotional patterns. This is not diagnosis, it is a map for curiosity.</p>
+
+    <table class="styled-table">
+      <thead>
+        <tr><th>Body Area</th><th>What May Be Stored Here</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Head / Migraines</td><td>Unexpressed anger, suppressed truth, mental overdrive and perfectionism</td></tr>
+        <tr><td>Throat / Neck</td><td>Things left unsaid, difficulty expressing your authentic truth, swallowed words</td></tr>
+        <tr><td>Heart / Chest</td><td>Grief, heartbreak, loneliness, suppressed love, loss and sorrow</td></tr>
+        <tr><td>Intestines / Gut</td><td>Fear, anxiety, worry, dread and unprocessed stress</td></tr>
+        <tr><td>Insomnia</td><td>Unresolved stress and emotional processing that happens at night</td></tr>
+        <tr><td>Lower Back</td><td>Financial stress, feeling unsupported, carrying burdens alone</td></tr>
+        <tr><td>Hips</td><td>Old grief, unprocessed emotional wounds, stored trauma and change resistance</td></tr>
+        <tr><td>Numbness / Dissociation</td><td>Protection from overwhelming feelings, shutdown as a survival response</td></tr>
+      </tbody>
+    </table>
+
+    <div class="journal-block" style="margin-top:24px;">
+      <label>Looking at this table, what resonates for you? Which body areas are speaking to you right now?</label>
+      <textarea id="store-emotions" placeholder="What emotions might your body be holding for you?"></textarea>
+      <div class="autosave-note">Autosaved as you write</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHERE WE FEEL EMOTIONS -->
+<div class="container">
+  <div class="section">
+    <div class="section-label">Emotion Mapping</div>
+    <h2>Where We Feel Unpleasant Emotions</h2>
+    <p>Different emotions create distinct physiological signatures in the body. Finnish researchers mapped where people around the world feel different emotions, finding remarkably consistent patterns across cultures.</p>
+
+    <table class="styled-table">
+      <thead>
+        <tr><th>Body Area</th><th>Emotions Felt Here</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Heart / Chest</td><td>Sadness, grief, love, joy and heartbreak. The heart responds first to relational emotion.</td></tr>
+        <tr><td>Stomach / Solar Plexus</td><td>Anxiety, fear, excitement and anticipation. The "gut feeling" of threat or opportunity.</td></tr>
+        <tr><td>Lungs / Upper Chest</td><td>Grief, overwhelm, despair and loss. We literally struggle to breathe when grief is present.</td></tr>
+        <tr><td>Kidneys / Lower Back</td><td>Fear at a primal, survival level. The fight-or-flight response begins here.</td></tr>
+        <tr><td>Liver / Right Side</td><td>Anger, frustration and resentment. Traditional Chinese medicine has known this for millennia.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SOMATIC PRACTICES -->
+<div class="container">
+  <div class="section">
+    <div class="section-label">Release Practices</div>
+    <h2>Somatic Practices to Release Stored Emotions</h2>
+    <p>These are gentle, evidence-based practices for releasing stored emotion from specific areas of the body. You do not need to know exactly what is stored. Simply bring kind attention to the area and move with intention.</p>
+
+    <div class="practice-grid">
+      <div class="practice-item">
+        <div class="area">Neck + Jaw</div>
+        <p>Slow neck rolls side to side. Gently open and close the jaw. Yawn exaggeratedly. These areas hold "swallowed" words.</p>
+      </div>
+      <div class="practice-item">
+        <div class="area">Shoulders</div>
+        <p>Slow shoulder rolls forward and back. Hold shoulders up to ears for 5 seconds, then release completely. Repeat 3 times.</p>
+      </div>
+      <div class="practice-item">
+        <div class="area">Hands</div>
+        <p>Squeeze hands into fists tightly for 5 seconds, then open and shake. This releases held tension in the hands and forearms.</p>
+      </div>
+      <div class="practice-item">
+        <div class="area">Chest + Heart</div>
+        <p>Place one hand on your heart. Breathe gently into your chest. Allow any emotion that arises without trying to stop it.</p>
+      </div>
+      <div class="practice-item">
+        <div class="area">Spine</div>
+        <p>Gentle spinal twists seated or lying down. Cat-cow movements on hands and knees. Forward fold with soft knees.</p>
+      </div>
+      <div class="practice-item">
+        <div class="area">Abdomen</div>
+        <p>Deep belly breathing, letting the belly fully expand on inhale. Gentle clockwise abdominal massage. This calms the gut brain.</p>
+      </div>
+      <div class="practice-item">
+        <div class="area">Full Body Scan</div>
+        <p>Lie down in savasana. Move attention slowly through every part of the body. Notice sensations without trying to change them.</p>
+      </div>
+      <div class="practice-item">
+        <div class="area">Hips</div>
+        <p>Slow hip circles standing or seated. Figure-eight movements. Yin yoga hip openers. The hips are the emotional storage centre of the body.</p>
+      </div>
+    </div>
+
+    <div class="journal-block" style="margin-top:24px;">
+      <label>Which somatic practices resonated with you? What did you notice when you tried one?</label>
+      <textarea id="somatic-practice" placeholder="Describe what you experienced..."></textarea>
+      <div class="autosave-note">Autosaved as you write</div>
+    </div>
+  </div>
+</div>
+
+<!-- 5-DAY EXPANSION TASK -->
+<div class="container">
+  <div class="section">
+    <div class="section-label">5-Day Practice</div>
+    <h2>Body-Based Awareness Expansion Task</h2>
+    <p>For the next five days, take 5 minutes each morning to check in with your body before you check your phone, speak to anyone or begin your day. Use the prompts below for each day.</p>
+
+    <div class="day-tabs">
+      <button class="day-tab active" onclick="switchDay(1)">Day 1</button>
+      <button class="day-tab" onclick="switchDay(2)">Day 2</button>
+      <button class="day-tab" onclick="switchDay(3)">Day 3</button>
+      <button class="day-tab" onclick="switchDay(4)">Day 4</button>
+      <button class="day-tab" onclick="switchDay(5)">Day 5</button>
+    </div>
+
+    <div class="day-panel active" id="day-1">
+      <div class="highlight-box"><p><strong>Day 1: Arriving.</strong> Place both feet flat on the floor. Feel the weight of your body in your seat. Take three slow breaths. Notice: am I here? Am I present? What is my body communicating right now?</p></div>
+      <div class="journal-block">
+        <label>What did you notice when you arrived in your body this morning?</label>
+        <textarea id="day1" placeholder="Tension? Ease? Emotion? Physical sensation?"></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+    </div>
+
+    <div class="day-panel" id="day-2">
+      <div class="highlight-box"><p><strong>Day 2: Listening.</strong> Place one hand on your belly. Take a slow breath and ask: "What emotion is present in my body right now?" Let the answer come as a sensation or feeling word, not a thought.</p></div>
+      <div class="journal-block">
+        <label>What emotion did your body communicate? Where did you feel it?</label>
+        <textarea id="day2" placeholder="Name the emotion and the location in your body..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+    </div>
+
+    <div class="day-panel" id="day-3">
+      <div class="highlight-box"><p><strong>Day 3: Releasing.</strong> Choose one somatic practice from the list above and spend 5 minutes with it. Notice what shifts before, during and after the practice.</p></div>
+      <div class="journal-block">
+        <label>Which practice did you choose? What shifted in your body?</label>
+        <textarea id="day3" placeholder="Note any change in tension, emotion, breath or energy..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+    </div>
+
+    <div class="day-panel" id="day-4">
+      <div class="highlight-box"><p><strong>Day 4: Mapping.</strong> Return to your body maps. Update them based on what you have discovered this week. Where are emotions living? What has shifted or become clearer?</p></div>
+      <div class="journal-block">
+        <label>What has become clearer about where you hold emotion in your body?</label>
+        <textarea id="day4" placeholder="Update your map observations here..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+    </div>
+
+    <div class="day-panel" id="day-5">
+      <div class="highlight-box"><p><strong>Day 5: Gratitude.</strong> Place both hands on your body, wherever feels right. Breathe in and silently thank your body for all it carries, all it has endured, and all it communicates. What do you want to say to your body?</p></div>
+      <div class="journal-block">
+        <label>What do you want to say to your body after this week of listening?</label>
+        <textarea id="day5" placeholder="Write a note directly to your body..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GROUNDING BREATH -->
+<div class="container">
+  <div class="section">
+    <div class="section-label">Breathwork Practice</div>
+    <h2>Grounding Breath</h2>
+    <p>The Grounding Breath is a five-stage visualisation and breathing practice that connects you to the earth beneath you and the expansive energy above you, bringing both into your heart centre. It is a practice of deep belonging.</p>
+
+    <div class="breath-stages">
+      <div class="breath-stage">
+        <div>
+          <h4>Arrive</h4>
+          <p>Sit comfortably with feet flat on the floor. Close your eyes. Take three natural breaths. Feel the weight of your body. You are here. You are present.</p>
+        </div>
+      </div>
+      <div class="breath-stage">
+        <div>
+          <h4>Root</h4>
+          <p>Visualise roots growing down from the soles of your feet, reaching deep into the earth. With each exhale, they grow longer, stronger and deeper.</p>
+        </div>
+      </div>
+      <div class="breath-stage">
+        <div>
+          <h4>Earth Energy</h4>
+          <p>On each inhale, draw warm, nourishing earth energy up through your roots, into your feet, legs, hips and spine. Feel the earth supporting and grounding you.</p>
+        </div>
+      </div>
+      <div class="breath-stage">
+        <div>
+          <h4>Soul Star</h4>
+          <p>Now bring awareness above your crown. Connect to the expansive, luminous energy of the universe, drawing it gently down through your crown and into your spine.</p>
+        </div>
+      </div>
+      <div class="breath-stage">
+        <div>
+          <h4>Heart Space</h4>
+          <p>Feel the earth energy rising from below and the universal energy descending from above, meeting at your heart centre. Breathe into this space. This is your centre. This is home.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-cards" style="margin-top:20px;">
+      <a href="/grounding-breath" class="action-card breathwork">
+        <div class="tag">Breathwork</div>
+        <div class="title">Practice Grounding Breath</div>
+      </a>
+      <a href="/body-awareness" class="action-card process">
+        <div class="tag">Process</div>
+        <div class="title">Body Awareness Process</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- JOURNAL PROMPTS -->
+<img src="/body-reconnection-journal.png" alt="Journal Prompts: Body Reconnection" class="divider-img">
+
+<div class="container">
+  <div class="section">
+    <div class="section-label">Deep Reflection</div>
+    <h2>Journal Prompts</h2>
+    <p>Take your time with each of these. There is no rush. Let yourself arrive fully before you write.</p>
+
+    <div class="journal-block">
+      <label>1. What area of your body feels most disconnected or hard to access right now?</label>
+      <textarea id="jp1" placeholder="Describe the area and what it feels like to bring attention there..."></textarea>
+      <div class="autosave-note">Autosaved as you write</div>
+    </div>
+    <div class="journal-block">
+      <label>2. What emotions or experiences might be stored in that area? What might it be protecting you from feeling?</label>
+      <textarea id="jp2" placeholder="Write with curiosity and compassion..."></textarea>
+      <div class="autosave-note">Autosaved as you write</div>
+    </div>
+    <div class="journal-block">
+      <label>3. What is one small, tender act of kindness you could offer your body today?</label>
+      <textarea id="jp3" placeholder="Rest? A walk? A warm bath? Nourishing food? A moment of stillness?"></textarea>
+      <div class="autosave-note">Autosaved as you write</div>
+    </div>
+    <div class="journal-block">
+      <label>4. As you have moved through this module, what has your body been trying to tell you?</label>
+      <textarea id="jp4" placeholder="What is the message beneath the sensation?"></textarea>
+      <div class="autosave-note">Autosaved as you write</div>
+    </div>
+  </div>
+</div>
+
+<!-- HEARTFELT REFLECTIONS -->
+<div class="container">
+  <div class="section">
+    <div class="section-label">Heartfelt Reflections</div>
+    <h2>Closing Reflections</h2>
+    <p>Before you move on, take a moment to reflect on the full experience of this module. These questions are an invitation to integrate what you have discovered.</p>
+
+    <div class="journal-block">
+      <label>What has been the most significant discovery or shift for you in this module?</label>
+      <textarea id="hfr1" placeholder="What landed most deeply?"></textarea>
+      <div class="autosave-note">Autosaved as you write</div>
+    </div>
+    <div class="journal-block">
+      <label>What is one commitment you want to make to your body, beginning now?</label>
+      <textarea id="hfr2" placeholder="Make it small, specific and something you can begin today..."></textarea>
+      <div class="autosave-note">Autosaved as you write</div>
+    </div>
+    <div class="journal-block">
+      <label>What would it feel like to truly feel at home in your body?</label>
+      <textarea id="hfr3" placeholder="Describe it in sensory detail..."></textarea>
+      <div class="autosave-note">Autosaved as you write</div>
+    </div>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="closing-section">
+  <div class="container">
+    <h2>Beautiful Work</h2>
+    <p>You have shown up for your body in a profound way today. The act of listening, of being present and of caring enough to explore is itself a form of healing. Your body has been waiting for this.</p>
+    <div class="closing-nav">
+      <a href="/my-workbook" class="btn btn-light">Back to My Workbook</a>
+      <a href="/week4-nervous-system" class="btn btn-outline">Module Five: Reset Your Nervous System</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const PREFIX = 'fos_m4_';
+const TEXTAREA_IDS = [
+  'safe-body','unsafe-cause','body-q1','body-q2','body-q3','body-q4','body-q5',
+  'body-scan','body-absent','mind-vs-body','store-emotions','somatic-practice',
+  'day1','day2','day3','day4','day5',
+  'jp1','jp2','jp3','jp4',
+  'hfr1','hfr2','hfr3',
+  'physical-map-notes','emotional-map-notes'
+];
+
+// Chip state keys
+const CHIP_KEYS = {
+  'unsafe-chips': 'unsafe_chips'
+};
+
+function saveAll() {
+  TEXTAREA_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) localStorage.setItem(PREFIX + id, el.value);
+  });
+  for (const [containerId, key] of Object.entries(CHIP_KEYS)) {
+    const selected = [...document.querySelectorAll(`#${containerId} .chip.selected`)].map(c => c.dataset.id);
+    localStorage.setItem(PREFIX + key, JSON.stringify(selected));
+  }
+  updateProgress();
+}
+
+function loadAll() {
+  TEXTAREA_IDS.forEach(id => {
+    const val = localStorage.getItem(PREFIX + id);
+    const el = document.getElementById(id);
+    if (el && val) el.value = val;
+  });
+  for (const [containerId, key] of Object.entries(CHIP_KEYS)) {
+    const saved = JSON.parse(localStorage.getItem(PREFIX + key) || '[]');
+    saved.forEach(cid => {
+      const chip = document.querySelector(`#${containerId} [data-id="${cid}"]`);
+      if (chip) chip.classList.add('selected');
+    });
+  }
+  loadBodyMapDots('physical');
+  loadBodyMapDots('emotional');
+  updateProgress();
+}
+
+// BODY MAP INTERACTIONS
+let dotColors = {physical: 0, emotional: 0};
+const physicalColors = ['#e74c3c','#3498db','#2ecc71','#f39c12','#9b59b6'];
+const emotionalColors = ['#9b59b6','#e67e22','#f1c40f','#e91e8c','#1abc9c'];
+
+function setupBodyMap(mapId, type, colors) {
+  const svg = document.getElementById(mapId);
+  if (!svg) return;
+  svg.addEventListener('click', function(e) {
+    const rect = svg.getBoundingClientRect();
+    const svgW = parseFloat(svg.getAttribute('viewBox').split(' ')[2]);
+    const svgH = parseFloat(svg.getAttribute('viewBox').split(' ')[3]);
+    const x = ((e.clientX - rect.left) / rect.width) * svgW;
+    const y = ((e.clientY - rect.top) / rect.height) * svgH;
+    const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    const colorIdx = dotColors[type] % colors.length;
+    dot.setAttribute('cx', x.toFixed(1));
+    dot.setAttribute('cy', y.toFixed(1));
+    dot.setAttribute('r', '5');
+    dot.setAttribute('fill', colors[colorIdx]);
+    dot.setAttribute('opacity', '0.75');
+    dot.setAttribute('class', 'dot');
+    dot.addEventListener('click', function(ev) { ev.stopPropagation(); dot.remove(); saveBodyMapDots(type); });
+    document.getElementById(type + '-dots').appendChild(dot);
+    dotColors[type]++;
+    saveBodyMapDots(type);
+  });
+}
+
+function saveBodyMapDots(type) {
+  const dots = [...document.getElementById(type + '-dots').querySelectorAll('circle')].map(d => ({
+    cx: d.getAttribute('cx'), cy: d.getAttribute('cy'), fill: d.getAttribute('fill')
+  }));
+  localStorage.setItem(PREFIX + type + '_map_dots', JSON.stringify(dots));
+}
+
+function loadBodyMapDots(type) {
+  const saved = JSON.parse(localStorage.getItem(PREFIX + type + '_map_dots') || '[]');
+  const group = document.getElementById(type + '-dots');
+  if (!group) return;
+  saved.forEach(d => {
+    const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    dot.setAttribute('cx', d.cx);
+    dot.setAttribute('cy', d.cy);
+    dot.setAttribute('r', '5');
+    dot.setAttribute('fill', d.fill);
+    dot.setAttribute('opacity', '0.75');
+    dot.setAttribute('class', 'dot');
+    dot.addEventListener('click', function(ev) { ev.stopPropagation(); dot.remove(); saveBodyMapDots(type); });
+    group.appendChild(dot);
+  });
+}
+
+// PROGRESS
+function updateProgress() {
+  const filled = TEXTAREA_IDS.filter(id => {
+    const el = document.getElementById(id);
+    return el && el.value.trim().length > 0;
+  }).length;
+  const pct = Math.round((filled / TEXTAREA_IDS.length) * 100);
+  const fill = document.getElementById('progress-fill');
+  const pctEl = document.getElementById('progress-pct');
+  if (fill) fill.style.width = pct + '%';
+  if (pctEl) pctEl.textContent = pct + '%';
+}
+
+// DAY TABS
+function switchDay(n) {
+  document.querySelectorAll('.day-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('day-' + n).classList.add('active');
+  document.querySelectorAll('.day-tab')[n-1].classList.add('active');
+}
+
+// CHIPS
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => { chip.classList.toggle('selected'); saveAll(); });
+});
+
+// TEXTAREA AUTOSAVE
+let saveTimer;
+document.querySelectorAll('textarea').forEach(ta => {
+  ta.addEventListener('input', () => { clearTimeout(saveTimer); saveTimer = setTimeout(saveAll, 600); });
+});
+document.querySelectorAll('.body-map-note').forEach(ta => {
+  ta.addEventListener('input', () => { clearTimeout(saveTimer); saveTimer = setTimeout(saveAll, 600); });
+});
+
+setupBodyMap('physical-map', 'physical', physicalColors);
+setupBodyMap('emotional-map', 'emotional', emotionalColors);
+
+loadAll();
+</script>
+</body>
+</html>
