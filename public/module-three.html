@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module Three: Uncover Your Personal Lie | Foundations of Self</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #faf5ee; font-family: 'Lato', sans-serif; color: #4a3728; min-height: 100vh; padding: 0 0 80px; line-height: 1.8; }
+
+    .top-bar { padding: 22px 26px 0; display: flex; align-items: center; justify-content: space-between; max-width: 760px; margin: 0 auto; }
+    .brand { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; }
+    .brand a { color: inherit; text-decoration: none; }
+    .nav-links { display: flex; gap: 10px; }
+    .nav-link { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #9a7d6e; text-decoration: none; border: 1px solid #e8d9c4; border-radius: 30px; padding: 5px 14px; transition: all .2s; }
+    .nav-link:hover { color: #5c2318; border-color: #c4967a; }
+
+    .page-title-block { text-align: center; padding: 48px 26px 20px; max-width: 640px; margin: 0 auto; }
+    .section-tag { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: #c4967a; display: block; margin-bottom: 18px; }
+    h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 5vw, 2.7rem); color: #5c2318; line-height: 1.2; margin-bottom: 20px; font-weight: 400; }
+    .opening-quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.1rem; color: #6b5144; line-height: 1.75; max-width: 480px; margin: 0 auto 10px; }
+    .quote-attr { font-size: .82rem; letter-spacing: 2px; text-transform: uppercase; color: #c4967a; margin-top: 10px; display: block; }
+
+    .cover-wrap { max-width: 520px; margin: 0 auto 48px; padding: 0 20px; }
+    .cover-img { width: 100%; border-radius: 18px; box-shadow: 0 8px 40px rgba(92,35,24,.13); display: block; }
+
+    .content { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+    .teach-section { margin-bottom: 44px; }
+    .teach-section h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #5c2318; font-weight: 400; margin-bottom: 18px; }
+    .teach-section p { margin-bottom: 16px; font-size: 1rem; color: #4a3728; }
+    .teach-img-wrap { margin: 24px 0; text-align: center; }
+    .teach-img { width: 100%; max-width: 580px; border-radius: 14px; max-height: 360px; object-fit: cover; object-position: top center; }
+
+    .divider-img-wrap { margin: 36px auto; max-width: 680px; }
+    .divider-img { width: 100%; border-radius: 14px; }
+
+    .lie-table { background: #fff; border-radius: 18px; padding: 28px; box-shadow: 0 4px 24px rgba(92,35,24,.07); margin: 24px 0; }
+    .lie-table h3 { font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; font-weight: 400; margin-bottom: 20px; }
+    .lie-row { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f0e4d4; }
+    .lie-row:last-child { border-bottom: none; }
+    .lie-neg { flex: 1; color: #9a7d6e; font-size: .9rem; font-style: italic; }
+    .lie-arrow { color: #c4967a; font-size: 1rem; flex-shrink: 0; }
+    .lie-pos { flex: 1; color: #5c2318; font-size: .9rem; font-weight: 700; }
+
+    .task-section { background: #fff; border-radius: 20px; padding: 32px 28px; box-shadow: 0 4px 28px rgba(92,35,24,.08); margin: 44px 0; }
+    .task-section h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #5c2318; font-weight: 400; margin-bottom: 10px; }
+    .task-section p { font-size: .97rem; color: #4a3728; margin-bottom: 14px; }
+
+    .question-block { margin: 24px 0; }
+    .question-block label { display: block; font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; margin-bottom: 8px; font-style: italic; }
+    .question-block textarea { width: 100%; background: #faf5ee; border: 1px solid #e8d9c4; border-radius: 12px; padding: 14px 16px; font-family: 'Lato', sans-serif; font-size: .95rem; color: #4a3728; resize: vertical; min-height: 90px; line-height: 1.65; transition: border .2s; }
+    .question-block textarea:focus { outline: none; border-color: #c4967a; }
+    .autosave-note { font-size: .78rem; color: #c4967a; font-style: italic; margin-top: 6px; }
+
+    .clearing-block { background: #fdf8f3; border: 1px solid #e8d9c4; border-radius: 16px; padding: 24px; margin: 20px 0; }
+    .clearing-block p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; color: #5c2318; margin-bottom: 12px; line-height: 1.8; }
+    .clearing-block textarea { width: 100%; background: #fff; border: 1px solid #e8d9c4; border-radius: 10px; padding: 12px 14px; font-family: 'Lato', sans-serif; font-size: .9rem; color: #4a3728; resize: vertical; min-height: 70px; }
+    .clearing-block textarea:focus { outline: none; border-color: #c4967a; }
+
+    .action-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 28px 0; }
+    .action-card { background: #fff; border: 1px solid #e8d9c4; border-radius: 16px; padding: 20px 18px; text-decoration: none; transition: all .2s; display: block; }
+    .action-card:hover { border-color: #c4967a; box-shadow: 0 4px 18px rgba(92,35,24,.1); transform: translateY(-2px); }
+    .action-card-label { font-size: .78rem; letter-spacing: 2px; text-transform: uppercase; color: #c4967a; margin-bottom: 6px; display: block; }
+    .action-card-title { font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; font-weight: 400; }
+
+    .five-day { margin: 44px 0; }
+    .five-day h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #5c2318; font-weight: 400; margin-bottom: 24px; }
+    .day-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .day-tab { background: transparent; border: 1px solid #e8d9c4; border-radius: 30px; padding: 7px 18px; font-size: .82rem; color: #9a7d6e; font-family: 'Lato', sans-serif; cursor: pointer; transition: all .2s; }
+    .day-tab.active { background: #c4967a; border-color: #c4967a; color: #fff; }
+    .day-panel { display: none; }
+    .day-panel.active { display: block; }
+    .day-panel h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #5c2318; font-weight: 400; margin-bottom: 10px; }
+    .day-panel .sub-label { font-size: .82rem; letter-spacing: 2px; text-transform: uppercase; color: #c4967a; margin-bottom: 14px; display: block; }
+    .day-panel p { font-size: .95rem; color: #4a3728; margin-bottom: 14px; }
+
+    .rewire-block { background: #fdf8f3; border-radius: 14px; padding: 20px; margin: 16px 0; }
+    .rewire-block p { font-size: .88rem; font-style: italic; color: #5c2318; margin-bottom: 10px; }
+    .rewire-block textarea { width: 100%; background: #fff; border: 1px solid #e8d9c4; border-radius: 10px; padding: 10px 12px; font-family: 'Lato', sans-serif; font-size: .9rem; color: #4a3728; resize: vertical; min-height: 60px; }
+    .rewire-block textarea:focus { outline: none; border-color: #c4967a; }
+
+    .centred-flow { background: linear-gradient(135deg, #f6ede1, #faf5ee); border: 1px solid #e8d9c4; border-radius: 20px; padding: 32px 28px; margin: 44px 0; }
+    .centred-flow h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #5c2318; font-weight: 400; margin-bottom: 16px; }
+    .centred-flow p { font-size: .97rem; color: #4a3728; margin-bottom: 14px; }
+
+    .heartfelt { margin: 44px 0; }
+    .heartfelt h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #5c2318; font-weight: 400; margin-bottom: 24px; }
+
+    .closing-block { background: linear-gradient(135deg, #f6ede1, #faf5ee); border: 1px solid #e8d9c4; border-radius: 22px; padding: 36px 28px; text-align: center; margin: 44px 0; }
+    .closing-block p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.05rem; line-height: 2; color: #5c2318; margin-bottom: 14px; }
+    .sign { color: #c4967a; display: block; margin-top: 14px; font-size: 1rem; }
+    .closing-nav { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+    .nav-btn { font-size: 13px; color: #9a7d6e; text-decoration: none; border: 1px solid #e8d9c4; border-radius: 30px; padding: 10px 20px; transition: all .2s; }
+    .nav-btn:hover { color: #5c2318; border-color: #c4967a; }
+    .nav-btn.primary { background: #c4967a; color: #fff; border-color: #c4967a; }
+    .nav-btn.primary:hover { background: #5c2318; border-color: #5c2318; }
+
+    .print-btn { display: flex; justify-content: center; margin: 28px 0; }
+    .btn-print { background: transparent; border: 1px solid #c4967a; color: #c4967a; border-radius: 30px; padding: 10px 24px; font-family: 'Lato', sans-serif; font-size: .85rem; cursor: pointer; transition: all .2s; }
+    .btn-print:hover { background: #c4967a; color: #fff; }
+
+    @media (max-width: 600px) {
+      .content { padding: 0 16px; }
+      .task-section { padding: 24px 18px; }
+      .action-cards { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .top-bar, .print-btn, .action-cards, .day-tabs, .nav-btn { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .task-section { box-shadow: none; border: 1px solid #e8d9c4; }
+      .day-panel { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span class="brand"><a href="/">Inner Compass</a></span>
+    <div class="nav-links">
+      <a class="nav-link" href="/my-workbook">My Workbook</a>
+    </div>
+  </div>
+
+  <div class="page-title-block">
+    <span class="section-tag">Module Three &bull; Foundations of Self</span>
+    <h1>Uncover Your Personal Lie</h1>
+    <p class="opening-quote">"It's not the truth. It never was."</p>
+    <span class="quote-attr">Sondra Ray &bull; Mother of Rebirthing</span>
+  </div>
+
+  <div class="cover-wrap">
+    <img class="cover-img" src="/personal-lie-cover.jpg" alt="Uncover Your Personal Lie">
+  </div>
+
+  <div class="content">
+
+    <!-- Teaching Section 1 -->
+    <div class="teach-section">
+      <h2>At the Core of Human Suffering</h2>
+      <div class="teach-img-wrap">
+        <img class="teach-img" src="/personal-lie-core-suffering.jpg" alt="At the core of human suffering">
+      </div>
+      <p>At the core of human suffering lies one fundamental block, the Personal Lie. It is the deepest false belief you carry about yourself, formed so early and held so unconsciously that it feels like truth. It is not the truth about you, not even close, yet your nervous system, your relationships and your body itself may all be quietly organised around protecting this falsehood.</p>
+      <p>Sondra Ray, known as the Mother of Rebirthing, identified the Personal Lie as one of the most powerful unconscious patterns keeping us stuck in cycles of limitation and suffering. It is often formed in your earliest moments of life, at conception, in utero, at birth, or in the preverbal years before you had words for what you were feeling.</p>
+      <p>Because you could not make sense of overwhelming experiences with language, your young mind created a story. I am not enough. I am unwanted. I am bad. I can't. This lie became the lens through which you saw reality, and because the subconscious is so powerful, you then gathered evidence to prove it true. Every rejection, every disappointment, your mind pointed back to the lie and said, see, I told you so.</p>
+    </div>
+
+    <!-- Teaching Section 2 -->
+    <div class="teach-section">
+      <h2>Held in the Cells</h2>
+      <div class="teach-img-wrap">
+        <img class="teach-img" src="/personal-lie-held-in-cells.jpg" alt="Held in the cells">
+      </div>
+      <p>Dr Bruce Lipton's research confirms this is not just a thought, it is a physiological state. The lie is held in your cells, and until it is uncovered, it cannot be healed.</p>
+      <p>This is why insight alone has never been enough for you. You may already understand your patterns intellectually, and still feel them running the show. That's because the lie was never stored in your thinking mind, it was stored in your body, in the earliest layer of you, long before you had language to question it.</p>
+      <p>Over time, you have likely gathered evidence in your life to reinforce this false belief, without ever realising you were doing it, unknowingly shaping your reality around it. Every rejection, every disappointment, every moment life felt hard, became one more piece of proof for a belief that was never true to begin with.</p>
+      <p>Today we uncover it. We clear it. And we breathe the truth into your body in its place.</p>
+    </div>
+
+    <!-- Transforming the Personal Lie table -->
+    <div class="teach-section">
+      <h2>Transforming the Personal Lie</h2>
+      <p>For every Personal Lie, there is a higher truth waiting to be remembered. Here are some common limiting beliefs and their aligned affirmations.</p>
+      <div class="lie-table">
+        <h3>The lie &rarr; The truth</h3>
+        <div class="lie-row"><span class="lie-neg">I am not good enough</span><span class="lie-arrow">&rarr;</span><span class="lie-pos">I am enough just the way I am</span></div>
+        <div class="lie-row"><span class="lie-neg">I am bad</span><span class="lie-arrow">&rarr;</span><span class="lie-pos">I am good</span></div>
+        <div class="lie-row"><span class="lie-neg">I am guilty</span><span class="lie-arrow">&rarr;</span><span class="lie-pos">I am innocent</span></div>
+        <div class="lie-row"><span class="lie-neg">I am unlovable</span><span class="lie-arrow">&rarr;</span><span class="lie-pos">I am lovable just as I am</span></div>
+        <div class="lie-row"><span class="lie-neg">I am stupid</span><span class="lie-arrow">&rarr;</span><span class="lie-pos">I am connected and trust my decisions</span></div>
+        <div class="lie-row"><span class="lie-neg">I am not worthy</span><span class="lie-arrow">&rarr;</span><span class="lie-pos">I am worthy and deserving</span></div>
+        <div class="lie-row"><span class="lie-neg">I am ugly</span><span class="lie-arrow">&rarr;</span><span class="lie-pos">I am perfect just the way I am</span></div>
+        <div class="lie-row"><span class="lie-neg">I am a burden</span><span class="lie-arrow">&rarr;</span><span class="lie-pos">I am always loved and welcome</span></div>
+        <div class="lie-row"><span class="lie-neg">I am wrong</span><span class="lie-arrow">&rarr;</span><span class="lie-pos">I am of value and trust my choices</span></div>
+        <div class="lie-row"><span class="lie-neg">I am not wanted</span><span class="lie-arrow">&rarr;</span><span class="lie-pos">I am worthy and deserving of love</span></div>
+      </div>
+      <p>It is crucial to recognise the recurring negative thoughts that reveal your unconscious commitment to your Personal Lie. Once you clearly observe and understand your unique limiting belief, we will work on clearing it and reframing it into a new conscious affirmation.</p>
+    </div>
+
+    <!-- Divider image -->
+    <div class="divider-img-wrap">
+      <img class="divider-img" src="/personal-lie-divider-more-than-it.jpg" alt="You are more than it">
+    </div>
+
+    <!-- The Task -->
+    <div class="task-section">
+      <h2>Uncover Your Personal Lie</h2>
+      <p>The purpose of this task is to bring your Personal Lie out of the unconscious and into the light, so it can finally be seen, forgiven and cleared.</p>
+      <p>Start with the five questions below. Take your time with each one, and write in your own exact wording, because your nervous system holds the exact phrase that carries the most charge, so there is no need to soften it or edit it as you go.</p>
+      <p>You will then read your answers back, name your Personal Lie, and move through the Clearing. Once your lie is named and cleared, you will deepen into it further with the 5-Day Expansion Task.</p>
+
+      <div class="teach-img-wrap">
+        <img class="teach-img" src="/personal-lie-task-journal.jpg" alt="Uncover Your Personal Lie Task">
+      </div>
+
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:#5c2318;font-weight:400;margin:24px 0 16px;">The Five Questions</h3>
+      <p style="font-style:italic;color:#6b5144;">Take your time with each one. Let there be silence between the question and your answer. Write in your own exact wording, no softening, no editing.</p>
+
+      <div class="question-block">
+        <label>1. What is your most negative thought about yourself?</label>
+        <textarea id="q1" placeholder="Write freely, without editing..."></textarea>
+        <p class="autosave-note">Autosaved as you type</p>
+      </div>
+      <div class="question-block">
+        <label>2. Why doesn't life work perfectly for you?</label>
+        <textarea id="q2" placeholder="Write freely, without editing..."></textarea>
+      </div>
+      <div class="question-block">
+        <label>3. What are you afraid people will find out about you?</label>
+        <textarea id="q3" placeholder="Write freely, without editing..."></textarea>
+      </div>
+      <div class="question-block">
+        <label>4. What is your most negative thought about your birth?</label>
+        <textarea id="q4" placeholder="Write freely, without editing..."></textarea>
+      </div>
+      <div class="question-block">
+        <label>5. What is the worst thought you have about yourself?</label>
+        <textarea id="q5" placeholder="Write freely, without editing..."></textarea>
+      </div>
+
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:#5c2318;font-weight:400;margin:28px 0 10px;">Read Your Answers Back</h3>
+      <p>Read each answer slowly, out loud if you can. Notice any word or feeling that shows up more than once. Your Personal Lie often reveals itself through repetition, not through one dramatic sentence, but through the quiet thread that runs beneath all five.</p>
+      <div class="question-block">
+        <label>The word, feeling or story that keeps appearing across my answers is...</label>
+        <textarea id="thread" placeholder="Write what you notice..."></textarea>
+      </div>
+      <div class="question-block">
+        <label>The theme running through all of this is...</label>
+        <textarea id="theme" placeholder="Write the thread..."></textarea>
+      </div>
+
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:#5c2318;font-weight:400;margin:28px 0 10px;">Name the Lie, in Your Own Exact Words</h3>
+      <p>Most people spend their whole life avoiding exactly this, the pattern that quietly organises everything, the belief shaping every relationship and every choice. You did not look away, and that alone took real courage.</p>
+      <p>Look beneath the mask. "I am powerless" often hides behind control. "I am unlovable" often hides behind over-giving. What is the core belief underneath the way you have been living?</p>
+      <div class="question-block">
+        <label>In my own exact wording, my Personal Lie is...</label>
+        <textarea id="lie" placeholder="Name it here, without softening..."></textarea>
+      </div>
+
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:#5c2318;font-weight:400;margin:28px 0 10px;">The Clearing</h3>
+      <p>Read each line slowly, and out loud if you can. Sound deepens integration. Where there is a blank, write your truth in your own words.</p>
+      <div class="clearing-block">
+        <p>I forgive myself for thinking that lie about myself.</p>
+        <p>The universe did not create me with that negative.</p>
+        <p>The universe created me as:</p>
+        <textarea id="created-as" placeholder="Write how the universe created you..."></textarea>
+        <p style="margin-top:14px;">I am as the universe created me. Therefore that negative about me is a lie.</p>
+        <p>I let go of the stubborn refusal to let go of that thought.</p>
+        <p>I allow my guides, angels and the Holy Spirit to undo this for me.</p>
+        <p>I am now willing to see myself as:</p>
+        <textarea id="see-myself" placeholder="Write who you are willing to see yourself as..."></textarea>
+      </div>
+
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:#5c2318;font-weight:400;margin:28px 0 10px;">Carry the Truth into Your Body</h3>
+      <p>Your affirmation is now paired with the breath, allowing your nervous system to encode this new possibility. This is the Sacred Six, six connected rounds of inhale for six, hold for six, exhale for six, hold for six. Let the truth land in your body, not just your mind.</p>
+      <div class="action-cards">
+        <a class="action-card" href="/sacred-six-breath">
+          <span class="action-card-label">Breathwork</span>
+          <span class="action-card-title">Sacred Six Breath</span>
+        </a>
+        <a class="action-card" href="/personal-lie">
+          <span class="action-card-label">Process</span>
+          <span class="action-card-title">Personal Lie Process</span>
+        </a>
+        <a class="action-card" href="/centred-breath">
+          <span class="action-card-label">Breathwork</span>
+          <span class="action-card-title">Centred Flow Practice</span>
+        </a>
+      </div>
+
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:#5c2318;font-weight:400;margin:24px 0 10px;">Grounding and Integration</h3>
+      <p>Integration is as important as the breath itself. Without it, the body can feel raw or unmoored, so take a few minutes here before you move on with your day.</p>
+      <p>Notice your feet on the floor, and press them down gently, letting the ground hold you. Place both hands on your heart, and take three slow breaths through your nose, letting each exhale run twice as long as the inhale.</p>
+      <p>Say your affirmation out loud one more time, and let yourself hear your own voice speak the truth. Write your affirmation somewhere you will see it. Each time the lie arises, you now have a choice, to observe it, breathe, and return to truth.</p>
+    </div>
+
+    <!-- 5-Day Expansion Divider -->
+    <div class="divider-img-wrap">
+      <img class="divider-img" src="/personal-lie-divider-expansion.jpg" alt="You are not your Personal Lie">
+    </div>
+
+    <!-- 5-Day Expansion Task -->
+    <div class="five-day">
+      <h2>The 5-Day Expansion Task</h2>
+      <p style="margin-bottom:24px;color:#6b5144;font-style:italic;">One question per day, to deepen the unravelling. Take your time with each day.</p>
+
+      <div class="day-tabs">
+        <button class="day-tab active" onclick="showDay(1,this)">Day One</button>
+        <button class="day-tab" onclick="showDay(2,this)">Day Two</button>
+        <button class="day-tab" onclick="showDay(3,this)">Day Three</button>
+        <button class="day-tab" onclick="showDay(4,this)">Day Four</button>
+        <button class="day-tab" onclick="showDay(5,this)">Day Five</button>
+      </div>
+
+      <div id="day1" class="day-panel active">
+        <span class="sub-label">Day One</span>
+        <h3>Identifying Your Most Negative Thought</h3>
+        <p>What is the most negative thought you have about yourself? We all carry deeply ingrained negative beliefs that influence our self-perception and limit our potential. These thoughts, often formed in early childhood, may not be something we consciously think about every day, yet they still impact our emotions and decisions.</p>
+        <p><strong>Daily Observation Practice.</strong> Throughout the day, become an observer of your mind. Notice when this thought is triggered. Is it when you are challenged, criticised, or ignored? Pay attention to the emotions and bodily sensations that arise when it surfaces.</p>
+        <div class="rewire-block">
+          <p>Rewiring Thought Process: I forgive myself for believing I am...</p>
+          <textarea id="d1_forgive" placeholder="Complete this statement..."></textarea>
+          <p style="margin-top:12px;">In revealing this belief, I allow myself to rewire it into: I choose to see myself as...</p>
+          <textarea id="d1_rewire" placeholder="Complete this statement..."></textarea>
+        </div>
+        <div class="question-block">
+          <label>Day One Journal: Reflect and write about the areas in your life where this negative thought plays out. Does it appear in your relationships, your career, your self-image? How does it hold you back? What emotions arise when you acknowledge this thought?</label>
+          <textarea id="d1_journal" placeholder="Write freely..."></textarea>
+        </div>
+      </div>
+
+      <div id="day2" class="day-panel">
+        <span class="sub-label">Day Two</span>
+        <h3>Why Life Doesn't Work Perfectly</h3>
+        <p>Why doesn't life work perfectly for you? Many of us carry a quiet story about why things never quite go our way, a belief that keeps proving itself true every time something falls short. This story often formed long before you had the language to question it, and it has been shaping what you expect from life ever since.</p>
+        <p><strong>Daily Observation Practice.</strong> Throughout the day, notice the moments you catch yourself thinking "of course this happened" or "typical." Notice what you tell yourself about why. Pay attention to the emotions and bodily sensations that arise when the story repeats.</p>
+        <div class="rewire-block">
+          <p>Rewiring Thought Process: I forgive myself for believing that life doesn't work for me because...</p>
+          <textarea id="d2_forgive" placeholder="Complete this statement..."></textarea>
+          <p style="margin-top:12px;">In revealing this belief, I allow myself to rewire it into: I choose to see life as...</p>
+          <textarea id="d2_rewire" placeholder="Complete this statement..."></textarea>
+        </div>
+        <div class="question-block">
+          <label>Day Two Journal: Reflect and write about where this story shows up most in your life. Does it appear in your career, your relationships, your finances? What would change if you stopped needing it to be true? What emotions arise when you acknowledge this thought?</label>
+          <textarea id="d2_journal" placeholder="Write freely..."></textarea>
+        </div>
+      </div>
+
+      <div id="day3" class="day-panel">
+        <span class="sub-label">Day Three</span>
+        <h3>What You Are Afraid People Will Find Out</h3>
+        <p>This is often where the Personal Lie hides most deeply, in the gap between who you show the world and what you secretly fear is true beneath the surface. This fear has likely shaped how much of yourself you allow people to see.</p>
+        <p><strong>Daily Observation Practice.</strong> Throughout the day, notice the moments you hold back, soften, or perform. Notice what you are protecting when you do. Pay attention to the emotions and bodily sensations that arise when you feel truly seen.</p>
+        <div class="rewire-block">
+          <p>Rewiring Thought Process: I forgive myself for believing that if people really knew me they would find out...</p>
+          <textarea id="d3_forgive" placeholder="Complete this statement..."></textarea>
+          <p style="margin-top:12px;">In revealing this belief, I allow myself to rewire it into: I choose to let myself be seen as...</p>
+          <textarea id="d3_rewire" placeholder="Complete this statement..."></textarea>
+        </div>
+        <div class="question-block">
+          <label>Day Three Journal: Reflect and write about where this fear shows up most in your life. Does it appear in close relationships, at work, in new connections? How does it change the way you show up? What emotions arise when you acknowledge this thought?</label>
+          <textarea id="d3_journal" placeholder="Write freely..."></textarea>
+        </div>
+      </div>
+
+      <div id="day4" class="day-panel">
+        <span class="sub-label">Day Four</span>
+        <h3>Your Most Negative Thought About Your Birth</h3>
+        <p>You do not need a specific memory for this to be true. Even a feeling, a sense, or a story you have heard about your arrival into the world can carry an imprint that shaped your earliest sense of safety and belonging.</p>
+        <p><strong>Daily Observation Practice.</strong> Throughout the day, notice any feelings of not belonging, being a burden, or having to fight to be here. Notice where in your body these feelings live. Pay attention to the emotions and bodily sensations that arise when they surface.</p>
+        <div class="rewire-block">
+          <p>Rewiring Thought Process: I forgive myself for believing that my arrival into the world meant...</p>
+          <textarea id="d4_forgive" placeholder="Complete this statement..."></textarea>
+          <p style="margin-top:12px;">In revealing this belief, I allow myself to rewire it into: I choose to know that I am...</p>
+          <textarea id="d4_rewire" placeholder="Complete this statement..."></textarea>
+        </div>
+        <div class="question-block">
+          <label>Day Four Journal: Reflect and write about where this early imprint shows up most in your life. Does it appear in how you ask for support, how you take up space, how safe you feel being here? What emotions arise when you acknowledge this thought?</label>
+          <textarea id="d4_journal" placeholder="Write freely..."></textarea>
+        </div>
+      </div>
+
+      <div id="day5" class="day-panel">
+        <span class="sub-label">Day Five</span>
+        <h3>The Worst Thought You Have About Yourself</h3>
+        <p>This is the thought that goes deeper than Day One, the one you have likely never said out loud. Naming it is not about proving it true. It is about finally letting the light in.</p>
+        <p><strong>Daily Observation Practice.</strong> Throughout the day, notice when this thought tries to hide behind other, smaller worries. Notice the moments it feels loudest. Pay attention to the emotions and bodily sensations that arise when it surfaces.</p>
+        <div class="rewire-block">
+          <p>Rewiring Thought Process: I forgive myself for believing I am...</p>
+          <textarea id="d5_forgive" placeholder="Complete this statement..."></textarea>
+          <p style="margin-top:12px;">In revealing this belief, I know the truth is: I am...</p>
+          <textarea id="d5_rewire" placeholder="Complete this statement..."></textarea>
+        </div>
+        <div class="question-block">
+          <label>Day Five Journal: Reflect and write about how long you have carried this thought, and what it has cost you to keep it hidden. What would it feel like to finally set it down? What emotions arise when you acknowledge this thought?</label>
+          <textarea id="d5_journal" placeholder="Write freely..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Centred Flow Practice -->
+    <div class="centred-flow">
+      <h2>The Centred Flow Practice</h2>
+      <p>This practice is designed to help bring you back into your body, return to presence, and centre your energy. It is simple yet profound, reconnecting the heart and gut through the breath.</p>
+      <p><strong>The Centred Breath.</strong> Find a quiet moment. Sit or lie comfortably, close your eyes, and bring your attention inward. Place one hand on your lower abdomen, just below the belly button, and the other hand on your heart. Imagine your breath as energy gently moving between your hands.</p>
+      <p>Inhale through your nose, guiding the breath from your belly to your heart. Exhale gently, sending the breath from your heart back down to your belly. Repeat this flow for ten to twenty breaths, letting the movement feel soft, slow and soothing.</p>
+      <p><strong>Reflection and Grounding.</strong> Once you have completed your breaths, return to your natural rhythm and sit quietly, tuning in to any sensations, emotions or insights that arise. To anchor the energy, gently wiggle your fingers and toes, feeling your breath and energy move down through your body, into your legs, your feet, and deep into the earth.</p>
+      <div class="action-cards">
+        <a class="action-card" href="/centred-breath">
+          <span class="action-card-label">Open practice</span>
+          <span class="action-card-title">Centred Flow Breathwork</span>
+        </a>
+      </div>
+      <div class="question-block" style="margin-top:16px;">
+        <label>What do I need to feel nourished and supported today? Is there anything I can do to honour what I have just released or remembered?</label>
+        <textarea id="grounding" placeholder="Write freely..."></textarea>
+      </div>
+    </div>
+
+    <!-- Heartfelt Reflections -->
+    <div class="heartfelt">
+      <h2>Heartfelt Reflections</h2>
+      <div class="question-block">
+        <label>What did I feel when I finally saw my Personal Lie written down in front of me?</label>
+        <textarea id="hf1" placeholder="Write freely..."></textarea>
+      </div>
+      <div class="question-block">
+        <label>What is different now that I have named it, forgiven it and breathed in the truth?</label>
+        <textarea id="hf2" placeholder="Write freely..."></textarea>
+      </div>
+      <div class="question-block">
+        <label>What intention do I want to carry into Module Four, reconnecting to my body?</label>
+        <textarea id="hf3" placeholder="Write freely..."></textarea>
+      </div>
+    </div>
+
+    <!-- Print button -->
+    <div class="print-btn">
+      <button class="btn-print" onclick="window.print()">Print or save as PDF</button>
+    </div>
+
+    <!-- Closing -->
+    <div class="divider-img-wrap">
+      <img class="divider-img" src="/personal-lie-closing.jpg" alt="You are not your Personal Lie">
+    </div>
+    <div class="closing-block">
+      <p>As we close this module, I want you to know how much courage it took to look this closely at a story you may have carried your whole life.</p>
+      <p>The lie was never the truth. It was a survival story your younger self built to make sense of something too big to hold in words. Now, with breath and compassionate witnessing, you get to set it down.</p>
+      <p>Every time it rises again, and it may, you now have a choice, to observe it, breathe, and return to what is true. This is not about never hearing the lie again, it is about no longer believing it is the whole story.</p>
+      <p>As you move into Module Four, reconnecting to your body, we go one layer deeper, learning to listen to what your body has been trying to tell you all along.</p>
+      <span class="sign">Big love Melissa x</span>
+      <div class="closing-nav">
+        <a class="nav-btn" href="/my-workbook">Back to My Workbook</a>
+        <a class="nav-btn primary" href="/week3-body-map">Module Four &rarr;</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    var PREFIX = 'fos_m3_';
+    var FIELDS = ['q1','q2','q3','q4','q5','thread','theme','lie','created-as','see-myself',
+      'd1_forgive','d1_rewire','d1_journal','d2_forgive','d2_rewire','d2_journal',
+      'd3_forgive','d3_rewire','d3_journal','d4_forgive','d4_rewire','d4_journal',
+      'd5_forgive','d5_rewire','d5_journal','grounding','hf1','hf2','hf3'];
+
+    FIELDS.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      try { var saved = localStorage.getItem(PREFIX + id); if (saved) el.value = saved; } catch(e) {}
+      el.addEventListener('input', function() {
+        try { localStorage.setItem(PREFIX + id, el.value); } catch(e) {}
+      });
+    });
+
+    function showDay(n, btn) {
+      document.querySelectorAll('.day-panel').forEach(function(p) { p.classList.remove('active'); });
+      document.querySelectorAll('.day-tab').forEach(function(b) { b.classList.remove('active'); });
+      var panel = document.getElementById('day' + n);
+      if (panel) panel.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
