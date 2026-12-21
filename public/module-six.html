@@ -1,206 +1,190 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module Six: From Blame to Self-Responsibility | Foundations of Self</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --cream: #faf5ee;
-    --burgundy: #5c2318;
-    --rose: #c4967a;
-    --brown: #4a3728;
-    --muted: #9a7d6e;
-    --light-rose: #f0e4d8;
-    --warm-white: #fdf9f4;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--brown); line-height: 1.8; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module Six: From Blame to Self-Responsibility | Foundations of Self</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #faf5ee; font-family: 'Lato', sans-serif; color: #4a3728; min-height: 100vh; padding: 0 0 72px; line-height: 1.75; }
 
-  .top-nav { background: var(--warm-white); border-bottom: 1px solid var(--light-rose); padding: 14px 24px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 100; }
-  .top-nav a { color: var(--muted); text-decoration: none; font-size: 13px; letter-spacing: 0.5px; }
-  .top-nav a:hover { color: var(--rose); }
-  .top-nav span { color: var(--light-rose); }
+    .top-bar { padding: 26px 26px 0; display: flex; align-items: center; justify-content: space-between; max-width: 760px; margin: 0 auto; }
+    .brand { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; }
+    .brand a { color: inherit; text-decoration: none; }
+    .saved { font-size: 11px; color: #9a7d6e; font-style: italic; opacity: 0; transition: opacity .3s; }
+    .saved.show { opacity: 1; }
 
-  .hero { background: transparent; padding: 32px 24px 0; text-align: center; }
-  .hero-eyebrow { font-size: 9px; letter-spacing: 5px; text-transform: uppercase; color: var(--rose); display: block; margin-bottom: 12px; }
-  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 6vw, 2.8rem); color: var(--burgundy); line-height: 1.2; max-width: 640px; margin: 0 auto; }
+    .page-title-block { max-width: 680px; margin: 32px auto 32px; padding: 0 24px; text-align: center; }
+    .section-tag { font-size: 9px; letter-spacing: 5px; text-transform: uppercase; color: #c4967a; display: block; margin-bottom: 12px; }
+    .page-title-block h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 6vw, 2.8rem); color: #5c2318; line-height: 1.2; font-weight: 400; margin-bottom: 18px; }
+    .page-title-block .opening-quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(.9rem, 2.5vw, 1.05rem); color: #9a7d6e; max-width: 500px; margin: 0 auto; line-height: 1.7; }
 
-  .container { max-width: 780px; margin: 0 auto; padding: 0 24px; }
-  .section { padding: 52px 0; border-bottom: 1px solid var(--light-rose); }
-  .section:last-child { border-bottom: none; }
+    .toolbar { text-align: center; margin: 0 auto 44px; }
+    .btn-soft { background: transparent; border: 1.5px solid #e8d9c4; color: #9a7d6e; border-radius: 50px; padding: 9px 20px; font-size: 13px; font-family: 'Lato', sans-serif; cursor: pointer; transition: all .2s; margin: 0 4px; }
+    .btn-soft:hover { border-color: #c4967a; color: #5c2318; }
 
-  .opening-quote { background: transparent; padding: 32px 24px; text-align: center; }
-  .opening-quote blockquote { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(.9rem, 2.5vw, 1.05rem); color: var(--muted); max-width: 500px; margin: 0 auto 10px; line-height: 1.7; }
-  .opening-quote cite { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--rose); font-style: normal; }
+    .content { max-width: 680px; margin: 0 auto; padding: 0 24px; }
 
-  .divider-img { max-width: 780px; width: 100%; display: block; margin: 36px auto; border-radius: 12px; }
+    .teaching { margin-bottom: 48px; }
+    .teach-label { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: #c4967a; margin-bottom: 10px; }
+    .teach-title { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 4vw, 2rem); color: #5c2318; font-weight: 400; line-height: 1.3; margin-bottom: 18px; }
+    .teach-body { font-size: .97rem; color: #4a3728; line-height: 1.85; }
+    .teach-body p { margin-bottom: 16px; }
+    .teach-body p:last-child { margin-bottom: 0; }
+    .teach-pull { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.08rem; color: #5c2318; border-left: 3px solid #c4967a; padding: 12px 18px; margin: 24px 0; background: #f9f3eb; border-radius: 0 12px 12px 0; line-height: 1.65; }
 
-  .section-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--rose); margin-bottom: 10px; }
-  h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 3.5vw, 2.1rem); color: var(--burgundy); margin-bottom: 20px; line-height: 1.3; }
-  h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--burgundy); margin-bottom: 14px; }
-  p { margin-bottom: 16px; font-size: 15.5px; color: var(--brown); }
-  p:last-child { margin-bottom: 0; }
+    .divider { width: 40px; height: 1px; background: #c4967a; margin: 44px auto; opacity: .35; }
+    .divider-img { width: 100%; display: block; margin: 48px 0; border-radius: 20px; }
 
-  .journal-block { background: var(--warm-white); border-left: 3px solid var(--rose); padding: 24px 28px; border-radius: 0 12px 12px 0; margin: 20px 0; }
-  .journal-block label { display: block; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.05rem; color: var(--burgundy); margin-bottom: 10px; }
-  .journal-block textarea { width: 100%; min-height: 90px; border: 1px solid #e8d5c4; border-radius: 8px; padding: 12px 14px; font-family: 'Lato', sans-serif; font-size: 14.5px; color: var(--brown); background: #fff; resize: vertical; outline: none; transition: border-color 0.2s; }
-  .journal-block textarea:focus { border-color: var(--rose); }
-  .autosave-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; letter-spacing: 0.3px; }
+    .card { background: #fff; border-radius: 22px; padding: 28px 26px; box-shadow: 0 4px 32px rgba(92,35,24,.07); margin-bottom: 32px; }
+    .pull { background: #f9f3eb; border-left: 3px solid #c4967a; border-radius: 0 12px 12px 0; padding: 14px 18px; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; color: #5c2318; margin-bottom: 22px; }
+    .prompt { margin-bottom: 22px; }
+    .prompt:last-child { margin-bottom: 0; }
+    .q { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.02rem; color: #5c2318; line-height: 1.6; margin-bottom: 10px; }
+    .q::before { content: '\2726  '; color: #c4967a; font-style: normal; font-size: .8rem; }
 
-  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 20px; }
-  .teaching-card { background: var(--warm-white); border: 1px solid var(--light-rose); border-radius: 12px; padding: 22px; }
-  .teaching-card .icon { font-size: 1.5rem; margin-bottom: 10px; }
-  .teaching-card h4 { font-family: 'Playfair Display', serif; color: var(--burgundy); font-size: 1rem; margin-bottom: 8px; }
-  .teaching-card p { font-size: 14px; margin: 0; }
+    textarea { width: 100%; background: #fdfaf6; border: 1px solid #e8d9c4; border-radius: 12px; padding: 13px 15px; font-family: 'Lato', sans-serif; font-size: .96rem; color: #4a3728; resize: vertical; min-height: 92px; line-height: 1.7; outline: none; transition: border-color .2s; }
+    textarea:focus { border-color: #c4967a; }
+    textarea::placeholder { color: #c9b8a6; font-style: italic; }
+    .autosave-note { font-size: 11px; color: #c4967a; font-style: italic; margin-top: 6px; }
 
-  .highlight-box { background: linear-gradient(135deg, #fdf0e8, #f5e4d4); border-left: 4px solid var(--rose); border-radius: 0 12px 12px 0; padding: 22px 24px; margin: 20px 0; }
-  .highlight-box p { margin: 0; font-style: italic; color: var(--burgundy); font-size: 15px; }
+    .concept-cards { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
+    .concept-card { background: #fff; border-radius: 18px; padding: 20px 22px; box-shadow: 0 3px 20px rgba(92,35,24,.07); display: flex; gap: 16px; align-items: flex-start; }
+    .concept-icon { flex-shrink: 0; margin-top: 2px; }
+    .concept-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: #5c2318; font-weight: 400; margin-bottom: 6px; }
+    .concept-desc { font-size: .9rem; color: #6b5144; line-height: 1.75; }
 
-  .blame-list { list-style: none; padding: 0; margin-top: 16px; }
-  .blame-list li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-bottom: 1px solid var(--light-rose); font-size: 14.5px; }
-  .blame-list li:last-child { border-bottom: none; }
-  .blame-list li strong { color: var(--burgundy); min-width: 180px; font-weight: 700; }
-  .blame-list-wrap { background: var(--warm-white); border: 1px solid var(--light-rose); border-radius: 12px; overflow: hidden; margin-top: 20px; }
+    .blame-list-wrap { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 3px 20px rgba(92,35,24,.07); margin-top: 20px; }
+    .blame-list { list-style: none; padding: 0; }
+    .blame-list li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 20px; border-bottom: 1px solid #f0e8dc; font-size: .9rem; }
+    .blame-list li:last-child { border-bottom: none; }
+    .blame-list li strong { color: #5c2318; min-width: 180px; font-weight: 700; flex-shrink: 0; }
 
-  .quote-pull { text-align: center; padding: 32px 24px; margin: 24px 0; }
-  .quote-pull p { font-family: 'Playfair Display', serif; font-size: clamp(1.1rem, 2.5vw, 1.4rem); font-style: italic; color: var(--burgundy); line-height: 1.5; margin: 0; }
-  .quote-pull cite { display: block; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 10px; font-style: normal; font-family: 'Lato', sans-serif; }
+    .practice-card { background: #fff; border: 1.5px solid #e8d9c4; border-radius: 18px; padding: 28px 30px; margin: 24px 0; }
+    .practice-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 10px; }
+    .practice-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #5c2318; font-weight: 400; margin-bottom: 16px; }
+    .breath-steps { list-style: none; padding: 0; margin: 20px 0; counter-reset: step; }
+    .breath-steps li { display: flex; gap: 14px; align-items: flex-start; padding: 10px 0; counter-increment: step; }
+    .breath-steps li::before { content: counter(step); min-width: 28px; height: 28px; border: 1.5px solid #c4967a; color: #c4967a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-family: 'Playfair Display', serif; flex-shrink: 0; }
+    .breath-steps li p { margin: 0; font-size: .9rem; color: #4a3728; padding-top: 4px; }
 
-  .practice-card { background: linear-gradient(135deg, #fdf0e8, #f5e4d4); border-radius: 16px; padding: 32px; margin: 24px 0; }
-  .practice-card .practice-label { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--rose); font-weight: 700; margin-bottom: 10px; }
-  .practice-card h3 { color: var(--burgundy); }
-  .practice-card p { color: var(--brown); }
-  .breath-steps { list-style: none; padding: 0; margin: 20px 0; counter-reset: step; }
-  .breath-steps li { display: flex; gap: 14px; align-items: flex-start; padding: 10px 0; counter-increment: step; }
-  .breath-steps li::before { content: counter(step); min-width: 28px; height: 28px; background: var(--burgundy); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
-  .breath-steps li p { margin: 0; font-size: 14.5px; color: var(--brown); padding-top: 3px; }
+    .meditation-wrap { background: #f9f3eb; border-radius: 18px; padding: 28px 30px; margin: 24px 0; }
+    .coming-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 8px; }
+    .meditation-wrap h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: #5c2318; font-weight: 400; margin-bottom: 10px; }
+    .script { font-family: 'Playfair Display', serif; font-style: italic; font-size: .95rem; color: #5c2318; line-height: 1.9; margin-top: 16px; }
+    .script p { margin-bottom: 12px; }
+    .script p:last-child { margin-bottom: 0; }
 
-  .meditation-placeholder { background: var(--warm-white); border: 1.5px dashed var(--rose); border-radius: 14px; padding: 28px 32px; margin: 24px 0; }
-  .meditation-placeholder .coming-label { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--rose); font-weight: 700; margin-bottom: 8px; }
-  .meditation-placeholder h3 { color: var(--burgundy); margin-bottom: 12px; }
-  .meditation-placeholder .script { background: rgba(196,150,122,0.1); border-radius: 10px; padding: 20px 22px; margin-top: 16px; font-size: 14.5px; color: var(--brown); line-height: 1.9; font-style: italic; }
-  .meditation-placeholder .script p { margin-bottom: 12px; font-size: 14.5px; }
-  .meditation-placeholder .script p:last-child { margin-bottom: 0; }
+    .action-cards { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+    .action-card { background: #fff; border-radius: 18px; padding: 20px 22px; box-shadow: 0 3px 20px rgba(92,35,24,.07); display: flex; gap: 16px; align-items: flex-start; }
+    .action-num { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #c4967a; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: .9rem; color: #c4967a; }
+    .action-body { flex: 1; }
+    .action-label { font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; margin-bottom: 4px; }
+    .action-desc { font-size: .86rem; color: #9a7d6e; font-style: italic; margin-bottom: 10px; }
+    .action-link { display: inline-block; font-size: .86rem; color: #9a7d6e; text-decoration: none; border: 1px solid #e8d9c4; border-radius: 30px; padding: 6px 16px; transition: all .2s; }
+    .action-link:hover { color: #5c2318; border-color: #c4967a; }
 
-  .action-section { background: var(--burgundy); padding: 60px 0; }
-  .action-section h2 { color: #fff; text-align: center; margin-bottom: 8px; }
-  .action-section .subtitle { color: rgba(255,255,255,0.65); text-align: center; font-size: 15px; margin-bottom: 36px; }
-  .action-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
-  .action-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 14px; padding: 26px 24px; display: flex; flex-direction: column; }
-  .action-card h4 { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.1rem; margin-bottom: 8px; }
-  .action-card p { color: rgba(255,255,255,0.7); font-size: 14px; flex: 1; margin-bottom: 20px; }
-  .action-card a { display: inline-block; background: var(--rose); color: #fff; text-decoration: none; padding: 10px 20px; border-radius: 50px; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; text-align: center; transition: opacity 0.2s; }
-  .action-card a:hover { opacity: 0.85; }
+    .closing-card { background: linear-gradient(135deg, #f6ede1, #faf5ee); border: 1px solid #e8d9c4; border-radius: 22px; padding: 36px 30px; text-align: center; margin-top: 48px; }
+    .closing-card p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; line-height: 1.95; color: #5c2318; }
+    .sign { color: #c4967a; display: block; margin-top: 14px; }
+    .nav-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+    .link-btn { font-size: 13px; color: #9a7d6e; text-decoration: none; border: 1px solid #e8d9c4; border-radius: 30px; padding: 8px 18px; transition: all .2s; }
+    .link-btn:hover { color: #5c2318; border-color: #c4967a; }
 
-  .progress-bar { background: var(--light-rose); border-radius: 50px; height: 6px; margin: 12px 0 20px; }
-  .progress-fill { background: var(--rose); height: 6px; border-radius: 50px; transition: width 0.4s; }
-
-  .closing-section { background: var(--warm-white); padding: 52px 0; text-align: center; }
-  .closing-affirmation { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.25rem; color: var(--burgundy); max-width: 580px; margin: 0 auto 24px; line-height: 1.6; }
-  .closing-sign { color: var(--muted); font-size: 15px; }
-
-  .print-bar { background: var(--warm-white); border-top: 1px solid var(--light-rose); padding: 16px 24px; text-align: right; position: sticky; bottom: 0; z-index: 90; }
-  .print-btn { background: var(--rose); color: #fff; border: none; padding: 10px 24px; border-radius: 50px; font-size: 13px; font-weight: 700; cursor: pointer; letter-spacing: 0.5px; transition: opacity 0.2s; }
-  .print-btn:hover { opacity: 0.85; }
-
-  @media (max-width: 600px) {
-    .hero { padding: 48px 20px 40px; }
-    .opening-quote { padding: 36px 24px; }
-    .meditation-placeholder { padding: 22px 20px; }
-  }
-  @media print {
-    .top-nav, .print-bar, .action-section { display: none !important; }
-    .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .opening-quote { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    body { background: #fff; }
-    textarea { border: 1px solid #ccc; }
-  }
-</style>
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar, .top-bar .saved, .nav-links, .action-link { display: none; }
+      .card, .concept-card, .action-card, .practice-card { box-shadow: none; border: 1px solid #e8d9c4; }
+      textarea { border: 1px solid #ccc; background: #fff; min-height: 120px; }
+      .divider-img { border-radius: 0; }
+    }
+  </style>
 </head>
 <body>
 
-<nav class="top-nav">
-  <a href="/my-workbook">My Workbook</a>
-  <span>/</span>
-  <a href="#">Module Six</a>
-</nav>
-
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-eyebrow">Foundations of Self &middot; Module Six</div>
-  <h1>From Blame to Self-Responsibility</h1>
-</div>
-
-<!-- OPENING QUOTE -->
-<div class="opening-quote">
-  <blockquote>"Your task is not to seek love, but merely to seek and find all the barriers within yourself that you have built against it. Love is the bridge between you and everything."</blockquote>
-  <cite>Rumi</cite>
-</div>
-
-<!-- PROGRESS -->
-<div class="container" style="padding-top:24px;">
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
-    <span style="font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;">Module Progress</span>
-    <span style="font-size:12px;color:var(--rose);font-weight:700;" id="progress-pct">0%</span>
+  <div class="top-bar">
+    <span class="brand"><a href="/my-workbook">My Workbook</a></span>
+    <span class="saved" id="saved">saved</span>
   </div>
-  <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
-</div>
 
-<!-- OPENING TO LOVE -->
-<div class="container">
-  <div class="section">
-    <div class="section-label">Opening</div>
-    <h2>Opening to Love</h2>
-    <p>You have revealed and opened to parts of yourself that you had not been aware of. You have brought the unconscious limits which you created from the past into your consciousness to be seen. In the seeing, you have separated yourself from your thoughts and become the observer. You have started to feel safe to drop into your body, to reconnect and feel. Through this, you have begun the process of healing those wounded aspects of yourself.</p>
-    <p>So why have we done all of this? To love and embody all of who you are. To now come to the place where you return to love, self love, and begin to trust and flow with what serves you in each moment. To make aligned choices that call in new opportunities because you now believe you are worthy to receive.</p>
-    <p>In facing your shadow, the parts you once thought were unlovable, you are reconnecting with your truth: love. When you see life through the lens of love, your perspective shifts from judgment and comparison to empathy and compassion. It dissolves the illusion of separation created by the mind and anchors you into deeper connection, with others and with yourself.</p>
-
-    <div class="highlight-box">
-      <p>"In facing your shadow, the parts you once thought were unlovable, you are reconnecting with your truth. And your truth is love."</p>
-    </div>
+  <div class="page-title-block">
+    <span class="section-tag">Foundations of Self &middot; Module Six</span>
+    <h1>From Blame to Self-Responsibility</h1>
+    <p class="opening-quote">"Your task is not to seek love, but merely to seek and find all the barriers within yourself that you have built against it. Love is the bridge between you and everything." &mdash; Rumi</p>
   </div>
-</div>
 
-<!-- ADDRESSING BLAME AND SHAME -->
-<div class="container">
-  <div class="section">
-    <div class="section-label">The Shadow Work</div>
-    <h2>Addressing Blame and Shame</h2>
-    <p>In this stage of the shadow process, we begin to unpack the energy of shame and blame, and return to the truth underneath them: compassion, accountability, and love.</p>
-    <p>When we see how shame and blame have shaped us, we unlock the possibility for deep self forgiveness. This opens the door to worthiness. It allows you to receive love, even when you are not perfect. Even when you have reacted or self sabotaged. Even when you have blamed or avoided. Because love is available even there.</p>
-    <p>This is the shift from victim to victor. From surviving your story to reclaiming it.</p>
+  <div class="toolbar">
+    <button class="btn-soft" onclick="window.print()">Print or save a copy</button>
+    <button class="btn-soft" onclick="clearAll()">Clear my entries</button>
+  </div>
 
-    <div class="card-grid">
-      <div class="teaching-card">
-        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5c2318" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg></div>
-        <h4>From Victim to Victor</h4>
-        <p>Seeing how shame and blame shaped you is not about punishment. It is the doorway to compassion, accountability, and deep self forgiveness.</p>
-      </div>
-      <div class="teaching-card">
-        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c4967a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
-        <h4>Love Is Available</h4>
-        <p>Even when you have reacted, avoided, or blamed. Love is not conditional on perfection. It is always available, and it starts within you.</p>
-      </div>
-      <div class="teaching-card">
-        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5c2318" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
-        <h4>Reclaiming Your Story</h4>
-        <p>This is not about erasing the past. It is about shifting from "this happened to me" to "this is what I am building from."</p>
+  <div class="content">
+
+    <!-- TEACHING: OPENING TO LOVE -->
+    <div class="teaching">
+      <div class="teach-label">Opening</div>
+      <div class="teach-title">Opening to Love</div>
+      <div class="teach-body">
+        <p>You have revealed and opened to parts of yourself that you had not been aware of. You have brought the unconscious limits which you created from the past into your consciousness to be seen. In the seeing, you have separated yourself from your thoughts and become the observer. You have started to feel safe to drop into your body, to reconnect and feel. Through this, you have begun the process of healing those wounded aspects of yourself.</p>
+        <p>So why have we done all of this? To love and embody all of who you are. To now come to the place where you return to love, self love, and begin to trust and flow with what serves you in each moment. To make aligned choices that call in new opportunities because you now believe you are worthy to receive.</p>
+        <p>In facing your shadow, the parts you once thought were unlovable, you are reconnecting with your truth: love. When you see life through the lens of love, your perspective shifts from judgment and comparison to empathy and compassion. It dissolves the illusion of separation created by the mind and anchors you into deeper connection, with others and with yourself.</p>
+        <div class="teach-pull">"In facing your shadow, the parts you once thought were unlovable, you are reconnecting with your truth. And your truth is love."</div>
       </div>
     </div>
-  </div>
-</div>
 
-<!-- MOVING FROM BLAME TO SELF-RESPONSIBILITY -->
-<div class="container">
-  <div class="section">
-    <div class="section-label">The Shift</div>
-    <h2>Moving From Blame to Self-Responsibility</h2>
-    <p>Blame often creates a fog that makes it hard, if not impossible, to see a situation from another perspective. But here is the good news: blaming is a learned behaviour, and that means it can be unlearned.</p>
-    <p>This module gives you the tools to recognise where you project or externalise pain through blame, and how to shift into self responsibility, not to shame yourself, but to empower yourself.</p>
+    <!-- TEACHING: ADDRESSING BLAME AND SHAME -->
+    <div class="teaching">
+      <div class="teach-label">The Shadow Work</div>
+      <div class="teach-title">Addressing Blame and Shame</div>
+      <div class="teach-body">
+        <p>In this stage of the shadow process, we begin to unpack the energy of shame and blame, and return to the truth underneath them: compassion, accountability, and love.</p>
+        <p>When we see how shame and blame have shaped us, we unlock the possibility for deep self forgiveness. This opens the door to worthiness. It allows you to receive love, even when you are not perfect. Even when you have reacted or self sabotaged. Even when you have blamed or avoided. Because love is available even there.</p>
+        <p>This is the shift from victim to victor. From surviving your story to reclaiming it.</p>
+      </div>
+    </div>
 
-    <h3 style="margin-top:28px;">Long Term Consequences of Chronic Blame</h3>
+    <div class="concept-cards">
+      <div class="concept-card">
+        <div class="concept-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5c2318" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+        </div>
+        <div>
+          <div class="concept-name">From Victim to Victor</div>
+          <div class="concept-desc">Seeing how shame and blame shaped you is not about punishment. It is the doorway to compassion, accountability, and deep self forgiveness.</div>
+        </div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c4967a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <div>
+          <div class="concept-name">Love Is Available</div>
+          <div class="concept-desc">Even when you have reacted, avoided, or blamed. Love is not conditional on perfection. It is always available, and it starts within you.</div>
+        </div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5c2318" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div>
+          <div class="concept-name">Reclaiming Your Story</div>
+          <div class="concept-desc">This is not about erasing the past. It is about shifting from "this happened to me" to "this is what I am building from."</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEACHING: MOVING FROM BLAME TO SELF-RESPONSIBILITY -->
+    <div class="teaching">
+      <div class="teach-label">The Shift</div>
+      <div class="teach-title">Moving From Blame to Self-Responsibility</div>
+      <div class="teach-body">
+        <p>Blame often creates a fog that makes it hard, if not impossible, to see a situation from another perspective. But here is the good news: blaming is a learned behaviour, and that means it can be unlearned.</p>
+        <p>This module gives you the tools to recognise where you project or externalise pain through blame, and how to shift into self responsibility, not to shame yourself, but to empower yourself.</p>
+        <p><strong style="color:#5c2318;">Long term consequences of chronic blame:</strong></p>
+      </div>
+    </div>
+
     <div class="blame-list-wrap">
       <ul class="blame-list">
         <li><strong>Depression</strong> Internalised anger and shame weigh down the emotional system.</li>
@@ -214,71 +198,52 @@
       </ul>
     </div>
 
-    <div class="highlight-box" style="margin-top:24px;">
-      <p>"Blaming is a learned behaviour, and that means it can be unlearned."</p>
-    </div>
-  </div>
-</div>
+    <div class="teach-pull" style="margin-top: 32px;">"Blaming is a learned behaviour, and that means it can be unlearned."</div>
 
+    <img src="/carrying it all .jpg" alt="" class="divider-img">
 
-<img src="/carrying it all .jpg" alt="" class="divider-img">
-
-<!-- BLAME IS EASY, BUT STAYING STUCK IS EXHAUSTING -->
-<div class="container">
-  <div class="section">
-    <div class="section-label">The Turning Point</div>
-    <h2>Blame Is Easy. Staying Stuck Is Exhausting.</h2>
-
-    <div class="quote-pull">
-      <p>"Blame is simply the discharging of discomfort and pain. It has an inverse relationship with accountability."</p>
-      <cite>Brene Brown</cite>
+    <!-- TEACHING: BLAME IS EASY -->
+    <div class="teaching">
+      <div class="teach-label">The Turning Point</div>
+      <div class="teach-title">Blame Is Easy. Staying Stuck Is Exhausting.</div>
+      <div class="teach-body">
+        <div class="teach-pull" style="margin-top: 0;">"Blame is simply the discharging of discomfort and pain. It has an inverse relationship with accountability."<br><br><span style="font-family:'Lato',sans-serif;font-size:.82rem;letter-spacing:2px;text-transform:uppercase;font-style:normal;color:#c4967a;">Brene Brown</span></div>
+        <p>Blame is a form of resistance. It blocks healing. It says, "This pain is someone else's fault," which keeps you disempowered and reactive. Blaming others or yourself may feel protective in the moment, but long term, it keeps you stuck. It becomes easier to stay in the story than to rewrite it. But growth asks more of us.</p>
+        <p>When you shift into self responsibility, you stop trying to control life and begin co-creating with it. Blame disconnects you from your deeper feelings, especially unworthiness and fear. It keeps you in your head, in judgment, in chaos.</p>
+        <p>Taking full responsibility for your internal experience, even when it is painful, is how you break the cycle. This includes releasing the need to blame your parents, your partner, your past, the system, or even yourself.</p>
+        <p>When you shift out of blame, you make room for choice. For compassion. For a deeper truth.</p>
+        <div class="teach-pull">Self-responsibility does not mean self-blame. It means returning to your power.</div>
+      </div>
     </div>
 
-    <p>Blame is a form of resistance. It blocks healing. It says, "This pain is someone else's fault," which keeps you disempowered and reactive. Blaming others or yourself may feel protective in the moment, but long term, it keeps you stuck. It becomes easier to stay in the story than to rewrite it. But growth asks more of us.</p>
-    <p>When you shift into self responsibility, you stop trying to control life and begin co-creating with it. Blame disconnects you from your deeper feelings, especially unworthiness and fear. It keeps you in your head, in judgment, in chaos.</p>
-    <p>Taking full responsibility for your internal experience, even when it is painful, is how you break the cycle. This includes releasing the need to blame your parents, your partner, your past, the system, or even yourself.</p>
-    <p>When you shift out of blame, you make room for choice. For compassion. For a deeper truth.</p>
-
-    <div class="highlight-box">
-      <p>"Self-responsibility doesn't mean self-blame. It means returning to your power."</p>
-    </div>
-  </div>
-</div>
-
-<!-- PROJECTION AND THE PAIN BODY -->
-<div class="container">
-  <div class="section">
-    <div class="section-label">The Deeper Work</div>
-    <h2>Projection and the Pain Body</h2>
-
-    <div class="quote-pull">
-      <p>"When your consciousness is directed outward, mind and world arise. When it is directed inwards, it realises its own source and returns home to the unmanifested."</p>
-      <cite>Eckhart Tolle</cite>
+    <!-- TEACHING: PROJECTION AND PAIN BODY -->
+    <div class="teaching">
+      <div class="teach-label">The Deeper Work</div>
+      <div class="teach-title">Projection and the Pain Body</div>
+      <div class="teach-body">
+        <div class="teach-pull" style="margin-top: 0;">"When your consciousness is directed outward, mind and world arise. When it is directed inwards, it realises its own source and returns home to the unmanifested."<br><br><span style="font-family:'Lato',sans-serif;font-size:.82rem;letter-spacing:2px;text-transform:uppercase;font-style:normal;color:#c4967a;">Eckhart Tolle</span></div>
+        <p>When you notice yourself blaming, stop and bring your awareness within. Focus not on what you are blaming, but on what it is activating inside you. That external trigger is a reflection of the pain body, the stored emotional energy that seeks release through projection. Instead of discharging it outward, pause. Witness. Feel.</p>
+        <p>Do not think about it. Do not judge it. Do not make an identity out of it. Simply stay. Feel. Breathe. In this presence, you become the silent watcher. You begin to break the energetic link between your pain and the thought processes keeping it alive. With sustained awareness, the emotional charge begins to dissolve, not through effort, but through presence.</p>
+        <p>When we bring the nervous system back into regulation and coherence, when thought and body align, we are no longer reacting from the past. We are responding from presence. And from here, self love becomes real. Not through affirmations, but through alignment.</p>
+      </div>
     </div>
 
-    <p>When you notice yourself blaming, stop and bring your awareness within. Focus not on what you are blaming, but on what it is activating inside you. That external trigger is a reflection of the pain body, the stored emotional energy that seeks release through projection. Instead of discharging it outward, pause. Witness. Feel.</p>
-    <p>Do not think about it. Do not judge it. Do not make an identity out of it. Simply stay. Feel. Breathe. In this presence, you become "the silent watcher." You begin to break the energetic link between your pain and the thought processes keeping it alive. With sustained awareness, the emotional charge begins to dissolve, not through effort, but through presence.</p>
-    <p>You may even notice how attached you have been to the pain. How much of your identity has been shaped by the cycle of blame, reactivity, and emotional addiction. Often what we project onto others are just distractions from our own discomfort. When we do not have the tools to process our emotions, we discharge them outward.</p>
-    <p>When we bring the nervous system back into regulation and coherence, when thought and body align, we are no longer reacting from the past. We are responding from presence. And from here, self love becomes real. Not through affirmations, but through alignment.</p>
-
-    <div class="highlight-box">
-      <p>"Not through affirmations, but through alignment."</p>
+    <div class="card">
+      <div class="prompt">
+        <div class="q">When you notice yourself blaming right now, what is it activating inside you? What is the feeling underneath?</div>
+        <textarea id="j-projection" placeholder="Bring your awareness within. What is really here..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
     </div>
 
-    <div class="journal-block">
-      <label>When you notice yourself blaming right now, what is it activating inside you? What is the feeling underneath?</label>
-      <textarea id="j-projection" placeholder="Bring your awareness within. What is really here..."></textarea>
-      <div class="autosave-note">Autosaved as you write</div>
+    <!-- PRESENCE PRACTICE -->
+    <div class="teaching">
+      <div class="teach-label">Somatic Practice</div>
+      <div class="teach-title">Presence Practice: Breath and Body Reset</div>
+      <div class="teach-body">
+        <p>In moments of blame or reactivity, what your nervous system is often calling for is presence, a return to the moment, to the breath, and to your body. This practice is designed to gently anchor you back into yourself when you are tempted to abandon your power through blame or disconnection.</p>
+      </div>
     </div>
-  </div>
-</div>
-
-<!-- PRESENCE PRACTICE: BREATH AND BODY RESET -->
-<div class="container">
-  <div class="section">
-    <div class="section-label">Somatic Practice</div>
-    <h2>Presence Practice: Breath and Body Reset</h2>
-    <p>In moments of blame or reactivity, what your nervous system is often calling for is presence, a return to the moment, to the breath, and to your body. This practice is designed to gently anchor you back into yourself when you are tempted to abandon your power through blame or disconnection.</p>
 
     <div class="practice-card">
       <div class="practice-label">Breath and Body Presence Sequence</div>
@@ -290,29 +255,28 @@
         <li><p>Exhale gently through your mouth for a count of 6 to 8 with a soft sigh.</p></li>
         <li><p>Repeat for 3 to 5 rounds.</p></li>
       </ul>
-      <p>Then say softly to yourself: <em>"In this moment, I choose to stay. I choose presence."</em></p>
-      <p>Notice what sensations arise in your body. Let go of needing to change them. Just witness with compassion.</p>
+      <p style="margin-top: 16px; font-size: .95rem; color: #4a3728;">Then say softly to yourself: <em>"In this moment, I choose to stay. I choose presence."</em></p>
+      <p style="margin-top: 10px; font-size: .95rem; color: #4a3728;">Notice what sensations arise in your body. Let go of needing to change them. Just witness with compassion.</p>
     </div>
 
-    <div class="journal-block">
-      <label>This is how you disrupt old patterns, not by force, but by presence. What did you notice?</label>
-      <textarea id="j-breath-reset" placeholder="What shifted in your body or mind as you breathed..."></textarea>
-      <div class="autosave-note">Autosaved as you write</div>
+    <div class="card">
+      <div class="prompt">
+        <div class="q">This is how you disrupt old patterns, not by force, but by presence. What did you notice?</div>
+        <textarea id="j-breath-reset" placeholder="What shifted in your body or mind as you breathed..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
     </div>
-  </div>
-</div>
 
-<!-- MEDITATION FOR PRESENCE -->
-<div class="container">
-  <div class="section">
-    <div class="section-label">Guided Meditation</div>
-    <h2>Meditation for Presence</h2>
+    <!-- MEDITATION FOR PRESENCE -->
+    <div class="teaching">
+      <div class="teach-label">Guided Meditation</div>
+      <div class="teach-title">Meditation for Presence</div>
+    </div>
 
-    <div class="meditation-placeholder">
+    <div class="meditation-wrap">
       <div class="coming-label">Coming Soon</div>
       <h3>A Guided Recording Is on Its Way</h3>
-      <p style="color:var(--brown);">A guided audio meditation for this practice is coming soon. For now, you can read the following script slowly while breathing with intention. Let each word land before you move to the next.</p>
-
+      <p style="font-size: .9rem; color: #4a3728; margin-top: 8px;">A guided audio meditation for this practice is coming soon. For now, read the following script slowly while breathing with intention. Let each word land before you move to the next.</p>
       <div class="script">
         <p>Sit or lie down comfortably. Gently close your eyes. Place one hand on your belly and the other over your heart.</p>
         <p>Breathe in slowly through your nose, feel your belly rise. Hold for a moment at the top. Breathe out gently through your mouth with a sigh, feel your body soften. Repeat for 3 to 5 breaths.</p>
@@ -323,171 +287,175 @@
         <p>You have just broken the cycle, not through resistance, but through conscious presence.</p>
       </div>
     </div>
-  </div>
-</div>
 
-<!-- BLAME OBSERVATION PRACTICE -->
-<div class="container">
-  <div class="section">
-    <div class="section-label">Observing Your Triggers</div>
-    <h2>Observing Your Shame and Blame Triggers</h2>
-    <p>Blaming is often a protective response, a way to deflect attention from deep discomfort, especially shame. For many, blame is learned early in life and becomes a survival strategy when self soothing has not been developed. Blame may offer short term relief, but over time it distances us from our truth and disconnects us from our body.</p>
-    <p>Begin by breathing and returning to the body. Close your eyes and take 3 slow, conscious breaths. Inhale through the nose, exhale through the mouth with a sigh. Place a hand on your heart or belly. Feel what is present. Then work through the questions below.</p>
-
-    <div class="journal-block">
-      <label>What emotion am I really feeling underneath this blame?</label>
-      <textarea id="j-blame-1" placeholder="Go beneath the blame and name what is really there..."></textarea>
-      <div class="autosave-note">Autosaved as you write</div>
+    <!-- BLAME OBSERVATION PRACTICE -->
+    <div class="teaching">
+      <div class="teach-label">Observing Your Triggers</div>
+      <div class="teach-title">Observing Your Shame and Blame Triggers</div>
+      <div class="teach-body">
+        <p>Blaming is often a protective response, a way to deflect attention from deep discomfort, especially shame. For many, blame is learned early in life and becomes a survival strategy when self soothing has not been developed. Blame may offer short term relief, but over time it distances us from our truth and disconnects us from our body.</p>
+        <p>Begin by breathing and returning to the body. Close your eyes and take 3 slow, conscious breaths. Inhale through the nose, exhale through the mouth with a sigh. Place a hand on your heart or belly. Feel what is present. Then work through the questions below.</p>
+      </div>
     </div>
 
-    <div class="journal-block">
-      <label>Who or what am I trying to protect myself from right now?</label>
-      <textarea id="j-blame-2" placeholder="What feels threatening beneath this reaction..."></textarea>
-      <div class="autosave-note">Autosaved as you write</div>
+    <div class="card">
+      <div class="prompt">
+        <div class="q">What emotion am I really feeling underneath this blame?</div>
+        <textarea id="j-blame-1" placeholder="Go beneath the blame and name what is really there..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">Who or what am I trying to protect myself from right now?</div>
+        <textarea id="j-blame-2" placeholder="What feels threatening beneath this reaction..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">Does this blame remind me of something or someone from the past?</div>
+        <textarea id="j-blame-3" placeholder="Where have I felt this before..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">Am I trying to discharge pain because I do not yet know how to hold it?</div>
+        <textarea id="j-blame-4" placeholder="Be honest and gentle with yourself here..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
     </div>
 
-    <div class="journal-block">
-      <label>Does this blame remind me of something or someone from the past?</label>
-      <textarea id="j-blame-3" placeholder="Where have I felt this before..."></textarea>
-      <div class="autosave-note">Autosaved as you write</div>
+    <div class="teach-pull">Write it down. Let your insights flow without editing. See what wants to be witnessed. Then anchor with breath, come back to your body, and repeat: "I am safe to feel. I am safe to see."</div>
+
+    <img src="/connect within .png" alt="" class="divider-img">
+
+    <!-- JOURNAL PROMPTS -->
+    <div class="teaching">
+      <div class="teach-label">Journal Prompts</div>
+      <div class="teach-title">Go Deeper</div>
+      <div class="teach-body">
+        <p>These prompts invite you to explore your personal patterns of blame and self responsibility with honesty and compassion.</p>
+      </div>
     </div>
 
-    <div class="journal-block">
-      <label>Am I trying to discharge pain because I do not yet know how to hold it?</label>
-      <textarea id="j-blame-4" placeholder="Be honest and gentle with yourself here..."></textarea>
-      <div class="autosave-note">Autosaved as you write</div>
+    <div class="card">
+      <div class="prompt">
+        <div class="q">In what areas of my life do I still find myself in blame or victim mode?</div>
+        <textarea id="j-prompt-1" placeholder="Be honest with yourself here. There is no judgment, only awareness..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">What emotion is hiding underneath my need to blame?</div>
+        <textarea id="j-prompt-2" placeholder="Go beneath the story and into the feeling..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">What does self responsibility look like, and feel like, for me right now?</div>
+        <textarea id="j-prompt-3" placeholder="In your body, in your life, in your relationships..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">How would I show up differently if I truly believed I was safe to be accountable?</div>
+        <textarea id="j-prompt-4" placeholder="Imagine yourself stepping into this version of you..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
     </div>
 
-    <div class="highlight-box" style="margin-top:8px;">
-      <p>Write it down. Let your insights flow without editing. See what wants to be witnessed. Then anchor with breath, come back to your body, and repeat: "I am safe to feel. I am safe to see."</p>
-    </div>
-  </div>
-</div>
-
-
-<img src="/connect within .png" alt="" class="divider-img">
-
-<!-- JOURNAL PROMPTS -->
-<div class="container">
-  <div class="section">
-    <div class="section-label">Journal Prompts</div>
-    <h2>Go Deeper</h2>
-    <p>These prompts invite you to explore your personal patterns of blame and self responsibility with honesty and compassion.</p>
-
-    <div class="journal-block">
-      <label>In what areas of my life do I still find myself in blame or victim mode?</label>
-      <textarea id="j-prompt-1" placeholder="Be honest with yourself here. There is no judgment, only awareness..."></textarea>
-      <div class="autosave-note">Autosaved as you write</div>
+    <!-- HEARTFELT REFLECTIONS -->
+    <div class="teaching">
+      <div class="teach-label">Heartfelt Reflections</div>
+      <div class="teach-title">Let These Land in Your Heart</div>
+      <div class="teach-body">
+        <p>You have done deep work to unearth patterns, reveal unconscious blame, and begin to step into ownership. This is not just about healing. It is about claiming your power and becoming the safe place you have always needed.</p>
+      </div>
     </div>
 
-    <div class="journal-block">
-      <label>What emotion is hiding underneath my need to blame?</label>
-      <textarea id="j-prompt-2" placeholder="Go beneath the story and into the feeling..."></textarea>
-      <div class="autosave-note">Autosaved as you write</div>
+    <div class="card">
+      <div class="prompt">
+        <div class="q">What part of me is ready to be seen and held with love instead of blamed?</div>
+        <textarea id="j-reflect-1" placeholder="What part of you has been waiting for this kind of love..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">How can I create safety for myself in moments of emotional discomfort?</div>
+        <textarea id="j-reflect-2" placeholder="What practices, anchors, or words bring you back to yourself..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">What would my life look and feel like if I fully trusted myself to respond instead of react?</div>
+        <textarea id="j-reflect-3" placeholder="Let yourself dream into this version of your life..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
     </div>
 
-    <div class="journal-block">
-      <label>What does self responsibility look like, and feel like, for me right now?</label>
-      <textarea id="j-prompt-3" placeholder="In your body, in your life, in your relationships..."></textarea>
-      <div class="autosave-note">Autosaved as you write</div>
+    <!-- ACTION CARDS -->
+    <div class="teaching">
+      <div class="teach-label">Your Practices</div>
+      <div class="teach-title">Module Six Guided Practices</div>
+      <div class="teach-body">
+        <p>Continue your work with these guided practices.</p>
+      </div>
     </div>
 
-    <div class="journal-block">
-      <label>How would I show up differently if I truly believed I was safe to be accountable?</label>
-      <textarea id="j-prompt-4" placeholder="Imagine yourself stepping into this version of you..."></textarea>
-      <div class="autosave-note">Autosaved as you write</div>
-    </div>
-  </div>
-</div>
-
-<!-- HEARTFELT REFLECTIONS -->
-<div class="container">
-  <div class="section">
-    <div class="section-label">Heartfelt Reflections</div>
-    <h2>Let These Land in Your Heart</h2>
-    <p>You have done deep work to unearth patterns, reveal unconscious blame, and begin to step into ownership. This is not just about healing. It is about claiming your power and becoming the safe place you have always needed.</p>
-
-    <div class="journal-block">
-      <label>What part of me is ready to be seen and held with love instead of blamed?</label>
-      <textarea id="j-reflect-1" placeholder="What part of you has been waiting for this kind of love..."></textarea>
-      <div class="autosave-note">Autosaved as you write</div>
-    </div>
-
-    <div class="journal-block">
-      <label>How can I create safety for myself in moments of emotional discomfort?</label>
-      <textarea id="j-reflect-2" placeholder="What practices, anchors, or words bring you back to yourself..."></textarea>
-      <div class="autosave-note">Autosaved as you write</div>
-    </div>
-
-    <div class="journal-block">
-      <label>What would my life look and feel like if I fully trusted myself to respond instead of react?</label>
-      <textarea id="j-reflect-3" placeholder="Let yourself dream into this version of your life..."></textarea>
-      <div class="autosave-note">Autosaved as you write</div>
-    </div>
-  </div>
-</div>
-
-<!-- ACTION CARDS -->
-<div class="action-section">
-  <div class="container">
-    <h2>Your Module Six Practices</h2>
-    <p class="subtitle">Continue your work with these guided practices.</p>
     <div class="action-cards">
       <div class="action-card">
-        <h4>Blame Observation Process</h4>
-        <p>An interactive practice to observe your blame patterns and return to presence.</p>
-        <a href="/blame-observation">Open Process</a>
+        <div class="action-num">1</div>
+        <div class="action-body">
+          <div class="action-label">Blame Observation Process</div>
+          <div class="action-desc">An interactive practice to observe your blame patterns and return to presence.</div>
+          <a href="/blame-observation" class="action-link">Open Process</a>
+        </div>
       </div>
       <div class="action-card">
-        <h4>Return to Presence Meditation</h4>
-        <p>A guided meditation to dissolve blame and anchor in conscious presence.</p>
-        <a href="/return-to-presence">Open Meditation</a>
+        <div class="action-num">2</div>
+        <div class="action-body">
+          <div class="action-label">Return to Presence Meditation</div>
+          <div class="action-desc">A guided meditation to dissolve blame and anchor in conscious presence.</div>
+          <a href="/return-to-presence" class="action-link">Open Meditation</a>
+        </div>
       </div>
     </div>
-  </div>
-</div>
 
-<!-- CLOSING -->
-<div class="closing-section">
-  <div class="container">
-    <div class="closing-affirmation">"I release the past. I own my now. I co-create my next."</div>
-    <p class="closing-sign">Blame keeps you in the loop of your past. Self responsibility opens you to the power of your future. As you move into Module Seven, we turn gently toward shame itself, learning to leave it behind with presence and love.<br><br>Big love Melissa x</p>
-    <div style="margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-      <a href="/my-workbook" style="font-size: 13px; color: var(--muted); text-decoration: none; border: 1px solid var(--light-rose); border-radius: 30px; padding: 8px 20px;">Back to My Workbook</a>
-      <a href="/module-seven" style="font-size: 13px; color: var(--muted); text-decoration: none; border: 1px solid var(--light-rose); border-radius: 30px; padding: 8px 20px;">On to Module Seven</a>
+    <!-- CLOSING -->
+    <div class="closing-card">
+      <p>"I release the past. I own my now. I co-create my next."</p>
+      <p style="margin-top: 20px;">Blame keeps you in the loop of your past. Self responsibility opens you to the power of your future. As you move into Module Seven, we turn gently toward shame itself, learning to leave it behind with presence and love.</p>
+      <span class="sign">Big love, Melissa x</span>
+      <div class="nav-links">
+        <a href="/my-workbook" class="link-btn">Back to My Workbook</a>
+        <a href="/module-seven" class="link-btn">On to Module Seven</a>
+      </div>
     </div>
-  </div>
-</div>
 
-<!-- PRINT BAR -->
-<div class="print-bar">
-  <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
-</div>
+  </div><!-- end .content -->
 
 <script>
-  const PREFIX = 'fos_m6_';
-  const textareas = document.querySelectorAll('textarea');
-  const totalFields = textareas.length;
+const PREFIX = 'fos_m6_';
 
-  function updateProgress() {
-    let filled = 0;
-    textareas.forEach(ta => { if (ta.value.trim().length > 10) filled++; });
-    const pct = Math.round((filled / totalFields) * 100);
-    document.getElementById('progress-fill').style.width = pct + '%';
-    document.getElementById('progress-pct').textContent = pct + '%';
-  }
-
-  textareas.forEach(ta => {
-    const key = PREFIX + ta.id;
-    const saved = localStorage.getItem(key);
-    if (saved) ta.value = saved;
-    ta.addEventListener('input', () => {
-      localStorage.setItem(key, ta.value);
-      updateProgress();
-    });
+function saveAll() {
+  document.querySelectorAll('textarea[id]').forEach(function(ta) {
+    localStorage.setItem(PREFIX + ta.id, ta.value);
   });
+  const sv = document.getElementById('saved');
+  if (sv) { sv.classList.add('show'); setTimeout(() => sv.classList.remove('show'), 1800); }
+}
 
-  updateProgress();
+function loadAll() {
+  document.querySelectorAll('textarea[id]').forEach(function(ta) {
+    const stored = localStorage.getItem(PREFIX + ta.id);
+    if (stored) ta.value = stored;
+  });
+}
+
+function clearAll() {
+  if (!confirm('Clear all your entries for this module?')) return;
+  document.querySelectorAll('textarea[id]').forEach(function(ta) {
+    localStorage.removeItem(PREFIX + ta.id);
+    ta.value = '';
+  });
+}
+
+document.querySelectorAll('textarea').forEach(ta => {
+  ta.addEventListener('input', saveAll);
+});
+
+loadAll();
 </script>
 </body>
 </html>
