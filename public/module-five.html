@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module Five: Rewiring Your Nervous System | Foundations of Self</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf5ee;
+    --burgundy: #5c2318;
+    --rose: #c4967a;
+    --brown: #4a3728;
+    --muted: #9a7d6e;
+    --light-rose: #f0e4d8;
+    --warm-white: #fdf9f4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--brown); line-height: 1.8; }
+
+  /* NAV */
+  .top-nav { background: var(--warm-white); border-bottom: 1px solid var(--light-rose); padding: 14px 24px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 100; }
+  .top-nav a { color: var(--muted); text-decoration: none; font-size: 13px; letter-spacing: 0.5px; }
+  .top-nav a:hover { color: var(--rose); }
+  .top-nav span { color: var(--light-rose); }
+
+  /* HERO */
+  .hero { background: var(--burgundy); padding: 72px 24px 60px; text-align: center; }
+  .hero-eyebrow { font-family: 'Lato', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 14px; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); color: #fff; line-height: 1.15; max-width: 640px; margin: 0 auto; }
+
+  /* CONTAINERS */
+  .container { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 52px 0; border-bottom: 1px solid var(--light-rose); }
+  .section:last-child { border-bottom: none; }
+
+  /* QUOTE */
+  .opening-quote { background: var(--burgundy); color: #fff; padding: 52px 48px; text-align: center; }
+  .opening-quote blockquote { font-family: 'Playfair Display', serif; font-size: clamp(1.2rem, 3vw, 1.65rem); font-style: italic; line-height: 1.6; max-width: 640px; margin: 0 auto; }
+
+  /* SECTION HEADERS */
+  .section-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--rose); margin-bottom: 10px; }
+  h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 3.5vw, 2.1rem); color: var(--burgundy); margin-bottom: 20px; line-height: 1.3; }
+  h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--burgundy); margin-bottom: 14px; }
+  p { margin-bottom: 16px; font-size: 15.5px; color: var(--brown); }
+  p:last-child { margin-bottom: 0; }
+
+  /* CALLOUT */
+  .callout { background: var(--light-rose); border-left: 4px solid var(--rose); padding: 20px 24px; border-radius: 0 10px 10px 0; margin: 24px 0; }
+  .callout p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.05rem; color: var(--burgundy); margin: 0; }
+
+  /* JOURNAL BLOCKS */
+  .journal-block { background: var(--warm-white); border-left: 3px solid var(--rose); padding: 24px 28px; border-radius: 0 12px 12px 0; margin: 20px 0; }
+  .journal-block label { display: block; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.05rem; color: var(--burgundy); margin-bottom: 10px; }
+  .journal-block textarea { width: 100%; min-height: 90px; border: 1px solid #e8d5c4; border-radius: 8px; padding: 12px 14px; font-family: 'Lato', sans-serif; font-size: 14.5px; color: var(--brown); background: #fff; resize: vertical; outline: none; transition: border-color 0.2s; }
+  .journal-block textarea:focus { border-color: var(--rose); }
+  .autosave-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; letter-spacing: 0.3px; }
+
+  /* CARD GRID */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 20px; }
+  .teaching-card { background: var(--warm-white); border: 1px solid var(--light-rose); border-radius: 12px; padding: 22px; }
+  .teaching-card .icon { font-size: 1.5rem; margin-bottom: 10px; }
+  .teaching-card h4 { font-family: 'Playfair Display', serif; color: var(--burgundy); font-size: 1rem; margin-bottom: 8px; }
+  .teaching-card p { font-size: 14px; margin: 0; }
+
+  /* NUMBERED STEPS */
+  .steps-list { list-style: none; counter-reset: steps; margin: 20px 0; }
+  .steps-list li { counter-increment: steps; display: flex; gap: 16px; margin-bottom: 20px; }
+  .steps-list li::before { content: counter(steps); background: var(--burgundy); color: #fff; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; margin-top: 4px; }
+  .steps-list li p { margin: 0; font-size: 15.5px; }
+  .steps-list li strong { color: var(--burgundy); }
+
+  /* DIVIDER IMAGE */
+  .divider-img { max-width: 780px; width: 100%; display: block; margin: 36px auto; border-radius: 12px; }
+
+  /* PROCESS STEPS */
+  .process-steps { margin: 24px 0; }
+  .process-step { display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--light-rose); }
+  .process-step:last-child { border-bottom: none; }
+  .step-num { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--rose); font-weight: 700; min-width: 36px; }
+  .step-content h4 { font-family: 'Lato', sans-serif; font-weight: 700; color: var(--burgundy); letter-spacing: 1px; text-transform: uppercase; font-size: 12px; margin-bottom: 6px; }
+  .step-content p { font-size: 15px; margin: 0; }
+
+  /* PRACTICE CARD */
+  .practice-card { background: var(--warm-white); border: 2px solid var(--rose); border-radius: 14px; padding: 32px 36px; margin: 24px 0; }
+  .practice-card h3 { color: var(--burgundy); margin-bottom: 16px; }
+  .practice-card p { font-size: 15.5px; margin-bottom: 12px; }
+  .practice-card p:last-child { margin-bottom: 0; }
+
+  /* ACTION CARDS */
+  .action-section { background: var(--burgundy); padding: 60px 0; }
+  .action-section h2 { color: #fff; text-align: center; margin-bottom: 8px; }
+  .action-section .subtitle { color: rgba(255,255,255,0.65); text-align: center; font-size: 15px; margin-bottom: 36px; }
+  .action-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+  .action-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 14px; padding: 26px 24px; display: flex; flex-direction: column; }
+  .action-card h4 { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.1rem; margin-bottom: 8px; }
+  .action-card p { color: rgba(255,255,255,0.7); font-size: 14px; flex: 1; margin-bottom: 20px; }
+  .action-card a { display: inline-block; background: var(--rose); color: #fff; text-decoration: none; padding: 10px 20px; border-radius: 50px; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; text-align: center; transition: opacity 0.2s; }
+  .action-card a:hover { opacity: 0.85; }
+
+  /* CLOSING */
+  .closing-section { background: var(--warm-white); padding: 52px 0; text-align: center; }
+  .closing-affirmation { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.25rem; color: var(--burgundy); max-width: 580px; margin: 0 auto 24px; line-height: 1.6; }
+  .closing-sign { color: var(--muted); font-size: 15px; }
+
+  /* PRINT BUTTON */
+  .print-bar { background: var(--warm-white); border-top: 1px solid var(--light-rose); padding: 16px 24px; text-align: right; position: sticky; bottom: 0; z-index: 90; }
+  .print-btn { background: var(--rose); color: #fff; border: none; padding: 10px 24px; border-radius: 50px; font-size: 13px; font-weight: 700; cursor: pointer; letter-spacing: 0.5px; transition: opacity 0.2s; }
+  .print-btn:hover { opacity: 0.85; }
+
+  @media print {
+    .top-nav, .print-bar, .action-section { display: none !important; }
+    .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .opening-quote { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: #fff; }
+  }
+
+  @media (max-width: 600px) {
+    .opening-quote { padding: 36px 24px; }
+    .hero { padding: 48px 20px 40px; }
+    .card-grid { grid-template-columns: 1fr; }
+    .action-cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top-nav">
+  <a href="/my-workbook">My Workbook</a>
+  <span>/</span>
+  <a href="#" style="color: var(--brown); font-weight: 700;">Module Five</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Foundations of Self &middot; Module Five</div>
+  <h1>Rewiring Your Nervous System</h1>
+</div>
+
+<!-- OPENING QUOTE -->
+<div class="opening-quote">
+  <blockquote>"Your body isn't the enemy. It's the messenger. And your reactions are not wrong, they're invitations to return to your truth."</blockquote>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+  <!-- SECTION 1: WHY DO YOU FEEL LIKE YOU'RE STILL STRUGGLING? -->
+  <div class="section">
+    <div class="section-label">Module Five</div>
+    <h2>Why Do You Feel Like You're Still Struggling?</h2>
+    <p>I want you to know that through this process of awareness, and in revealing the deeper part of ourselves, there is going to be a trigger of our defence responses from the mind.</p>
+    <p>The mind's job (our ego) is to protect us and keep us safe. Its basis is our Personal Lie, our core belief of our separation from love. Now we are opening to our truth, a new way of perceiving life through a different lens, the lens of love, and our mind finds it uncertain.</p>
+    <p>Our mind likes certainty, so it will do anything to cling to that and to avoid the unknown, even if these patterns and thoughts no longer serve us. Remember, what limits us isn't logical, but our mind is. Now you can see the duality.</p>
+  </div>
+
+  <!-- SECTION 2: HOW THE MIND SABOTAGES CHANGE -->
+  <div class="section">
+    <h2>How the Mind Sabotages Change</h2>
+    <p>Your mind may perceive things to be harder than they are, or it may become subtle and create very persuasive ways of sabotaging your new changes: too busy, too tired, life becomes very distractive. But it all comes back to our mind, thoughts, and trying to stay safe.</p>
+    <p>To be clear on the ways our ego and thinking can sabotage our path to change: excessive thinking and identification with our Personal Lie keep us in a state of overwhelm, worry, blame, guilt and anxiety.</p>
+    <p>Our body's reaction to our thoughts triggers our nervous system into a constant state of fight and flight. When we get stuck in this stress response to our thoughts, it keeps us indulging in emotions of fear, anger, remorse and sadness. These fight and flight emotional responses keep us in a place where we are fighting and struggling through life. It becomes a habitual way of living and how we internally relate to our life.</p>
+  </div>
+
+  <!-- SECTION 3: WHEN EMOTIONS GET STUCK -->
+  <div class="section">
+    <h2>When Emotions Get Stuck</h2>
+    <p>Being limited by our mind can inhibit how we process our emotions to completion. Our emotions then get stuck, instead of flowing, being experienced, expressed and letting go.</p>
+    <p>The mind keeps you in these emotions and in a place of struggle, which we call the Fight, Flight, Freeze response. This creates separation, where you start to withdraw, internalise feelings, and constantly feel like a victim to circumstance and controlled by your external environment.</p>
+    <p>In turn, this triggers your urges of the FFF response: to fight to be right, run away, avoid, disassociate and flee. This becomes a way of avoiding your feelings, which allows you to stay in doubt, passivity and depression.</p>
+    <p>If our Monkey Mind is not judging or attacking ourselves (or others), it can keep itself busy by creating all manner of distractions from whatever needs to be felt, faced, owned and dealt with. It can move towards denial, especially of our feelings. Remember, what limits us isn't logical, but our mind is.</p>
+  </div>
+
+  <!-- SECTION 4: BECOMING THE OBSERVER -->
+  <div class="section">
+    <h2>Becoming the Observer</h2>
+    <p>This is why we have been working on becoming the observer of our mind, to create awareness that separates us from our obsessive thinking.</p>
+    <p>We uncovered our Personal Lie, so we can understand and reveal our internal core belief which triggers our excessive thinking. We then dived deeper into defining which part triggers these emotional reactions, our inner child that holds the key to wounded feelings.</p>
+    <p>It's when we can step back, breathe and observe the big picture, how we react to life and recognise the why, how and when, that we can deactivate our defensive patterns and open ourselves to feeling, so we can be healed and released.</p>
+    <p>Through awareness, we can deactivate our defensive patterns.</p>
+  </div>
+
+  <!-- SECTION 5: RECOGNISING YOUR REACTIONS -->
+  <div class="section">
+    <h2>Recognising Your Reactions</h2>
+    <p>Recognising our responses to our thoughts and our Personal Lie is very revealing as to what our survival techniques are and our go-to in emotional responses to our life.</p>
+    <p>There are five core trauma responses that form the foundation of how your nervous system reacts to perceived danger. These are instinctual responses, not flaws, and each one was developed as a way to protect you.</p>
+
+    <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 24px;">
+      <div class="teaching-card">
+        <div class="icon">&#9995;</div>
+        <h4>Fight</h4>
+        <p>Shows up as control, aggression, anger, judgment, or irritation. You may feel the need to dominate, argue, or be right as a way to feel powerful or avoid vulnerability. It often hides a deeper wound of fear or unworthiness.</p>
+      </div>
+      <div class="teaching-card">
+        <div class="icon">&#128517;</div>
+        <h4>Flight</h4>
+        <p>Looks like constant busyness, overworking, overthinking, perfectionism, or trying to escape. You might feel anxious or restless, and your nervous system is stuck trying to outrun perceived danger or discomfort.</p>
+      </div>
+      <div class="teaching-card">
+        <div class="icon">&#10052;</div>
+        <h4>Freeze</h4>
+        <p>You might feel numb, spaced out, stuck, or disconnected. It's like hitting pause. You may withdraw, isolate, or struggle to make decisions or take action. Freeze is often the body's last resort to overwhelm.</p>
+      </div>
+      <div class="teaching-card">
+        <div class="icon">&#129309;</div>
+        <h4>Fawn</h4>
+        <p>This is the habit of people pleasing, avoiding conflict, and putting others' needs above your own to stay safe. It's driven by a fear of rejection or abandonment, and can result in loss of self-identity or feeling invisible.</p>
+      </div>
+      <div class="teaching-card">
+        <div class="icon">&#128166;</div>
+        <h4>Flop</h4>
+        <p>A lesser known response, flop manifests as complete surrender, a shutdown of body and energy. You might feel lifeless, exhausted, or like giving up. It can stem from deep hopelessness or when no other response feels safe.</p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top: 28px;">
+      <p>Understanding these patterns allows you to name your survival responses without shame and begin choosing new ways of being.</p>
+    </div>
+  </div>
+
+
+  <img src="/the reaction .png" alt="" class="divider-img">
+
+  <!-- SECTION 6: YOUR ATTACHMENT STYLE -->
+  <div class="section">
+    <h2>Your Attachment Style</h2>
+    <p>Your nervous system is shaped not only by trauma and stress, but by how safe you felt emotionally in your earliest relationships, especially with your caregivers. These early experiences shape what's known as your attachment style, which acts like a relational blueprint for how you connect with others today. Attachment styles are not personality flaws. They are learned safety patterns, formed to help you survive.</p>
+
+    <div class="card-grid" style="margin-top: 24px;">
+      <div class="teaching-card">
+        <div class="icon">&#10084;&#65039;</div>
+        <h4>Secure Attachment</h4>
+        <p>Formed when caregivers were emotionally available and consistent. You likely feel comfortable with intimacy, have healthy boundaries, trust others, and can regulate your emotions well.</p>
+      </div>
+      <div class="teaching-card">
+        <div class="icon">&#128274;</div>
+        <h4>Avoidant Attachment</h4>
+        <p>Formed when caregivers were distant or emotionally unavailable. You may feel uncomfortable with closeness, rely heavily on yourself, struggle to express emotions, and often push others away.</p>
+      </div>
+      <div class="teaching-card">
+        <div class="icon">&#128161;</div>
+        <h4>Anxious Attachment</h4>
+        <p>Formed when caregiving was inconsistent, sometimes nurturing, sometimes rejecting. You may feel a strong fear of abandonment, crave reassurance, become clingy or codependent, and often worry you are "too much."</p>
+      </div>
+      <div class="teaching-card">
+        <div class="icon">&#128044;</div>
+        <h4>Disorganized Attachment</h4>
+        <p>Formed when caregivers were both a source of fear and comfort, often due to trauma, abuse, or neglect. You may feel torn between craving closeness and fearing it, and switch unpredictably between avoidant and anxious patterns.</p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top: 28px;">
+      <p>Attachment styles are not personality flaws. They are learned safety patterns.</p>
+    </div>
+
+    <div class="journal-block" style="margin-top: 28px;">
+      <label>Which attachment style feels most familiar to you? How do you see it show up in your relationships, communication, or your ability to receive love?</label>
+      <textarea id="m5_attachment" placeholder="Write your reflections here..." oninput="save('m5_attachment', this.value)"></textarea>
+      <div class="autosave-note">Auto-saved to your device.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: QUESTIONS TO REVEAL AND HEAL -->
+  <div class="section">
+    <h2>Questions to Reveal and Heal</h2>
+    <p style="font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--rose); margin-bottom: 16px;">Process to Navigate Your Reactions</p>
+    <p>Firstly, understand no one is responsible for your emotional reactions except you. Ouch, I know! I use this mantra: <em>"My reaction is my shit. Their reaction is theirs!"</em></p>
+    <p>Instead of going into blame or shame when you react, use these steps to create space to respond:</p>
+
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h4>Breathe</h4>
+          <p>This reconnects you to your body and the present moment. It calms your nervous system out of fight or flight.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h4>Identify</h4>
+          <p>Name the emotion that has triggered your reaction. Say: "I feel..." Breathe with this feeling and allow it to move through your body. Observe it and all the sensations it creates.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h4>Validate</h4>
+          <p>This creates self acceptance for what has been triggered, instead of falling into blame or shame. Validating doesn't mean you are right, but acceptance helps soften the emotionally reactive state into one of awareness, so you can understand the deeper feeling underneath.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p>Breathe. Identify. Validate.</p>
+    </div>
+
+    <p style="margin-top: 20px;">Our reactions are always connected to our deeper wounds. Understanding them is the portal to your healing, the first step in becoming self responsible for your emotions and the pain you unconsciously carry within.</p>
+  </div>
+
+  <!-- SECTION 8: THE QUESTIONING PROCESS -->
+  <div class="section">
+    <h2>Deepen Your Observation: The Questioning Process</h2>
+    <blockquote style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.05rem; color: var(--muted); border-left: 3px solid var(--light-rose); padding-left: 20px; margin-bottom: 24px;">"Our heart heals itself when we know how to listen to it. Befriending and mindfully surrendering to our most dreaded emotions, we discover the heart's native intelligence." <br><span style="font-family: 'Lato', sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; font-style: normal; color: var(--rose);">Miriam Greenspan</span></blockquote>
+    <p>Now you can see and recognise what and how you react in your life by your fight and flight responses. I want you to observe them play out and have the awareness when you see them activate.</p>
+    <p>When you feel reactive in any of your responses, I want you to stop before you go down your own reactive pathways that distract you from the deeper underlying feeling.</p>
+    <p>Come back into your body and breathe: inhale through the nose for 4, hold for 2 and exhale out of your mouth for 8. Once you have brought yourself back to a state of calm, label your reaction. Once you label it, you can recognise it as your defence mechanism.</p>
+
+    <div class="journal-block">
+      <label>What is the reactive emotion you are experiencing?</label>
+      <textarea id="m5_reactive_emotion" placeholder="Anger, fear, hatred, disgust, surprise, annoyance..." oninput="save('m5_reactive_emotion', this.value)"></textarea>
+      <div class="autosave-note">Auto-saved to your device.</div>
+    </div>
+
+    <div class="journal-block">
+      <label>What is the feeling underneath my reaction?</label>
+      <textarea id="m5_underlying_feeling" placeholder="Sadness, grief, rejection, betrayal, abandonment, hurt..." oninput="save('m5_underlying_feeling', this.value)"></textarea>
+      <div class="autosave-note">Auto-saved to your device.</div>
+    </div>
+
+    <div class="journal-block">
+      <label>When have I felt this before?</label>
+      <textarea id="m5_felt_before" placeholder="Reflect on when this feeling first appeared..." oninput="save('m5_felt_before', this.value)"></textarea>
+      <div class="autosave-note">Auto-saved to your device.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 9: MIRROR WORK -->
+  <div class="section">
+    <h2>Mirror Work: Loving Yourself</h2>
+    <p>Mirror Work is a powerful transformative tool. Be aware, this practice can be confronting as it brings you face to face with your inner self: the parts that carry shame, low self worth, judgement, your inner critic, and your hidden pain. There is nowhere to hide. This is your chance to observe your thoughts, view your reactions and feel into any feelings that arise as you look at yourself.</p>
+    <p>This exercise starts to connect you to you. It plants seeds of self love and unconditional love into your subconscious. It helps you connect to your heart centre, to open to love and joy, and to see the deeper unconscious beliefs about yourself.</p>
+
+    <ul class="steps-list" style="margin-top: 24px;">
+      <li>
+        <p>Stand or sit in front of the mirror. Close your eyes. Place both hands on your heart area (on top of each other) or in prayer position. Feel warmth in the heart. Activate the heart area by bringing in compassion, forgiveness, and unconditional love.</p>
+      </li>
+      <li>
+        <p>Repeat: <strong>"I forgive you. I love you. I bless you."</strong> Say it with feeling. The words must evoke something real.</p>
+      </li>
+      <li>
+        <p>Open your eyes, and with love in your heart, look into the mirror and say: <strong>"I am willing to love and forgive myself."</strong> Observe what thoughts, feelings, or resistance arise. Now repeat: <strong>"I am willing to love and be kind to myself."</strong></p>
+      </li>
+    </ul>
+
+    <div class="callout" style="margin-top: 24px;">
+      <p>I am willing to love and be kind to myself.</p>
+    </div>
+
+    <h3 style="margin-top: 32px;">Mirror Work Reflections</h3>
+
+    <div class="journal-block">
+      <label>What sensations arise when I look into my own eyes with compassion?</label>
+      <textarea id="m5_mirror_sensations" placeholder="Write what you notice..." oninput="save('m5_mirror_sensations', this.value)"></textarea>
+      <div class="autosave-note">Auto-saved to your device.</div>
+    </div>
+
+    <div class="journal-block">
+      <label>What do I find hardest to say or believe about myself?</label>
+      <textarea id="m5_mirror_hardest" placeholder="Be honest with yourself here..." oninput="save('m5_mirror_hardest', this.value)"></textarea>
+      <div class="autosave-note">Auto-saved to your device.</div>
+    </div>
+
+    <div class="journal-block">
+      <label>If I truly forgave myself, how would my life shift?</label>
+      <textarea id="m5_mirror_forgive" placeholder="Imagine it fully..." oninput="save('m5_mirror_forgive', this.value)"></textarea>
+      <div class="autosave-note">Auto-saved to your device.</div>
+    </div>
+
+    <div class="journal-block">
+      <label>Where have I abandoned myself in moments I needed love the most?</label>
+      <textarea id="m5_mirror_abandoned" placeholder="Write with compassion for yourself..." oninput="save('m5_mirror_abandoned', this.value)"></textarea>
+      <div class="autosave-note">Auto-saved to your device.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 10: NERVOUS SYSTEM CHECK-IN BREATH -->
+  <div class="section">
+    <h2>Your Nervous System Check-In Breath</h2>
+    <p>You can use this as your screen saver and as a simple hourly practice to come back to your body. Set breath reminders in your phone. This is your hourly check-in with your breath.</p>
+
+    <div class="practice-card">
+      <h3>The Practice</h3>
+      <p>Close your eyes. Inhale slowly through the nose. Exhale with a sigh. Do this three times.</p>
+      <p>Then repeat this mantra: <strong>"I am safe to be present in my body."</strong></p>
+      <p>Sit for a few more breaths and gently observe how you feel. Notice any shifts.</p>
+      <p>This small moment of conscious breathing helps build trust and safety in the body and interrupts unconscious survival patterns.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 11: SHOWING UP FOR YOURSELF -->
+  <div class="section">
+    <h2>Showing Up for Yourself</h2>
+    <p>Showing up for yourself is about coming back to yourself, and staying there, instead of running out on yourself again. Running out on ourselves only leads to distrust in ourselves, gives us the opening to betray ourselves, to then blame ourselves, which triggers your Personal Lie and the mind chatter of untruths that distract us and send us into a spiral of shame.</p>
+    <p>Not showing up for yourself can look like quitting before you gave yourself a chance to really start, or procrastination to avoid taking action in fear of failure. Waiting for the perfect moment, to feel a certain way and to have all your ducks in a row is an illusion. To be "ready" you are setting yourself up to fail. Be aware of analysis paralysis, and remember, don't believe all your thoughts.</p>
+    <p>Showing up for yourself is not about forcing yourself to do something. It's about honouring yourself and checking in on whether it truly serves you. It's not a destination, it's a continual choice to choose yourself, not only when life is smooth, but especially when it's hard. It's about forgiving yourself, as many times as you need.</p>
+    <p>Learning to show up for yourself is one of the most profound personal practices you'll ever discover. It is the foundation of self love, and it gives you the confidence to trust yourself to be there when you need yourself most, because you have your own back.</p>
+
+    <div class="callout">
+      <p>No one will ever meet your needs as well as you, and no one can ever love you the way you need to be loved until you do it for you.</p>
+    </div>
+  </div>
+
+
+  <img src="/the breath.png" alt="" class="divider-img">
+
+  <!-- SECTION 12: JOURNAL PROMPTS -->
+  <div class="section">
+    <div class="section-label">Go Deeper</div>
+    <h2>Journal Prompts</h2>
+
+    <div class="journal-block">
+      <label>What does emotional safety feel like in my body, and what breaks that safety?</label>
+      <textarea id="m5_journal_1" placeholder="Write freely here..." oninput="save('m5_journal_1', this.value)"></textarea>
+      <div class="autosave-note">Auto-saved to your device.</div>
+    </div>
+
+    <div class="journal-block">
+      <label>Where do I still resist feeling my emotions fully, and why?</label>
+      <textarea id="m5_journal_2" placeholder="Write freely here..." oninput="save('m5_journal_2', this.value)"></textarea>
+      <div class="autosave-note">Auto-saved to your device.</div>
+    </div>
+
+    <div class="journal-block">
+      <label>How can I hold more compassion for my nervous system responses?</label>
+      <textarea id="m5_journal_3" placeholder="Write freely here..." oninput="save('m5_journal_3', this.value)"></textarea>
+      <div class="autosave-note">Auto-saved to your device.</div>
+    </div>
+
+    <div class="journal-block">
+      <label>In what ways does my body ask for rest, but I override it?</label>
+      <textarea id="m5_journal_4" placeholder="Write freely here..." oninput="save('m5_journal_4', this.value)"></textarea>
+      <div class="autosave-note">Auto-saved to your device.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 13: HEARTFELT REFLECTIONS -->
+  <div class="section">
+    <div class="section-label">Close the Module</div>
+    <h2>Heartfelt Reflections</h2>
+    <p>Let these reflections land in your heart, not just your mind. You've done powerful work, be proud of your willingness to look inward. This module asked you to get honest about how your nervous system and early experiences still shape your present.</p>
+
+    <div class="journal-block">
+      <label>What survival response shows up most for me, and what deeper emotion does it mask?</label>
+      <textarea id="m5_reflect_1" placeholder="Write your reflection..." oninput="save('m5_reflect_1', this.value)"></textarea>
+      <div class="autosave-note">Auto-saved to your device.</div>
+    </div>
+
+    <div class="journal-block">
+      <label>When I feel triggered, what new choice can I make to return to safety?</label>
+      <textarea id="m5_reflect_2" placeholder="Write your reflection..." oninput="save('m5_reflect_2', this.value)"></textarea>
+      <div class="autosave-note">Auto-saved to your device.</div>
+    </div>
+
+    <div class="journal-block">
+      <label>How have my attachment patterns shaped how I give and receive love?</label>
+      <textarea id="m5_reflect_3" placeholder="Write your reflection..." oninput="save('m5_reflect_3', this.value)"></textarea>
+      <div class="autosave-note">Auto-saved to your device.</div>
+    </div>
+
+    <div class="journal-block">
+      <label>How will I continue showing up for myself, especially when it's uncomfortable?</label>
+      <textarea id="m5_reflect_4" placeholder="Write your reflection..." oninput="save('m5_reflect_4', this.value)"></textarea>
+      <div class="autosave-note">Auto-saved to your device.</div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- ACTION CARDS -->
+<div class="action-section">
+  <div class="container">
+    <h2>Your Module Five Practices</h2>
+    <p class="subtitle">Continue your work with these guided practices.</p>
+    <div class="action-cards">
+      <div class="action-card">
+        <h4>Nervous System Check-In Breath</h4>
+        <p>Your hourly body check-in practice to calm and regulate.</p>
+        <a href="/nervous-system">Open Practice</a>
+      </div>
+      <div class="action-card">
+        <h4>Awakened Breath</h4>
+        <p>Breathwork to awaken and open your heart centre.</p>
+        <a href="/awakened-breath">Open Practice</a>
+      </div>
+      <div class="action-card">
+        <h4>Reactions Are Your Portals</h4>
+        <p>A guided meditation to meet and move through your emotional reactions.</p>
+        <a href="/reactions-portal-meditation">Open Meditation</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="closing-section">
+  <div class="container">
+    <div class="closing-affirmation">"I honour my nervous system, my story, and my strength. I am safe to soften, feel, and trust the wisdom of my body."</div>
+    <p class="closing-sign">As you move into Module Six, we turn toward blame and self responsibility, now that you can see how your nervous system adapted to protect you and how to help it feel safe again.<br><br>Big love Melissa x</p>
+  </div>
+</div>
+
+<!-- PRINT BAR -->
+<div class="print-bar">
+  <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+</div>
+
+<script>
+  const PREFIX = 'fos_m5_';
+
+  function save(key, value) {
+    localStorage.setItem(PREFIX + key, value);
+  }
+
+  function loadAll() {
+    document.querySelectorAll('textarea[id]').forEach(function(ta) {
+      var stored = localStorage.getItem(PREFIX + ta.id);
+      if (stored) ta.value = stored;
+    });
+  }
+
+  loadAll();
+</script>
+</body>
+</html>
