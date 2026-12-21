@@ -136,6 +136,7 @@ const PUBLIC_ROUTES = new Set([
   '/beneath-the-pattern', '/reflect', '/reset', '/reset-audio', '/workshop',
   '/survival-pattern-quiz',
   '/my-workbook', '/module-one', '/module-two', '/module-three', '/module-four', '/module-five', '/module-six', '/module-seven', '/module-eight', '/sacred-six-breath', '/awakened-breath',
+  '/grounding-breath', '/nervous-system', '/blame-observation', '/receiving-breath',
 ]);
 const PUBLIC_API_PREFIXES = ['/api/login', '/api/register', '/api/webinar-register', '/api/subscribe', '/api/webhook', '/api/activate', '/api/admin', '/api/quiz-register'];
 

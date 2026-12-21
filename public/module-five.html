@@ -25,9 +25,9 @@
   .top-nav span { color: var(--light-rose); }
 
   /* HERO */
-  .hero { background: var(--burgundy); padding: 72px 24px 60px; text-align: center; }
-  .hero-eyebrow { font-family: 'Lato', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 14px; }
-  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); color: #fff; line-height: 1.15; max-width: 640px; margin: 0 auto; }
+  .hero { background: transparent; padding: 32px 24px 0; text-align: center; }
+  .hero-eyebrow { font-size: 9px; letter-spacing: 5px; text-transform: uppercase; color: var(--rose); display: block; margin-bottom: 12px; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 6vw, 2.8rem); color: var(--burgundy); line-height: 1.2; max-width: 640px; margin: 0 auto; }
 
   /* CONTAINERS */
   .container { max-width: 780px; margin: 0 auto; padding: 0 24px; }
@@ -35,8 +35,8 @@
   .section:last-child { border-bottom: none; }
 
   /* QUOTE */
-  .opening-quote { background: var(--burgundy); color: #fff; padding: 52px 48px; text-align: center; }
-  .opening-quote blockquote { font-family: 'Playfair Display', serif; font-size: clamp(1.2rem, 3vw, 1.65rem); font-style: italic; line-height: 1.6; max-width: 640px; margin: 0 auto; }
+  .opening-quote { background: transparent; padding: 32px 24px; text-align: center; }
+  .opening-quote blockquote { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(.9rem, 2.5vw, 1.05rem); color: var(--muted); max-width: 500px; margin: 0 auto; line-height: 1.7; }
 
   /* SECTION HEADERS */
   .section-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--rose); margin-bottom: 10px; }
@@ -228,7 +228,7 @@
     <h2>Your Attachment Style</h2>
     <p>Your nervous system is shaped not only by trauma and stress, but by how safe you felt emotionally in your earliest relationships, especially with your caregivers. These early experiences shape what's known as your attachment style, which acts like a relational blueprint for how you connect with others today. Attachment styles are not personality flaws. They are learned safety patterns, formed to help you survive.</p>
 
-    <div class="card-grid" style="margin-top: 24px;">
+    <div class="card-grid" style="margin-top: 24px; grid-template-columns: repeat(2, 1fr);">
       <div class="teaching-card">
         <div class="icon">&#10084;&#65039;</div>
         <h4>Secure Attachment</h4>
