@@ -15,13 +15,12 @@
     .saved { font-size: 11px; color: #9a7d6e; font-style: italic; opacity: 0; transition: opacity .3s; }
     .saved.show { opacity: 1; }
 
-    /* HERO */
-    .hero { position: relative; overflow: hidden; border-radius: 0 0 32px 32px; margin-bottom: 48px; }
-    .hero-img { width: 100%; height: 420px; object-fit: cover; display: block; filter: brightness(.55); }
-    .hero-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 28px; text-align: center; }
-    .section-tag { font-size: 9px; letter-spacing: 5px; text-transform: uppercase; color: #e8d4b8; display: block; margin-bottom: 16px; }
-    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 6vw, 3rem); color: #fff; line-height: 1.2; font-weight: 400; margin-bottom: 20px; }
-    .hero-quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(.9rem, 2.5vw, 1.1rem); color: #e8d4b8; max-width: 540px; line-height: 1.65; }
+    /* PAGE TITLE */
+    .page-title-block { max-width: 680px; margin: 32px auto 32px; padding: 0 24px; text-align: center; }
+    .section-tag { font-size: 9px; letter-spacing: 5px; text-transform: uppercase; color: #c4967a; display: block; margin-bottom: 12px; }
+    .page-title-block h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 6vw, 2.8rem); color: #5c2318; line-height: 1.2; font-weight: 400; margin-bottom: 18px; }
+    .page-title-block .opening-quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(.9rem, 2.5vw, 1.05rem); color: #9a7d6e; max-width: 500px; margin: 0 auto; line-height: 1.7; }
+    .cover-img { width: 100%; max-width: 500px; display: block; margin: 0 auto 48px; border-radius: 20px; box-shadow: 0 4px 32px rgba(92,35,24,.12); }
 
     /* TOOLBAR */
     .toolbar { text-align: center; margin: 0 auto 44px; }
@@ -38,7 +37,7 @@
     .teach-body { font-size: .97rem; color: #4a3728; line-height: 1.85; }
     .teach-body p { margin-bottom: 16px; }
     .teach-body p:last-child { margin-bottom: 0; }
-    .teach-img { width: 100%; border-radius: 20px; margin-top: 28px; display: block; }
+    .teach-img { width: 100%; max-height: 380px; object-fit: cover; object-position: center; border-radius: 20px; margin-top: 28px; display: block; }
     .teach-pull { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.08rem; color: #5c2318; border-left: 3px solid #c4967a; padding: 12px 18px; margin: 24px 0; background: #f9f3eb; border-radius: 0 12px 12px 0; line-height: 1.65; }
 
     /* PATTERN CARDS */
@@ -103,8 +102,7 @@
       .toolbar, .top-bar .saved, .nav-links, .action-link { display: none; }
       .card, .pattern-card, .action-card { box-shadow: none; border: 1px solid #e8d9c4; }
       textarea { border: 1px solid #ccc; background: #fff; min-height: 120px; }
-      .hero { border-radius: 0; }
-      .hero-img { height: 200px; }
+      .cover-img { box-shadow: none; }
     }
   </style>
 </head>
@@ -115,14 +113,11 @@
     <span class="saved" id="saved">saved</span>
   </div>
 
-  <!-- HERO -->
-  <div class="hero">
-    <img class="hero-img" src="/melissa-meditation.jpg" alt="Module One">
-    <div class="hero-overlay">
-      <span class="section-tag">Foundations of Self &middot; Module One</span>
-      <h1>Reveal Your Patterns</h1>
-      <p class="hero-quote">"What you repeat is not who you are. It is what you learned to do to feel safe. See it with love, and it begins to loosen its hold."</p>
-    </div>
+  <!-- PAGE TITLE -->
+  <div class="page-title-block">
+    <span class="section-tag">Foundations of Self &middot; Module One</span>
+    <h1>Reveal Your Patterns</h1>
+    <p class="opening-quote">"What you repeat is not who you are. It is what you learned to do to feel safe. See it with love, and it begins to loosen its hold."</p>
   </div>
 
   <div class="toolbar">
@@ -131,6 +126,8 @@
   </div>
 
   <div class="content">
+
+    <img class="cover-img" src="/Reveal%20your%20patterns%20cover%20.png" alt="Reveal Your Patterns">
 
     <!-- TEACHING 1 -->
     <div class="teaching">
@@ -154,7 +151,7 @@
         <p>This is why we repeat patterns we consciously want to leave. Not because we are weak, but because we are unconsciously loyal. Loyal to the version of us that kept the peace, loyal to the role that maintained connection, loyal to adaptations that once protected us.</p>
         <div class="teach-pull">Until we can see this clearly, we remain caught in a painful loop: "I know better, so why can't I change?"</div>
       </div>
-      <img class="teach-img" src="/melissa-meditate.jpg" alt="">
+      <img class="teach-img" src="/The%20familiar%20route%20.png" alt="The familiar route">
     </div>
 
     <!-- TEACHING 3 -->
@@ -165,6 +162,7 @@
         <p>Real change does not happen through force. It happens through capacity. The capacity to stay present, to witness what shaped us, to see clearly without collapsing, dissociating or abandoning ourselves.</p>
         <p>This is nervous system work. Not just calming, not just coping, but revealing the unconscious programs that quietly run our lives so they no longer have to. When we can see what shaped us, we are no longer trapped inside it. And that is where real change begins.</p>
       </div>
+      <img class="teach-img" src="/The%20Shift%20Happens%20Through%20Capacity.png" alt="The Shift Happens Through Capacity">
     </div>
 
     <div class="divider"></div>
@@ -173,6 +171,7 @@
     <div class="teaching">
       <div class="teach-label">Your Starting Point</div>
       <div class="teach-title">The 5 Survival Patterns That Quietly Run Your Life</div>
+      <img class="teach-img" src="/The%205%20Patterns%20intro.png" alt="The 5 Patterns" style="margin-bottom:24px;margin-top:0;">
       <div class="pattern-intro">
         <p>When we grow up inside a family system, our nervous system learns what is required to stay safe and connected. Sometimes that means performing, sometimes controlling, sometimes avoiding, sometimes abandoning ourselves.</p>
         <p>Over time these adaptations become automatic, shaping how we love, how we communicate, how we respond to stress and how we see ourselves.</p>

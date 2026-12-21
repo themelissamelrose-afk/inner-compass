@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module Two: Become the Observer | Foundations of Self</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #faf5ee; font-family: 'Lato', sans-serif; color: #4a3728; min-height: 100vh; padding: 0 0 72px; line-height: 1.75; }
+
+    .top-bar { padding: 26px 26px 0; display: flex; align-items: center; justify-content: space-between; max-width: 760px; margin: 0 auto; }
+    .brand { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; }
+    .brand a { color: inherit; text-decoration: none; }
+    .saved { font-size: 11px; color: #9a7d6e; font-style: italic; opacity: 0; transition: opacity .3s; }
+    .saved.show { opacity: 1; }
+
+    .page-title-block { max-width: 680px; margin: 32px auto 32px; padding: 0 24px; text-align: center; }
+    .section-tag { font-size: 9px; letter-spacing: 5px; text-transform: uppercase; color: #c4967a; display: block; margin-bottom: 12px; }
+    .page-title-block h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 6vw, 2.8rem); color: #5c2318; line-height: 1.2; font-weight: 400; margin-bottom: 18px; }
+    .page-title-block .opening-quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(.9rem, 2.5vw, 1.05rem); color: #9a7d6e; max-width: 500px; margin: 0 auto; line-height: 1.7; }
+    .cover-img { width: 100%; max-width: 500px; display: block; margin: 0 auto 48px; border-radius: 20px; box-shadow: 0 4px 32px rgba(92,35,24,.12); }
+
+    .toolbar { text-align: center; margin: 0 auto 44px; }
+    .btn-soft { background: transparent; border: 1.5px solid #e8d9c4; color: #9a7d6e; border-radius: 50px; padding: 9px 20px; font-size: 13px; font-family: 'Lato', sans-serif; cursor: pointer; transition: all .2s; margin: 0 4px; }
+    .btn-soft:hover { border-color: #c4967a; color: #5c2318; }
+
+    .content { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+
+    .teaching { margin-bottom: 48px; }
+    .teach-label { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: #c4967a; margin-bottom: 10px; }
+    .teach-title { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 4vw, 2rem); color: #5c2318; font-weight: 400; line-height: 1.3; margin-bottom: 18px; }
+    .teach-body { font-size: .97rem; color: #4a3728; line-height: 1.85; }
+    .teach-body p { margin-bottom: 16px; }
+    .teach-body p:last-child { margin-bottom: 0; }
+    .teach-img { width: 100%; max-height: 380px; object-fit: cover; object-position: center; border-radius: 20px; margin-top: 28px; display: block; }
+    .teach-pull { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.08rem; color: #5c2318; border-left: 3px solid #c4967a; padding: 12px 18px; margin: 24px 0; background: #f9f3eb; border-radius: 0 12px 12px 0; line-height: 1.65; }
+
+    /* LAW CARDS */
+    .law-cards { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+    .law-card { background: #fff; border-radius: 18px; padding: 22px 24px; box-shadow: 0 3px 20px rgba(92,35,24,.07); }
+    .law-num { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 4px; }
+    .law-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #5c2318; font-weight: 400; margin-bottom: 10px; }
+    .law-desc { font-size: .9rem; color: #6b5144; line-height: 1.75; }
+    .law-desc p { margin-bottom: 8px; }
+    .law-desc p:last-child { margin-bottom: 0; }
+    .law-pull { font-family: 'Playfair Display', serif; font-style: italic; font-size: .9rem; color: #c4967a; margin-top: 10px; }
+
+    /* TWO SPACES */
+    .two-spaces { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
+    .space-card { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 3px 20px rgba(92,35,24,.07); }
+    .space-img { width: 100%; height: 160px; object-fit: cover; display: block; }
+    .space-body { padding: 16px 18px; }
+    .space-title { font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; margin-bottom: 6px; }
+    .space-desc { font-size: .86rem; color: #6b5144; line-height: 1.65; }
+    @media (max-width: 520px) {
+      .two-spaces { grid-template-columns: 1fr; }
+    }
+
+    .divider { width: 40px; height: 1px; background: #c4967a; margin: 44px auto; opacity: .35; }
+
+    /* TASK CARDS */
+    .task-intro { font-size: .97rem; color: #4a3728; line-height: 1.85; margin-bottom: 24px; }
+    .action-cards { display: flex; flex-direction: column; gap: 12px; }
+    .action-card { background: #fff; border-radius: 18px; padding: 20px 22px; box-shadow: 0 3px 20px rgba(92,35,24,.07); display: flex; gap: 16px; align-items: flex-start; }
+    .action-num { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #c4967a; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: .9rem; color: #c4967a; }
+    .action-body { flex: 1; }
+    .action-label { font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; margin-bottom: 4px; }
+    .action-desc { font-size: .86rem; color: #9a7d6e; font-style: italic; margin-bottom: 10px; }
+    .action-link { display: inline-block; font-size: .86rem; color: #9a7d6e; text-decoration: none; border: 1px solid #e8d9c4; border-radius: 30px; padding: 6px 16px; transition: all .2s; }
+    .action-link:hover { color: #5c2318; border-color: #c4967a; }
+
+    /* JOURNAL */
+    .journal-section { margin-bottom: 32px; }
+    .s-head { margin-bottom: 16px; }
+    .s-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #5c2318; font-weight: 400; }
+    .s-sub { font-size: .9rem; color: #9a7d6e; font-style: italic; margin-top: 3px; }
+    .card { background: #fff; border-radius: 22px; padding: 28px 26px; box-shadow: 0 4px 32px rgba(92,35,24,.07); }
+    .pull { background: #f9f3eb; border-left: 3px solid #c4967a; border-radius: 0 12px 12px 0; padding: 14px 18px; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; color: #5c2318; margin-bottom: 22px; }
+    .prompt { margin-bottom: 22px; }
+    .prompt:last-child { margin-bottom: 0; }
+    .q { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.02rem; color: #5c2318; line-height: 1.6; margin-bottom: 10px; }
+    .q::before { content: '\2726  '; color: #c4967a; font-style: normal; font-size: .8rem; }
+
+    textarea { width: 100%; background: #fdfaf6; border: 1px solid #e8d9c4; border-radius: 12px; padding: 13px 15px; font-family: 'Lato', sans-serif; font-size: .96rem; color: #4a3728; resize: vertical; min-height: 92px; line-height: 1.7; outline: none; transition: border-color .2s; }
+    textarea:focus { border-color: #c4967a; }
+    textarea::placeholder { color: #c9b8a6; font-style: italic; }
+
+    /* CLOSING */
+    .closing-card { background: linear-gradient(135deg, #f6ede1, #faf5ee); border: 1px solid #e8d9c4; border-radius: 22px; padding: 36px 30px; text-align: center; }
+    .closing-card p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; line-height: 1.95; color: #5c2318; }
+    .sign { color: #c4967a; display: block; margin-top: 14px; }
+    .nav-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+    .link-btn { font-size: 13px; color: #9a7d6e; text-decoration: none; border: 1px solid #e8d9c4; border-radius: 30px; padding: 8px 18px; transition: all .2s; }
+    .link-btn:hover { color: #5c2318; border-color: #c4967a; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar, .top-bar .saved, .nav-links, .action-link { display: none; }
+      .card, .law-card, .action-card, .space-card { box-shadow: none; border: 1px solid #e8d9c4; }
+      textarea { border: 1px solid #ccc; background: #fff; min-height: 120px; }
+      .cover-img { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span class="brand"><a href="/my-workbook">My Workbook</a></span>
+    <span class="saved" id="saved">saved</span>
+  </div>
+
+  <div class="page-title-block">
+    <span class="section-tag">Foundations of Self &middot; Module Two</span>
+    <h1>Become the Observer of Your Mind</h1>
+    <p class="opening-quote">"Step back and observe. The mind's chatter is not you, but a passing tide. In that stillness, your true self awaits."</p>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn-soft" onclick="window.print()">Print or save a copy</button>
+    <button class="btn-soft" onclick="clearAll()">Clear my entries</button>
+  </div>
+
+  <div class="content">
+
+    <img class="cover-img" src="/two%20minds%20.png" alt="Become the Observer">
+
+    <!-- TEACHING 1 -->
+    <div class="teaching">
+      <div class="teach-label">The Foundation</div>
+      <div class="teach-title">You Are Not Your Thoughts</div>
+      <div class="teach-body">
+        <p>In this module, you'll begin to experience what it truly means to be present in the moment, grounded in your body and empowered to observe your thoughts rather than be controlled by them. You'll learn to step back and watch the inner dialogue with curiosity and compassion.</p>
+        <p>Our mind often operates as the ego, a continuous flow of thoughts filtered through beliefs and past conditioning. While this part of you is designed to protect, it can also hold you back from creating meaningful change.</p>
+        <p>This module invites you to explore two different ways of experiencing life: from the head and from the heart.</p>
+      </div>
+    </div>
+
+    <!-- THE 3 LAWS -->
+    <div class="teaching">
+      <div class="teach-label">Your Guide</div>
+      <div class="teach-title">The 3 Laws of Self Observation</div>
+      <div class="teach-body">
+        <p>As you step into the role of the observer of your mind, three essential laws guide you on this journey. Embrace them to deepen your practice and gain clarity over your inner world.</p>
+      </div>
+      <div class="law-cards">
+        <div class="law-card">
+          <div class="law-num">Law One</div>
+          <div class="law-name">Self Observation Without Judgment</div>
+          <div class="law-desc">
+            <p>To truly observe your thoughts, begin from a place of love and neutrality. Often the mind tries to pull you into stories or judgments, which distracts you from simply noticing what is there. Let your thoughts unfold as they are, without labelling or trying to change them.</p>
+            <p>In many spiritual traditions this practice is known as "neti-neti," not this, not that. It's about stopping the constant mental chatter, the monkey mind, so you can stay present and grounded.</p>
+            <p><em>Practice:</em> simply observe your thoughts as they arise. Accept them, relax into their presence, and let them be.</p>
+          </div>
+          <div class="law-pull">Observe without judgment, see your thoughts for what they are.</div>
+        </div>
+        <div class="law-card">
+          <div class="law-num">Law Two</div>
+          <div class="law-name">Don't Change What Is Observed</div>
+          <div class="law-desc">
+            <p>Honest observation means allowing your inner experience to be exactly as it is, without the urge to alter or judge it. Practice ruthless self-honesty, telling the truth about yourself no matter how uncomfortable it might be.</p>
+            <p>When you begin to label your thoughts as good or bad, you shift from observer to someone caught up in the story. This only reinforces old patterns.</p>
+            <p><em>Practice:</em> resist the temptation to fix or change what you observe. Allow your experience to exist fully.</p>
+          </div>
+          <div class="law-pull">Allow them to be. Don't rush to change or label your experience.</div>
+        </div>
+        <div class="law-card">
+          <div class="law-num">Law Three</div>
+          <div class="law-name">Stay Connected to Your Body</div>
+          <div class="law-desc">
+            <p>Observation isn't only an intellectual exercise, it's also deeply physical. Being aware of your bodily sensations anchors you in the present moment and enriches your practice of self observation.</p>
+            <p>Without a connection to the body, your observations remain abstract. When you're in tune with your physical sensations, you bring the practice of self-remembering into your daily life.</p>
+            <p><em>Practice:</em> as you observe your thoughts, also pay attention to the physical sensations that accompany them. Notice any tension, warmth, or other bodily responses.</p>
+          </div>
+          <div class="law-pull">Anchor your awareness in your body, feel the sensations as you observe.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TWO SPACES -->
+    <div class="teaching">
+      <div class="teach-label">A New Way of Seeing</div>
+      <div class="teach-title">Imagine Two Spaces</div>
+      <div class="teach-body">
+        <p>Ask yourself: are you experiencing life through the constricted lens of the mind, or the expansive, liberating space of the heart? The mind may fuel doubt, anxiety and overwhelm, while the heart inspires excitement, growth and freedom.</p>
+        <p>Through mindful breathing and grounding techniques, you'll learn to quiet the monkey mind so you can observe your inner world and notice what isn't serving you.</p>
+      </div>
+      <div class="two-spaces">
+        <div class="space-card">
+          <img class="space-img" src="/Mind%20Rooom.png" alt="The Mind's Space">
+          <div class="space-body">
+            <div class="space-title">The Mind's Space</div>
+            <div class="space-desc">A stark boardroom with rigid charts, lists and strict rules. Everything is controlled, orderly, and often limiting. From here, you may feel confined by past experiences and pressured by the need for certainty about the future.</div>
+          </div>
+        </div>
+        <div class="space-card">
+          <img class="space-img" src="/Heart%20Room%20.png" alt="The Heart's Space">
+          <div class="space-body">
+            <div class="space-title">The Heart's Space</div>
+            <div class="space-desc">A warm, inviting room that feels like home. Soft lighting, comfortable seating, an atmosphere of calm, freedom and expansion. From here, there's a natural sense of knowing, excitement, and supportive inner guidance.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONSCIOUS CONNECTED WRITING -->
+    <div class="teaching">
+      <div class="teach-label">Your Practice</div>
+      <div class="teach-title">Conscious Connected Writing</div>
+      <div class="teach-body">
+        <p>When we are constantly ruled by our minds, we remain in a state of anxiety, overwhelm and imbalance, stuck on repeat, believing our negative self-talk and limiting beliefs. By consistently identifying with our mind, we stay connected to our thoughts and ego, but disconnected from our heart and true feelings.</p>
+        <p>Writing with no filter or judgment allows you to express whatever you feel, think or believe, starting to unblock and free you. This practice creates space to move from anger, frustration and overwhelm into connecting with and uncovering your real feelings.</p>
+        <p>Writing this way creates an awareness of the difference between your thoughts and your feelings. It lets you observe your survival patterns and the beliefs beneath them, giving you room to uncover and sit with the emotions that have been locked away.</p>
+        <p>This is your chance to get real. Let your heart fly. Conscious Connected Writing is the act of tapping into your stream of consciousness, where there is no right or wrong, just allowing your natural flow to emerge.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- BEFORE YOU BEGIN -->
+    <div class="teaching">
+      <div class="teach-label">Before You Begin</div>
+      <div class="teach-title">Your Tools for This Module</div>
+      <div class="task-intro">
+        <p>Use these two practices alongside this workbook. The Observer process helps you catch your patterns in real time. The Heart Awakening meditation opens the space to feel rather than think.</p>
+      </div>
+      <div class="action-cards">
+        <div class="action-card">
+          <div class="action-num">1</div>
+          <div class="action-body">
+            <div class="action-label">Become the Observer</div>
+            <div class="action-desc">An interactive process to practise stepping out of the mind and into conscious awareness.</div>
+            <a class="action-link" href="/become-observer" target="_blank">Open the Observer Process</a>
+          </div>
+        </div>
+        <div class="action-card">
+          <div class="action-num">2</div>
+          <div class="action-body">
+            <div class="action-label">The Sacred Six Breath</div>
+            <div class="action-desc">Inhale 6 counts, hold 6, exhale 6, hold 6. This daily practice calms the monkey mind and brings you back into your body.</div>
+            <a class="action-link" href="/sacred-six-breath" target="_blank">Open the Sacred Six Breath</a>
+          </div>
+        </div>
+        <div class="action-card">
+          <div class="action-num">3</div>
+          <div class="action-body">
+            <div class="action-label">Heart Awakening Meditation</div>
+            <div class="action-desc">A guided journey from the head to the heart. Listen before or after journalling.</div>
+            <a class="action-link" href="/heart-awakening" target="_blank">Open Heart Awakening</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- JOURNAL SECTION 1: Observer Journal -->
+    <div class="journal-section">
+      <div class="s-head">
+        <div class="s-title">Become the Observer</div>
+        <div class="s-sub">Start noticing what happens inside</div>
+      </div>
+      <div class="card">
+        <div class="pull">"Your thoughts are not who you are. Observe them with curiosity and let your inner truth emerge."</div>
+
+        <div class="prompt">
+          <div class="q">Start observing your inner dialogue. What do you say to yourself as you move through your day? Are you supportive, or do you tend to put yourself down?</div>
+          <textarea rows="4" placeholder="Write freely..." id="j_inner_dialogue" oninput="save(this)"></textarea>
+        </div>
+
+        <div class="prompt">
+          <div class="q">Pay attention to your mind's activity. When does your mind get busiest? What circumstances or triggers send your monkey mind into overdrive?</div>
+          <textarea rows="4" placeholder="Write freely..." id="j_mind_activity" oninput="save(this)"></textarea>
+        </div>
+
+        <div class="prompt">
+          <div class="q">Return to the body. After noting your thoughts, come back and notice how you feel. Before the thoughts began, a feeling was activated. Ask yourself consciously: how do I feel?</div>
+          <textarea rows="4" placeholder="Write freely..." id="j_return_body" oninput="save(this)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- JOURNAL SECTION 2: Mind vs Heart -->
+    <div class="journal-section">
+      <div class="s-head">
+        <div class="s-title">Mind or Heart</div>
+        <div class="s-sub">Where are you living from right now?</div>
+      </div>
+      <div class="card">
+        <div class="prompt">
+          <div class="q">Right now, are you experiencing life more through the constricted lens of the mind or the expansive space of the heart? What tells you that?</div>
+          <textarea rows="4" placeholder="Write freely..." id="j_mind_or_heart" oninput="save(this)"></textarea>
+        </div>
+
+        <div class="prompt">
+          <div class="q">What would shift in your day-to-day life if you dropped out of your head and into your heart more often?</div>
+          <textarea rows="4" placeholder="Write freely..." id="j_heart_shift" oninput="save(this)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- JOURNAL SECTION 3: Conscious Connected Writing -->
+    <div class="journal-section">
+      <div class="s-head">
+        <div class="s-title">Conscious Connected Writing</div>
+        <div class="s-sub">Brain dump, no filter, just flow</div>
+      </div>
+      <div class="card">
+        <div class="pull">Write with no filter or judgment. Let whatever is in you come out onto the page. This is for your eyes only.</div>
+
+        <div style="text-align:center;margin-bottom:22px;">
+          <a href="/week1-observer" target="_blank" style="display:inline-block;background:#c4967a;color:#fff;text-decoration:none;border-radius:50px;padding:12px 28px;font-family:'Lato',sans-serif;font-size:.93rem;font-weight:700;letter-spacing:.5px;transition:background .2s;" onmouseover="this.style.background='#5c2318'" onmouseout="this.style.background='#c4967a'">Open full writing space</a>
+          <div style="font-size:.82rem;color:#9a7d6e;font-style:italic;margin-top:8px;">Opens in a new tab so your entries here are saved</div>
+        </div>
+
+        <div class="prompt">
+          <div class="q">Brain Dump: Set a timer for 10 minutes and write without stopping. Whatever is in your mind, let it out.</div>
+          <textarea rows="8" placeholder="Start writing and don't stop until the timer goes off..." id="j_brain_dump" oninput="save(this)"></textarea>
+        </div>
+
+        <div class="prompt">
+          <div class="q">Takeaways: After reading back over what you wrote, what patterns or feelings surprised you?</div>
+          <textarea rows="4" placeholder="What stood out to you?" id="j_takeaways" oninput="save(this)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- HEARTFELT REFLECTIONS -->
+    <div class="journal-section">
+      <div class="s-head">
+        <div class="s-title">Heartfelt Reflections</div>
+        <div class="s-sub">Sit with these before moving on</div>
+      </div>
+      <div class="card">
+        <div class="prompt">
+          <div class="q">What recurring thought or pattern did you notice this week, and how did it make you feel?</div>
+          <textarea rows="4" placeholder="Write freely..." id="j_reflection1" oninput="save(this)"></textarea>
+        </div>
+
+        <div class="prompt">
+          <div class="q">In what ways did being the observer help you connect with your true feelings?</div>
+          <textarea rows="4" placeholder="Write freely..." id="j_reflection2" oninput="save(this)"></textarea>
+        </div>
+
+        <div class="prompt">
+          <div class="q">What intention can you set as you move into Module Three, uncovering your personal lie?</div>
+          <textarea rows="4" placeholder="Write freely..." id="j_reflection3" oninput="save(this)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- CLOSING -->
+    <div class="closing-card">
+      <p>
+        As we wrap up Module Two, take a moment to honour your courage for stepping back and truly observing your mind. In noticing your thoughts without judgment, you've begun to clear the path toward understanding your deeper self.<br><br>
+        Every insight, every quiet moment of reflection, is a seed planted in the soil of your transformation. This journey isn't about erasing your thoughts. It's about realising that you are so much more than them.
+        <span class="sign">Big love Melissa x</span>
+      </p>
+      <div class="nav-links">
+        <a class="link-btn" href="/my-workbook">Back to My Workbook</a>
+        <a class="link-btn" href="/week2-personal-lie">On to Module Three</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    var PREFIX = 'fos_m2_';
+
+    function save(el) {
+      try { localStorage.setItem(PREFIX + el.id, el.value); } catch(e) {}
+      showSaved();
+    }
+
+    var saveTimer;
+    function showSaved() {
+      var el = document.getElementById('saved');
+      el.classList.add('show');
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(function() { el.classList.remove('show'); }, 2000);
+    }
+
+    function loadAll() {
+      document.querySelectorAll('textarea[id]').forEach(function(el) {
+        try {
+          var v = localStorage.getItem(PREFIX + el.id);
+          if (v) el.value = v;
+        } catch(e) {}
+      });
+    }
+
+    function clearAll() {
+      if (!confirm('Clear all your entries for this module? This cannot be undone.')) return;
+      try {
+        Object.keys(localStorage).forEach(function(k) {
+          if (k.startsWith(PREFIX)) localStorage.removeItem(k);
+        });
+      } catch(e) {}
+      document.querySelectorAll('textarea[id]').forEach(function(el) { el.value = ''; });
+    }
+
+    loadAll();
+  </script>
+</body>
+</html>
