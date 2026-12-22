@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>November: The Inner Masculine and Feminine | Becoming Whole</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #faf5ee; font-family: 'Lato', sans-serif; color: #4a3728; min-height: 100vh; padding: 0 0 72px; line-height: 1.75; }
+
+    .top-bar { padding: 26px 26px 0; display: flex; align-items: center; justify-content: space-between; max-width: 760px; margin: 0 auto; }
+    .brand { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; }
+    .brand a { color: inherit; text-decoration: none; }
+    .saved { font-size: 11px; color: #9a7d6e; font-style: italic; opacity: 0; transition: opacity .3s; }
+    .saved.show { opacity: 1; }
+
+    .page-title-block { max-width: 680px; margin: 32px auto 32px; padding: 0 24px; text-align: center; }
+    .section-tag { font-size: 9px; letter-spacing: 5px; text-transform: uppercase; color: #c4967a; display: block; margin-bottom: 12px; }
+    .page-title-block h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 6vw, 2.8rem); color: #5c2318; line-height: 1.2; font-weight: 400; margin-bottom: 18px; }
+    .page-title-block .opening-quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(.9rem, 2.5vw, 1.05rem); color: #9a7d6e; max-width: 500px; margin: 0 auto; line-height: 1.7; }
+    .cover-img { width: 100%; max-width: 500px; display: block; margin: 0 auto 48px; border-radius: 20px; box-shadow: 0 4px 32px rgba(92,35,24,.12); }
+
+    .toolbar { text-align: center; margin: 0 auto 44px; }
+    .btn-soft { background: transparent; border: 1.5px solid #e8d9c4; color: #9a7d6e; border-radius: 50px; padding: 9px 20px; font-size: 13px; font-family: 'Lato', sans-serif; cursor: pointer; transition: all .2s; margin: 0 4px; }
+    .btn-soft:hover { border-color: #c4967a; color: #5c2318; }
+
+    .content { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+
+    .teaching { margin-bottom: 48px; }
+    .teach-label { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: #c4967a; margin-bottom: 10px; }
+    .teach-title { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 4vw, 2rem); color: #5c2318; font-weight: 400; line-height: 1.3; margin-bottom: 18px; }
+    .teach-body { font-size: .97rem; color: #4a3728; line-height: 1.85; }
+    .teach-body p { margin-bottom: 16px; }
+    .teach-body p:last-child { margin-bottom: 0; }
+    .teach-pull { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.08rem; color: #5c2318; border-left: 3px solid #c4967a; padding: 12px 18px; margin: 24px 0; background: #f9f3eb; border-radius: 0 12px 12px 0; line-height: 1.65; }
+
+    .divider { width: 40px; height: 1px; background: #c4967a; margin: 44px auto; opacity: .35; }
+    .divider-img { width: 100%; display: block; margin: 48px 0; border-radius: 20px; }
+
+    .card { background: #fff; border-radius: 22px; padding: 28px 26px; box-shadow: 0 4px 32px rgba(92,35,24,.07); margin-bottom: 32px; }
+    .pull { background: #f9f3eb; border-left: 3px solid #c4967a; border-radius: 0 12px 12px 0; padding: 14px 18px; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; color: #5c2318; margin-bottom: 22px; }
+    .prompt { margin-bottom: 22px; }
+    .prompt:last-child { margin-bottom: 0; }
+    .q { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.02rem; color: #5c2318; line-height: 1.6; margin-bottom: 10px; }
+    .q::before { content: '\2726  '; color: #c4967a; font-style: normal; font-size: .8rem; }
+
+    textarea { width: 100%; background: #fdfaf6; border: 1px solid #e8d9c4; border-radius: 12px; padding: 13px 15px; font-family: 'Lato', sans-serif; font-size: .96rem; color: #4a3728; resize: vertical; min-height: 92px; line-height: 1.7; outline: none; transition: border-color .2s; }
+    textarea:focus { border-color: #c4967a; }
+    textarea::placeholder { color: #c9b8a6; font-style: italic; }
+    .autosave-note { font-size: 11px; color: #c4967a; font-style: italic; margin-top: 6px; }
+
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+    .compare-col { background: #fff; border-radius: 18px; padding: 22px; box-shadow: 0 3px 20px rgba(92,35,24,.07); }
+    .compare-col-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 14px; display: block; }
+    .compare-col ul { list-style: none; padding: 0; }
+    .compare-col li { font-size: .88rem; color: #4a3728; line-height: 1.65; padding: 6px 0 6px 16px; position: relative; border-bottom: 1px solid #f0e8dc; }
+    .compare-col li:last-child { border-bottom: none; }
+    .compare-col li::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 6px; height: 6px; background: #c4967a; border-radius: 50%; opacity: .6; }
+
+    .practice-steps { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; counter-reset: step; }
+    .practice-step { background: #fff; border-radius: 16px; padding: 18px 20px; box-shadow: 0 3px 16px rgba(92,35,24,.07); display: flex; gap: 16px; align-items: flex-start; }
+    .practice-step::before { counter-increment: step; content: counter(step); flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid #c4967a; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: .9rem; color: #c4967a; line-height: 32px; text-align: center; }
+    .practice-step h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; font-weight: 400; margin-bottom: 4px; }
+    .practice-step p { font-size: .9rem; color: #4a3728; line-height: 1.7; }
+
+    .action-cards { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+    .action-card { background: #fff; border-radius: 18px; padding: 20px 22px; box-shadow: 0 3px 20px rgba(92,35,24,.07); display: flex; gap: 16px; align-items: flex-start; }
+    .action-num { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #c4967a; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: .9rem; color: #c4967a; }
+    .action-body { flex: 1; }
+    .action-label { font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; margin-bottom: 4px; }
+    .action-desc { font-size: .86rem; color: #9a7d6e; font-style: italic; margin-bottom: 10px; }
+    .action-link { display: inline-block; font-size: .86rem; color: #9a7d6e; text-decoration: none; border: 1px solid #e8d9c4; border-radius: 30px; padding: 6px 16px; transition: all .2s; }
+    .action-link:hover { color: #5c2318; border-color: #c4967a; }
+
+    .closing-card { background: linear-gradient(135deg, #f6ede1, #faf5ee); border: 1px solid #e8d9c4; border-radius: 22px; padding: 36px 30px; text-align: center; margin-top: 48px; }
+    .closing-card p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; line-height: 1.95; color: #5c2318; }
+    .sign { color: #c4967a; display: block; margin-top: 14px; }
+    .nav-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+    .link-btn { font-size: 13px; color: #9a7d6e; text-decoration: none; border: 1px solid #e8d9c4; border-radius: 30px; padding: 8px 18px; transition: all .2s; }
+    .link-btn:hover { color: #5c2318; border-color: #c4967a; }
+
+    @media (max-width: 540px) { .compare-grid { grid-template-columns: 1fr; } }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar, .top-bar .saved, .nav-links, .action-link { display: none; }
+      .card, .compare-col, .action-card, .practice-step { box-shadow: none; border: 1px solid #e8d9c4; }
+      textarea { border: 1px solid #ccc; background: #fff; min-height: 120px; }
+      .cover-img, .divider-img { box-shadow: none; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span class="brand"><a href="/my-workbook">My Workbook</a></span>
+    <span class="saved" id="saved">saved</span>
+  </div>
+
+  <div class="page-title-block">
+    <span class="section-tag">Becoming Whole &middot; November</span>
+    <h1>The Inner Masculine and the Inner Feminine</h1>
+    <p class="opening-quote">"Wholeness is not choosing strength over softness. It is allowing them both to exist within you, together." &mdash; Melissa Melrose</p>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn-soft" onclick="window.print()">Print or save a copy</button>
+    <button class="btn-soft" onclick="clearAll()">Clear my entries</button>
+  </div>
+
+  <div class="content">
+
+    <img class="cover-img" src="/expand-cover.jpg" alt="The Inner Masculine and the Inner Feminine">
+
+    <!-- MEETING THE INNER MASCULINE -->
+    <div class="teaching">
+      <div class="teach-label">The Teaching</div>
+      <div class="teach-title">Meeting the Inner Masculine</div>
+      <div class="teach-body">
+        <p>Carl Jung believed that every woman carries a masculine energy within her. Not a man, not her father, not her partner, not any real person from her life, but an inner force he called the animus: the part of her that says, I know, go, build, stand your ground.</p>
+        <p>In its healthy form it is a gift. It gives us direction, boundaries, courage and purpose. It is what lets us act on our values and bring our dreams into the world.</p>
+        <p>But when a woman has had to survive, to protect herself, to hold everything together because no one else would, this inner masculine can become a voice that drives rather than protects. A voice that says: You are weak. Do not trust anyone. Love makes you vulnerable. You have to do everything alone. Feelings are dangerous.</p>
+        <p>Many women believe that voice is their own. It is not. It is the wounded inner masculine, speaking through old experiences, old authority figures and old pain.</p>
+      </div>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-col">
+        <span class="compare-col-label">Wounded</span>
+        <ul>
+          <li>Constantly argues to be right</li>
+          <li>Distrusts softness and emotion</li>
+          <li>Becomes emotionally detached</li>
+          <li>Chases achievement while feeling empty</li>
+          <li>Rejects help even when exhausted</li>
+          <li>Criticises and drives relentlessly</li>
+        </ul>
+      </div>
+      <div class="compare-col">
+        <span class="compare-col-label">Healthy</span>
+        <ul>
+          <li>Protects without controlling</li>
+          <li>Helps you say no from a place of truth</li>
+          <li>Gives your dreams structure</li>
+          <li>Turns your values into action</li>
+          <li>Supports your feminine, not silences it</li>
+          <li>Says: I trust you. Take the next step.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="teach-pull">"Having strong masculine energy does not make you an independent woman. It often means no one ever taught you how to receive."</div>
+
+    <!-- RECLAIMING THE INNER FEMININE -->
+    <div class="teaching">
+      <div class="teach-label">The Other Half</div>
+      <div class="teach-title">Reclaiming the Inner Feminine</div>
+      <div class="teach-body">
+        <p>If the inner masculine is the part of you that acts, builds, directs and protects, the inner feminine is the part of you that knows. She does not need to explain herself. She feels before she thinks. She trusts the body before the mind has caught up.</p>
+        <p>She is your intuition, your creativity and your capacity to soften, to receive and to rest without guilt. The part of you that can be held without pulling away.</p>
+        <p>For many strong women, she has been quiet for a long time. Not because she left, but because the wounded inner masculine took over to keep you safe. You learned that being soft got you hurt and that receiving made you vulnerable, so you overrode her, again and again, with logic and doing and keeping it all together.</p>
+        <p>Healing is not about becoming less strong. It is about letting her come back, so the masculine that protects and the feminine that feels can live in you together.</p>
+      </div>
+    </div>
+
+    <div class="teach-pull">"Until you make the unconscious conscious, it will direct your life and you will call it fate." &mdash; Carl Jung</div>
+
+    <!-- PRACTICE -->
+    <div class="teaching">
+      <div class="teach-label">This Week's Practice</div>
+      <div class="teach-title">Whose Voice Is This?</div>
+      <div class="teach-body">
+        <p>For the next week, get curious about the voice that pushes you. You are not trying to silence it. You are learning to recognise it.</p>
+      </div>
+    </div>
+
+    <div class="practice-steps">
+      <div class="practice-step">
+        <div>
+          <h4>Notice</h4>
+          <p>When you hear "push through", "don't ask", or "you should be further along by now", pause.</p>
+        </div>
+      </div>
+      <div class="practice-step">
+        <div>
+          <h4>Feel</h4>
+          <p>Where does it land in your body? Your jaw, your shoulders, your chest?</p>
+        </div>
+      </div>
+      <div class="practice-step">
+        <div>
+          <h4>Ask</h4>
+          <p>Whose voice is this, really? Is it mine, or an old rule I learned to survive?</p>
+        </div>
+      </div>
+      <div class="practice-step">
+        <div>
+          <h4>Breathe</h4>
+          <p>Place a hand there and take three slow breaths into that place.</p>
+        </div>
+      </div>
+      <div class="practice-step">
+        <div>
+          <h4>Choose</h4>
+          <p>Ask your healthy masculine: what would protecting me look like right now? Ask your feminine: what do I actually need?</p>
+        </div>
+      </div>
+    </div>
+
+    <img src="/expand-receiving.jpg" alt="" class="divider-img">
+
+    <!-- JOURNAL PROMPTS -->
+    <div class="teaching">
+      <div class="teach-label">Journal Prompts</div>
+      <div class="teach-title">Meeting Both Sides</div>
+      <div class="teach-body">
+        <p>Find a quiet moment. There is no right answer here, just whatever is honest.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="prompt">
+        <div class="q">Whose voice did I hear most this week, and what did it tell me?</div>
+        <textarea id="nov_jp1" placeholder="Name the voice and what it said. Was it pushing, criticising, keeping you small?"></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">Where in my life have I stopped trusting my own feelings or body? What made me stop?</div>
+        <textarea id="nov_jp2" placeholder="Was there a moment it became safer to override her than listen?"></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">What would it feel like to be soft, to receive support, without needing to earn it first?</div>
+        <textarea id="nov_jp3" placeholder="Let yourself imagine it. What comes up in your body?"></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">Which feels more familiar: pushing through, or resting into? What would it take to choose the other?</div>
+        <textarea id="nov_jp4" placeholder="Be honest about which one your nervous system actually trusts..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">If my inner masculine and inner feminine were in balance, what is the first thing in my life that would change?</div>
+        <textarea id="nov_jp5" placeholder="Name the first thing. Let yourself see it clearly..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+    </div>
+
+    <!-- PROCESSES -->
+    <div class="teaching">
+      <div class="teach-label">Your Practices This Month</div>
+      <div class="teach-title">Go Deeper</div>
+      <div class="teach-body">
+        <p>Use these alongside the workbook. Let your body settle into receiving before your mind starts explaining.</p>
+      </div>
+    </div>
+
+    <div class="action-cards">
+      <div class="action-card">
+        <div class="action-num">1</div>
+        <div class="action-body">
+          <div class="action-label">Opening to Receive Meditation</div>
+          <div class="action-desc">A meditation for learning to let good things land and stay. Find somewhere comfortable, let your body settle, and press play.</div>
+          <a href="https://melissamelrose.com/opening-to-receive.html" class="action-link" target="_blank" rel="noopener">Open meditation</a>
+        </div>
+      </div>
+      <div class="action-card">
+        <div class="action-num">2</div>
+        <div class="action-body">
+          <div class="action-label">Receiving Breath</div>
+          <div class="action-desc">Inhale 4, hold 2, exhale 8. With the mantra: I am safe to receive. I am safe to expand. Use this daily to practise opening.</div>
+          <a href="/receiving-breath" class="action-link">Open breathwork</a>
+        </div>
+      </div>
+      <div class="action-card">
+        <div class="action-num">3</div>
+        <div class="action-body">
+          <div class="action-label">Grounding Breath</div>
+          <div class="action-desc">Use this to come back into your body before journalling, or when the wounded voice gets loud and you need to come home.</div>
+          <a href="/grounding-breath" class="action-link">Open breathwork</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="closing-card">
+      <p>"The strongest man you will ever meet is not outside of you. He is the one waiting inside you to stop fighting you, and to start fighting for you. While she has been waiting too, for it to be safe enough to come home."</p>
+      <span class="sign">Big love, Melissa x</span>
+      <div class="nav-links">
+        <a href="/bw-september" class="link-btn">September</a>
+        <a href="/bw-october" class="link-btn">October</a>
+        <a href="/bw-december" class="link-btn">December</a>
+        <a href="/my-workbook" class="link-btn">My Workbook</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const PREFIX = 'bw_nov_';
+    const saved = document.getElementById('saved');
+    let timer;
+
+    document.querySelectorAll('textarea').forEach(ta => {
+      const key = PREFIX + ta.id;
+      ta.value = localStorage.getItem(key) || '';
+      ta.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          localStorage.setItem(key, ta.value);
+          saved.classList.add('show');
+          setTimeout(() => saved.classList.remove('show'), 1800);
+        }, 600);
+      });
+    });
+
+    function clearAll() {
+      if (!confirm('Clear all your entries for this month? This cannot be undone.')) return;
+      document.querySelectorAll('textarea').forEach(ta => {
+        ta.value = '';
+        localStorage.removeItem(PREFIX + ta.id);
+      });
+    }
+  </script>
+
+</body>
+</html>

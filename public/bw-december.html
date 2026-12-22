@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>December: The Yearly Audit | Becoming Whole</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #faf5ee; font-family: 'Lato', sans-serif; color: #4a3728; min-height: 100vh; padding: 0 0 72px; line-height: 1.75; }
+
+    .top-bar { padding: 26px 26px 0; display: flex; align-items: center; justify-content: space-between; max-width: 760px; margin: 0 auto; }
+    .brand { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; }
+    .brand a { color: inherit; text-decoration: none; }
+    .saved { font-size: 11px; color: #9a7d6e; font-style: italic; opacity: 0; transition: opacity .3s; }
+    .saved.show { opacity: 1; }
+
+    .page-title-block { max-width: 680px; margin: 32px auto 32px; padding: 0 24px; text-align: center; }
+    .section-tag { font-size: 9px; letter-spacing: 5px; text-transform: uppercase; color: #c4967a; display: block; margin-bottom: 12px; }
+    .page-title-block h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 6vw, 2.8rem); color: #5c2318; line-height: 1.2; font-weight: 400; margin-bottom: 18px; }
+    .page-title-block .opening-quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(.9rem, 2.5vw, 1.05rem); color: #9a7d6e; max-width: 500px; margin: 0 auto; line-height: 1.7; }
+    .cover-img { width: 100%; max-width: 500px; display: block; margin: 0 auto 48px; border-radius: 20px; box-shadow: 0 4px 32px rgba(92,35,24,.12); }
+
+    .toolbar { text-align: center; margin: 0 auto 44px; }
+    .btn-soft { background: transparent; border: 1.5px solid #e8d9c4; color: #9a7d6e; border-radius: 50px; padding: 9px 20px; font-size: 13px; font-family: 'Lato', sans-serif; cursor: pointer; transition: all .2s; margin: 0 4px; }
+    .btn-soft:hover { border-color: #c4967a; color: #5c2318; }
+
+    .content { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+
+    .teaching { margin-bottom: 48px; }
+    .teach-label { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: #c4967a; margin-bottom: 10px; }
+    .teach-title { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 4vw, 2rem); color: #5c2318; font-weight: 400; line-height: 1.3; margin-bottom: 18px; }
+    .teach-body { font-size: .97rem; color: #4a3728; line-height: 1.85; }
+    .teach-body p { margin-bottom: 16px; }
+    .teach-body p:last-child { margin-bottom: 0; }
+    .teach-pull { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.08rem; color: #5c2318; border-left: 3px solid #c4967a; padding: 12px 18px; margin: 24px 0; background: #f9f3eb; border-radius: 0 12px 12px 0; line-height: 1.65; }
+
+    .divider { width: 40px; height: 1px; background: #c4967a; margin: 44px auto; opacity: .35; }
+    .divider-img { width: 100%; display: block; margin: 48px 0; border-radius: 20px; }
+
+    .card { background: #fff; border-radius: 22px; padding: 28px 26px; box-shadow: 0 4px 32px rgba(92,35,24,.07); margin-bottom: 32px; }
+    .card-header { background: #f9f3eb; border-left: 3px solid #c4967a; border-radius: 0 12px 0 0; padding: 12px 20px; margin: -28px -26px 20px; }
+    .card-header h3 { font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; font-weight: 400; }
+    .card-subtext { font-size: .88rem; color: #9a7d6e; font-style: italic; margin-bottom: 18px; line-height: 1.6; }
+    .pull { background: #f9f3eb; border-left: 3px solid #c4967a; border-radius: 0 12px 12px 0; padding: 14px 18px; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; color: #5c2318; margin-bottom: 22px; }
+    .prompt { margin-bottom: 22px; }
+    .prompt:last-child { margin-bottom: 0; }
+    .q { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.02rem; color: #5c2318; line-height: 1.6; margin-bottom: 10px; }
+    .q::before { content: '\2726  '; color: #c4967a; font-style: normal; font-size: .8rem; }
+
+    textarea { width: 100%; background: #fdfaf6; border: 1px solid #e8d9c4; border-radius: 12px; padding: 13px 15px; font-family: 'Lato', sans-serif; font-size: .96rem; color: #4a3728; resize: vertical; min-height: 92px; line-height: 1.7; outline: none; transition: border-color .2s; }
+    textarea:focus { border-color: #c4967a; }
+    textarea::placeholder { color: #c9b8a6; font-style: italic; }
+    .autosave-note { font-size: 11px; color: #c4967a; font-style: italic; margin-top: 6px; }
+
+    input[type="text"] { width: 100%; background: #fdfaf6; border: 1px solid #e8d9c4; border-radius: 12px; padding: 13px 15px; font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #5c2318; outline: none; transition: border-color .2s; }
+    input[type="text"]:focus { border-color: #c4967a; }
+    input[type="text"]::placeholder { color: #c9b8a6; font-style: italic; font-size: .95rem; }
+
+    .affirmation-block { background: linear-gradient(135deg, #5c2318, #7a3020); border-radius: 18px; padding: 32px; text-align: center; margin: 28px 0; }
+    .affirmation-block p { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(1rem, 2.5vw, 1.2rem); color: #fff; line-height: 1.7; }
+
+    .action-cards { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+    .action-card { background: #fff; border-radius: 18px; padding: 20px 22px; box-shadow: 0 3px 20px rgba(92,35,24,.07); display: flex; gap: 16px; align-items: flex-start; }
+    .action-num { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #c4967a; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: .9rem; color: #c4967a; }
+    .action-body { flex: 1; }
+    .action-label { font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; margin-bottom: 4px; }
+    .action-desc { font-size: .86rem; color: #9a7d6e; font-style: italic; margin-bottom: 10px; }
+    .action-link { display: inline-block; font-size: .86rem; color: #9a7d6e; text-decoration: none; border: 1px solid #e8d9c4; border-radius: 30px; padding: 6px 16px; transition: all .2s; }
+    .action-link:hover { color: #5c2318; border-color: #c4967a; }
+
+    .closing-card { background: linear-gradient(135deg, #f6ede1, #faf5ee); border: 1px solid #e8d9c4; border-radius: 22px; padding: 36px 30px; text-align: center; margin-top: 48px; }
+    .closing-card p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; line-height: 1.95; color: #5c2318; }
+    .sign { color: #c4967a; display: block; margin-top: 14px; }
+    .nav-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+    .link-btn { font-size: 13px; color: #9a7d6e; text-decoration: none; border: 1px solid #e8d9c4; border-radius: 30px; padding: 8px 18px; transition: all .2s; }
+    .link-btn:hover { color: #5c2318; border-color: #c4967a; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar, .top-bar .saved, .nav-links, .action-link { display: none; }
+      .card, .action-card { box-shadow: none; border: 1px solid #e8d9c4; }
+      textarea, input[type="text"] { border: 1px solid #ccc; background: #fff; }
+      textarea { min-height: 120px; }
+      .cover-img, .divider-img { box-shadow: none; border-radius: 0; }
+      .affirmation-block { background: #5c2318; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span class="brand"><a href="/my-workbook">My Workbook</a></span>
+    <span class="saved" id="saved">saved</span>
+  </div>
+
+  <div class="page-title-block">
+    <span class="section-tag">Becoming Whole &middot; December</span>
+    <h1>The Yearly Audit</h1>
+    <p class="opening-quote">"Looking back with love, not judgement." &mdash; Melissa Melrose</p>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn-soft" onclick="window.print()">Print or save a copy</button>
+    <button class="btn-soft" onclick="clearAll()">Clear my entries</button>
+  </div>
+
+  <div class="content">
+
+    <img class="cover-img" src="/expand-grateful.jpg" alt="The Yearly Audit">
+
+    <!-- BEFORE YOU BEGIN -->
+    <div class="teaching">
+      <div class="teach-label">Before You Begin</div>
+      <div class="teach-title">Looking Back with Love</div>
+      <div class="teach-body">
+        <p>Most of us end the year the same way we lived it: rushing, ticking things off and measuring ourselves against everything we did not get done. This is not that kind of audit.</p>
+        <p>This is a chance to slow right down and actually witness the woman you have been this year. The patterns you finally saw. The reactions you learned to stay with. The softness you let back in, even if only for a moment.</p>
+        <p>Your unconscious mind does not change through criticism. It changes through felt safety and repetition. So as you move through these pages, let yourself look back the way you would look at someone you love: with curiosity, compassion and honesty.</p>
+        <p>Find a quiet hour, make a cup of tea, and come to this with your body as well as your mind. There are no wrong answers here, only whatever is true for you right now.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- SEPTEMBER REFLECTION -->
+    <div class="teaching">
+      <div class="teach-label">September</div>
+      <div class="teach-title">Reveal Your Patterns</div>
+      <div class="teach-body">
+        <p>This is where we began: learning to see the survival patterns that quietly run your life, the over-giving, the holding it all together, the going quiet, so you could finally come home to yourself.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="prompt">
+        <div class="q">Which pattern did I finally see in myself this year?</div>
+        <textarea id="dec_sept1" placeholder="Name it. The one you could not unsee after September..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">Where did I catch it in action, and what did I do differently, even once?</div>
+        <textarea id="dec_sept2" placeholder="Even one moment of choosing differently matters. What was it?"></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">What do I understand about myself now that I could not see before?</div>
+        <textarea id="dec_sept3" placeholder="What shifted in how you see yourself?"></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+    </div>
+
+    <!-- OCTOBER REFLECTION -->
+    <div class="teaching">
+      <div class="teach-label">October</div>
+      <div class="teach-title">Your Reactions Are Portals</div>
+      <div class="teach-body">
+        <p>In October we learned that a reaction is not the problem. It is information. Your nervous system and unconscious mind working together to protect a belief that was formed a long time ago.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="prompt">
+        <div class="q">Which reaction showed up for me the most this year?</div>
+        <textarea id="dec_oct1" placeholder="The snap, the shutdown, the over-giving, the going quiet..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">When did I manage to stay with a reaction instead of running the familiar route? What did it show me?</div>
+        <textarea id="dec_oct2" placeholder="Name the moment you paused instead of reacted..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">What belief was that reaction protecting?</div>
+        <textarea id="dec_oct3" placeholder="Beneath the reaction, what was afraid?"></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+    </div>
+
+    <!-- NOVEMBER REFLECTION -->
+    <div class="teaching">
+      <div class="teach-label">November</div>
+      <div class="teach-title">The Inner Masculine and Feminine</div>
+      <div class="teach-body">
+        <p>In November we met the two forces inside you: the part of you that acts and protects, and the part of you that feels, receives and knows. We began to let them live in balance.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="prompt">
+        <div class="q">Where did the wounded inner masculine drive me hardest this year?</div>
+        <textarea id="dec_nov1" placeholder="When was the voice loudest? Push through. Don't ask. Keep going..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">When did I let myself soften, rest or receive? How did it feel in my body?</div>
+        <textarea id="dec_nov2" placeholder="Even once. Even briefly. What happened when you let her come forward?"></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">Whose voice do I want leading me into the new year?</div>
+        <textarea id="dec_nov3" placeholder="Describe her. How does she speak to you? What does she say?"></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+    </div>
+
+    <img src="/expand-journal.jpg" alt="" class="divider-img">
+
+    <!-- BODY AUDIT -->
+    <div class="teaching">
+      <div class="teach-label">The Body Audit</div>
+      <div class="teach-title">What Your Body Has Been Holding</div>
+      <div class="teach-body">
+        <p>Your body has been keeping score all year, carrying every deadline, every conversation and every moment you pushed through. Close your eyes for a moment, take three slow breaths, and simply notice what it is holding right now before you write.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="prompt">
+        <div class="q">Where in my body did I hold the most this year?</div>
+        <textarea id="dec_body1" placeholder="Your jaw, shoulders, chest, stomach... where did it live?"></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">What does my body feel like now, compared with the start of the year?</div>
+        <textarea id="dec_body2" placeholder="Heavier or lighter? Tighter or more open? What is different?"></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+    </div>
+
+    <!-- LEAVING -->
+    <div class="teaching">
+      <div class="teach-label">Closing the Year</div>
+      <div class="teach-title">What I Am Leaving Behind</div>
+      <div class="teach-body">
+        <p>Some things were never yours to carry into another year. Let this page be the place you set them down, gently and without needing to make anyone wrong, including yourself.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="prompt">
+        <div class="q">What pattern, belief or habit am I ready to leave behind?</div>
+        <textarea id="dec_leave1" placeholder="Name it and set it down here..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">What am I ready to forgive myself for?</div>
+        <textarea id="dec_leave2" placeholder="Let yourself be as gentle as you would be with someone you love..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">What am I grateful this year taught me, even the parts that hurt?</div>
+        <textarea id="dec_leave3" placeholder="The hardest chapters taught the most. What did this year give you?"></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+    </div>
+
+    <!-- CARRYING FORWARD -->
+    <div class="teaching">
+      <div class="teach-label">The New Year</div>
+      <div class="teach-title">What I Am Carrying Forward</div>
+    </div>
+
+    <div class="card">
+      <div class="prompt">
+        <div class="q">My one word for the year ahead is...</div>
+        <input type="text" id="dec_word" placeholder="Let one word come. Trust what rises first...">
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">How do I want to feel in my body next year?</div>
+        <textarea id="dec_carry1" placeholder="Not what you want to achieve. How you want to feel..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">What is one small daily practice I will keep, to come home to myself?</div>
+        <textarea id="dec_carry2" placeholder="One thing. Consistent, not perfect. What will you keep?"></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+    </div>
+
+    <div class="affirmation-block">
+      <p>"You do not need to become someone new next year. You need to keep coming home to the woman you already are, one breath, one honest moment, one choice at a time. Look at how far you have already come."</p>
+    </div>
+
+    <!-- PROCESSES -->
+    <div class="teaching">
+      <div class="teach-label">Your Practices This Month</div>
+      <div class="teach-title">Go Deeper</div>
+    </div>
+
+    <div class="action-cards">
+      <div class="action-card">
+        <div class="action-num">1</div>
+        <div class="action-body">
+          <div class="action-label">Opening to Receive Meditation</div>
+          <div class="action-desc">Use this as you close the year. Let yourself receive what this year gave you, and open to what the next one holds.</div>
+          <a href="https://melissamelrose.com/opening-to-receive.html" class="action-link" target="_blank" rel="noopener">Open meditation</a>
+        </div>
+      </div>
+      <div class="action-card">
+        <div class="action-num">2</div>
+        <div class="action-body">
+          <div class="action-label">Receiving Breath</div>
+          <div class="action-desc">Use this before or after the audit. Inhale 4, hold 2, exhale 8. I am safe to receive. I am safe to expand.</div>
+          <a href="/receiving-breath" class="action-link">Open breathwork</a>
+        </div>
+      </div>
+      <div class="action-card">
+        <div class="action-num">3</div>
+        <div class="action-body">
+          <div class="action-label">Return to Presence</div>
+          <div class="action-desc">If the review brings up emotion, use this to come back to now, your body, your breath, this moment.</div>
+          <a href="/return-to-presence" class="action-link">Open tool</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="closing-card">
+      <p>"Every step you took this year, even the ones that felt like going backwards, was part of coming home to yourself. You showed up. That is everything."</p>
+      <span class="sign">Big love, Melissa x</span>
+      <div class="nav-links">
+        <a href="/bw-september" class="link-btn">September</a>
+        <a href="/bw-october" class="link-btn">October</a>
+        <a href="/bw-november" class="link-btn">November</a>
+        <a href="/my-workbook" class="link-btn">My Workbook</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const PREFIX = 'bw_dec_';
+    const saved = document.getElementById('saved');
+    let timer;
+
+    function saveField(el) {
+      const key = PREFIX + el.id;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem(key, el.value);
+        saved.classList.add('show');
+        setTimeout(() => saved.classList.remove('show'), 1800);
+      }, 600);
+    }
+
+    document.querySelectorAll('textarea, input[type="text"]').forEach(el => {
+      const key = PREFIX + el.id;
+      el.value = localStorage.getItem(key) || '';
+      el.addEventListener('input', () => saveField(el));
+    });
+
+    function clearAll() {
+      if (!confirm('Clear all your entries for this month? This cannot be undone.')) return;
+      document.querySelectorAll('textarea, input[type="text"]').forEach(el => {
+        el.value = '';
+        localStorage.removeItem(PREFIX + el.id);
+      });
+    }
+  </script>
+
+</body>
+</html>

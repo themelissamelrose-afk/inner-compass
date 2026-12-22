@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>October: Your Reactions Are Portals | Becoming Whole</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #faf5ee; font-family: 'Lato', sans-serif; color: #4a3728; min-height: 100vh; padding: 0 0 72px; line-height: 1.75; }
+
+    .top-bar { padding: 26px 26px 0; display: flex; align-items: center; justify-content: space-between; max-width: 760px; margin: 0 auto; }
+    .brand { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; }
+    .brand a { color: inherit; text-decoration: none; }
+    .saved { font-size: 11px; color: #9a7d6e; font-style: italic; opacity: 0; transition: opacity .3s; }
+    .saved.show { opacity: 1; }
+
+    .page-title-block { max-width: 680px; margin: 32px auto 32px; padding: 0 24px; text-align: center; }
+    .section-tag { font-size: 9px; letter-spacing: 5px; text-transform: uppercase; color: #c4967a; display: block; margin-bottom: 12px; }
+    .page-title-block h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 6vw, 2.8rem); color: #5c2318; line-height: 1.2; font-weight: 400; margin-bottom: 18px; }
+    .page-title-block .opening-quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(.9rem, 2.5vw, 1.05rem); color: #9a7d6e; max-width: 500px; margin: 0 auto; line-height: 1.7; }
+    .cover-img { width: 100%; max-width: 500px; display: block; margin: 0 auto 48px; border-radius: 20px; box-shadow: 0 4px 32px rgba(92,35,24,.12); }
+
+    .toolbar { text-align: center; margin: 0 auto 44px; }
+    .btn-soft { background: transparent; border: 1.5px solid #e8d9c4; color: #9a7d6e; border-radius: 50px; padding: 9px 20px; font-size: 13px; font-family: 'Lato', sans-serif; cursor: pointer; transition: all .2s; margin: 0 4px; }
+    .btn-soft:hover { border-color: #c4967a; color: #5c2318; }
+
+    .content { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+
+    .teaching { margin-bottom: 48px; }
+    .teach-label { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: #c4967a; margin-bottom: 10px; }
+    .teach-title { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 4vw, 2rem); color: #5c2318; font-weight: 400; line-height: 1.3; margin-bottom: 18px; }
+    .teach-body { font-size: .97rem; color: #4a3728; line-height: 1.85; }
+    .teach-body p { margin-bottom: 16px; }
+    .teach-body p:last-child { margin-bottom: 0; }
+    .teach-pull { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.08rem; color: #5c2318; border-left: 3px solid #c4967a; padding: 12px 18px; margin: 24px 0; background: #f9f3eb; border-radius: 0 12px 12px 0; line-height: 1.65; }
+
+    .divider { width: 40px; height: 1px; background: #c4967a; margin: 44px auto; opacity: .35; }
+    .divider-img { width: 100%; display: block; margin: 48px 0; border-radius: 20px; }
+
+    .card { background: #fff; border-radius: 22px; padding: 28px 26px; box-shadow: 0 4px 32px rgba(92,35,24,.07); margin-bottom: 32px; }
+    .pull { background: #f9f3eb; border-left: 3px solid #c4967a; border-radius: 0 12px 12px 0; padding: 14px 18px; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; color: #5c2318; margin-bottom: 22px; }
+    .prompt { margin-bottom: 22px; }
+    .prompt:last-child { margin-bottom: 0; }
+    .q { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.02rem; color: #5c2318; line-height: 1.6; margin-bottom: 10px; }
+    .q::before { content: '\2726  '; color: #c4967a; font-style: normal; font-size: .8rem; }
+
+    textarea { width: 100%; background: #fdfaf6; border: 1px solid #e8d9c4; border-radius: 12px; padding: 13px 15px; font-family: 'Lato', sans-serif; font-size: .96rem; color: #4a3728; resize: vertical; min-height: 92px; line-height: 1.7; outline: none; transition: border-color .2s; }
+    textarea:focus { border-color: #c4967a; }
+    textarea::placeholder { color: #c9b8a6; font-style: italic; }
+    .autosave-note { font-size: 11px; color: #c4967a; font-style: italic; margin-top: 6px; }
+
+    .concept-cards { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
+    .concept-card { background: #fff; border-radius: 18px; padding: 20px 22px; box-shadow: 0 3px 20px rgba(92,35,24,.07); }
+    .concept-num { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 4px; }
+    .concept-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #5c2318; font-weight: 400; margin-bottom: 6px; }
+    .concept-desc { font-size: .9rem; color: #6b5144; line-height: 1.75; }
+
+    .action-cards { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+    .action-card { background: #fff; border-radius: 18px; padding: 20px 22px; box-shadow: 0 3px 20px rgba(92,35,24,.07); display: flex; gap: 16px; align-items: flex-start; }
+    .action-num { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #c4967a; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: .9rem; color: #c4967a; }
+    .action-body { flex: 1; }
+    .action-label { font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; margin-bottom: 4px; }
+    .action-desc { font-size: .86rem; color: #9a7d6e; font-style: italic; margin-bottom: 10px; }
+    .action-link { display: inline-block; font-size: .86rem; color: #9a7d6e; text-decoration: none; border: 1px solid #e8d9c4; border-radius: 30px; padding: 6px 16px; transition: all .2s; }
+    .action-link:hover { color: #5c2318; border-color: #c4967a; }
+
+    .closing-card { background: linear-gradient(135deg, #f6ede1, #faf5ee); border: 1px solid #e8d9c4; border-radius: 22px; padding: 36px 30px; text-align: center; margin-top: 48px; }
+    .closing-card p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; line-height: 1.95; color: #5c2318; }
+    .sign { color: #c4967a; display: block; margin-top: 14px; }
+    .nav-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+    .link-btn { font-size: 13px; color: #9a7d6e; text-decoration: none; border: 1px solid #e8d9c4; border-radius: 30px; padding: 8px 18px; transition: all .2s; }
+    .link-btn:hover { color: #5c2318; border-color: #c4967a; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar, .top-bar .saved, .nav-links, .action-link { display: none; }
+      .card, .concept-card, .action-card { box-shadow: none; border: 1px solid #e8d9c4; }
+      textarea { border: 1px solid #ccc; background: #fff; min-height: 120px; }
+      .cover-img, .divider-img { box-shadow: none; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span class="brand"><a href="/my-workbook">My Workbook</a></span>
+    <span class="saved" id="saved">saved</span>
+  </div>
+
+  <div class="page-title-block">
+    <span class="section-tag">Becoming Whole &middot; October</span>
+    <h1>Your Reactions Are Portals</h1>
+    <p class="opening-quote">"Your reactions were never something to manage. They are the door in." &mdash; Melissa Melrose</p>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn-soft" onclick="window.print()">Print or save a copy</button>
+    <button class="btn-soft" onclick="clearAll()">Clear my entries</button>
+  </div>
+
+  <div class="content">
+
+    <img class="cover-img" src="/expand-receiving.jpg" alt="Your Reactions Are Portals">
+
+    <!-- TWO MINDS -->
+    <div class="teaching">
+      <div class="teach-label">The Teaching</div>
+      <div class="teach-title">Two Minds, One Nervous System</div>
+      <div class="teach-body">
+        <p>You have two minds and one nervous system, and this month is about learning to tell them apart.</p>
+        <p>Your conscious mind is the part of you that desires, decides, and chooses. It holds your goals, your willpower, your wanting. It is the part that says: I want to stop reacting this way. I want to trust myself. I want to feel settled instead of braced.</p>
+        <p>Your unconscious mind holds everything else. Every belief you have ever absorbed about safety and worth. Every memory you have ever lived, ready to play back whatever feels closest to a threat it has met before. It does not desire the way your conscious mind does. It recognises patterns and sends signals.</p>
+        <p>Those signals land in your body, through your nervous system. Your unconscious mind reads the situation and decides what is safe or unsafe based on the past, and your nervous system carries out that decision as a felt, physical response. Your conscious mind is not part of this team. It just gets flooded by what the other two have already decided.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- THE ROUTE -->
+    <div class="teaching">
+      <div class="teach-label">Understanding the Pattern</div>
+      <div class="teach-title">The Route Your Unconscious Mind Already Knows</div>
+      <div class="teach-body">
+        <p>Think of your unconscious mind as a driver on autopilot, and your nervous system as the car itself. Once a route has been driven enough times, the unconscious drives it automatically, and the nervous system carries you along for the ride. Your conscious mind might desire a different way, but the unconscious has one rule, and only one: familiar equals safe, unknown is bad. The moment you try to turn off the usual road, your nervous system is instructed to slam the brakes.</p>
+        <p>Say you want to stop over-giving. Your conscious mind has decided. But your unconscious mind has driven the giving route a thousand times and knows exactly how that feels. Underneath your awareness it starts asking: what happens if I say no and they leave? What does it mean about me if I stop being needed? Is it even safe to take up this much space?</p>
+        <p>If those questions do not have safe answers yet, your unconscious mind sends the alert, and your nervous system pumps the brakes.</p>
+      </div>
+    </div>
+
+    <div class="concept-cards">
+      <div class="concept-card">
+        <div class="concept-num">That braking</div>
+        <div class="concept-desc">The snap, the shutdown, the over-giving, the going quiet. It is your nervous system carrying out your unconscious mind's decision that you are heading somewhere unfamiliar. You feel it in your body before your conscious mind has worked out why.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-num">This is not the problem</div>
+        <div class="concept-desc">The reaction is information. A portal straight down into the belief your unconscious mind is still protecting. When you meet it with curiosity instead of shame, you find the doorway.</div>
+      </div>
+    </div>
+
+    <div class="teach-pull">"You cannot think, talk, or understand your way into changing what your unconscious mind is running. It responds to emotion, repetition, imagination, and consistent experience."</div>
+
+    <!-- WHERE BREATH COMES IN -->
+    <div class="teaching">
+      <div class="teach-label">The Practice</div>
+      <div class="teach-title">Where the Breath Comes In</div>
+      <div class="teach-body">
+        <p>Most of us never actually meet the reaction. The moment it fires, we go straight into the familiar route. Blame pushes it outward. Shame turns it inward. Projection hands it to someone else. All three are the same thing wearing different faces: self-abandonment of whatever just got triggered.</p>
+        <p>This is where breath and presence change everything. Not to stop the reaction, and not to skip past it, but to build the capacity to stay with it instead of immediately discharging it.</p>
+        <p>The moment you notice a reaction, that is the choice point. Instead of running the familiar route, you get curious. You follow the chord back in. You breathe, deliberately, back into the body, and you stay with the sensation long enough to understand what it is showing you, rather than reacting to get away from it.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="pull">Start by listening to the Your Reactions Are Portals meditation, letting your body settle before your mind starts explaining. Next time you notice a reaction rising, come back to the breath to meet it instead of running the familiar route. Then, when you are ready, move into the journal prompts below.</div>
+    </div>
+
+    <img src="/expand-prayer.jpg" alt="" class="divider-img">
+
+    <!-- JOURNAL PROMPTS -->
+    <div class="teaching">
+      <div class="teach-label">Journal Prompts</div>
+      <div class="teach-title">Follow the Reaction Back In</div>
+      <div class="teach-body">
+        <p>Grab a pen, find a quiet moment after the meditation, and let these questions take you somewhere your mind alone could not get you to. There is no right answer here, just whatever is honest.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="prompt">
+        <div class="q">What was the reaction, and what triggered it?</div>
+        <textarea id="oct_jp1" placeholder="Describe the moment as specifically as you can..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">Where did I feel it in my body?</div>
+        <textarea id="oct_jp2" placeholder="Chest, throat, stomach, shoulders... where did it land?"></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">What is this part of me trying to protect me from?</div>
+        <textarea id="oct_jp3" placeholder="Move past the story and ask: what is it afraid of?"></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">How old does this protection feel? When did it first learn this was necessary?</div>
+        <textarea id="oct_jp4" placeholder="Let yourself go back. How young does this feel?"></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+      <div class="prompt">
+        <div class="q">What would it mean to feel safe enough to react differently?</div>
+        <textarea id="oct_jp5" placeholder="This part of you kept you safe once. It does not know yet that you can hold more now..."></textarea>
+        <div class="autosave-note">Autosaved as you write</div>
+      </div>
+    </div>
+
+    <!-- PROCESSES -->
+    <div class="teaching">
+      <div class="teach-label">Your Practices This Month</div>
+      <div class="teach-title">Go Deeper</div>
+      <div class="teach-body">
+        <p>Use these alongside the workbook. Let your body settle before your mind starts explaining.</p>
+      </div>
+    </div>
+
+    <div class="action-cards">
+      <div class="action-card">
+        <div class="action-num">1</div>
+        <div class="action-body">
+          <div class="action-label">Your Reactions Are Portals Meditation</div>
+          <div class="action-desc">Let Melissa guide you in. Press play, close your eyes, and meet the reaction with curiosity instead of shame.</div>
+          <a href="/reactions-portal-meditation" class="action-link">Open meditation</a>
+        </div>
+      </div>
+      <div class="action-card">
+        <div class="action-num">2</div>
+        <div class="action-body">
+          <div class="action-label">Return to Presence</div>
+          <div class="action-desc">When a reaction fires, use this tool to pause, breathe, and choose your response instead of running the familiar route.</div>
+          <a href="/return-to-presence" class="action-link">Open tool</a>
+        </div>
+      </div>
+      <div class="action-card">
+        <div class="action-num">3</div>
+        <div class="action-body">
+          <div class="action-label">Grounding Breath</div>
+          <div class="action-desc">Use this to come back into your body before or after journalling, or any time you feel flooded.</div>
+          <a href="/grounding-breath" class="action-link">Open breathwork</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="closing-card">
+      <p>"Your reactions are not the problem. They are information. A portal straight down into the belief your unconscious mind is still protecting. The reaction is the door in."</p>
+      <span class="sign">Big love, Melissa x</span>
+      <div class="nav-links">
+        <a href="/bw-september" class="link-btn">September</a>
+        <a href="/bw-november" class="link-btn">November</a>
+        <a href="/bw-december" class="link-btn">December</a>
+        <a href="/my-workbook" class="link-btn">My Workbook</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const PREFIX = 'bw_oct_';
+    const saved = document.getElementById('saved');
+    let timer;
+
+    document.querySelectorAll('textarea').forEach(ta => {
+      const key = PREFIX + ta.id;
+      ta.value = localStorage.getItem(key) || '';
+      ta.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          localStorage.setItem(key, ta.value);
+          saved.classList.add('show');
+          setTimeout(() => saved.classList.remove('show'), 1800);
+        }, 600);
+      });
+    });
+
+    function clearAll() {
+      if (!confirm('Clear all your entries for this month? This cannot be undone.')) return;
+      document.querySelectorAll('textarea').forEach(ta => {
+        ta.value = '';
+        localStorage.removeItem(PREFIX + ta.id);
+      });
+    }
+  </script>
+
+</body>
+</html>
