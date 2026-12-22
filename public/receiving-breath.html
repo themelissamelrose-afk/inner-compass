@@ -127,34 +127,30 @@ function go(n) {
   window.scrollTo(0, 0);
 }
 
-let audioCtx, masterGain, running = false;
+let running = false;
+const bgAudio = new Audio('/music-ambient.mp3');
+bgAudio.loop = true; bgAudio.volume = 0;
 
 function toggleMusic() {
   const btn = document.getElementById('musicBtn');
-  if (audioCtx) {
-    masterGain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 2);
-    setTimeout(() => { audioCtx.close(); audioCtx = null; }, 2500);
-    btn.classList.remove('on'); btn.textContent = '♪ Ambient Sound';
+  if (!bgAudio.paused) {
+    fadeAudio(bgAudio, 0, 2000, () => { bgAudio.pause(); bgAudio.currentTime = 0; });
+    btn.classList.remove('on'); btn.textContent = '♪ Ambient Music';
   } else {
-    startMusic(); btn.classList.add('on'); btn.textContent = '♪ On';
+    bgAudio.play();
+    fadeAudio(bgAudio, 0.3, 3000);
+    btn.classList.add('on'); btn.textContent = '♪ On';
   }
 }
-function startMusic() {
-  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  masterGain = audioCtx.createGain();
-  masterGain.gain.setValueAtTime(0, audioCtx.currentTime);
-  masterGain.gain.linearRampToValueAtTime(0.13, audioCtx.currentTime + 4);
-  masterGain.connect(audioCtx.destination);
-  const partials = [136, 272, 408, 528, 640];
-  const vols = [0.5, 0.28, 0.14, 0.1, 0.06];
-  partials.forEach((freq, i) => {
-    const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-    osc.type = 'sine'; osc.frequency.value = freq; g.gain.value = vols[i];
-    const lfo = audioCtx.createOscillator(), lg = audioCtx.createGain();
-    lfo.frequency.value = 0.05 + i * 0.02; lg.gain.value = freq * 0.003;
-    lfo.connect(lg); lg.connect(osc.frequency); lfo.start();
-    osc.connect(g); g.connect(masterGain); osc.start();
-  });
+function fadeAudio(audio, targetVol, duration, onDone) {
+  const steps = 30, interval = duration / steps;
+  const start = audio.volume, diff = targetVol - start;
+  let i = 0;
+  const timer = setInterval(() => {
+    i++;
+    audio.volume = Math.max(0, Math.min(1, start + diff * (i / steps)));
+    if (i >= steps) { clearInterval(timer); if (onDone) onDone(); }
+  }, interval);
 }
 
 const mantras = [
