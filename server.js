@@ -129,7 +129,7 @@ const PUBLIC_ROUTES = new Set([
   '/week4-nervous-system', '/week5-flip-it', '/week6-shame',
   '/kids-daily-feels', '/kids-hello-body',
   '/full-moon-pisces', '/pisces-meditation', '/full-moon-journal',
-  '/full-moon-aries', '/aries-harvest-meditation', '/heart-awakening', '/reveal-your-patterns',
+  '/full-moon-aries', '/aries-harvest-meditation', '/heart-awakening', '/reveal-your-patterns', '/full-moon-cancer',
   '/new-moon-scorpio', '/portal-1111',
   '/reaction-portal', '/reactions-portal-meditation',
   '/sacred-presence-meditation', '/shame-work',
@@ -932,6 +932,9 @@ app.get('/module-eight', (req, res) => {
 });
 app.get('/full-moon-aries', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'full-moon-aries.html'));
+});
+app.get('/full-moon-cancer', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'full-moon-cancer.html'));
 });
 app.get('/aries-harvest-meditation', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'aries-harvest-meditation.html'));
