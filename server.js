@@ -137,6 +137,8 @@ const PUBLIC_ROUTES = new Set([
   '/survival-pattern-quiz',
   '/my-workbook', '/module-one', '/module-two', '/module-three', '/module-four', '/module-five', '/module-six', '/module-seven', '/module-eight', '/sacred-six-breath', '/awakened-breath',
   '/grounding-breath', '/nervous-system', '/blame-observation', '/receiving-breath',
+  '/bw-september', '/bw-october', '/bw-november', '/bw-december',
+  '/yearly-audit-meditation',
 ]);
 const PUBLIC_API_PREFIXES = ['/api/login', '/api/register', '/api/webinar-register', '/api/subscribe', '/api/webhook', '/api/activate', '/api/admin', '/api/quiz-register'];
 
@@ -1010,6 +1012,26 @@ app.get('/receiving-breath', (req, res) => {
 
 app.get('/return-to-presence', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'return-to-presence.html'));
+});
+
+app.get('/bw-september', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'bw-september.html'));
+});
+
+app.get('/bw-october', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'bw-october.html'));
+});
+
+app.get('/bw-november', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'bw-november.html'));
+});
+
+app.get('/bw-december', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'bw-december.html'));
+});
+
+app.get('/yearly-audit-meditation', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'yearly-audit-meditation.html'));
 });
 
 app.get('/inner-teen', (req, res) => {
