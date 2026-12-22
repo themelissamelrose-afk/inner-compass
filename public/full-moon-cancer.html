@@ -523,10 +523,23 @@ function goTo(n) {
 })();
 
 // Water breath
+function fadeInBreathMusic() {
+  const music = document.getElementById('medMusic');
+  music.volume = 0;
+  music.play().catch(() => {});
+  let v = 0;
+  const t = setInterval(() => {
+    v = Math.min(v + 0.015, 0.22);
+    music.volume = v;
+    if (v >= 0.22) clearInterval(t);
+  }, 120);
+}
+
 let breathRunning = false;
 function beginBreath() {
   if (breathRunning) return;
   breathRunning = true;
+  fadeInBreathMusic();
   const ring = document.getElementById('bRing');
   ring.onclick = null;
   const wordEl  = document.getElementById('bWord');
