@@ -238,13 +238,42 @@
   <div class="footer">Inner Compass · Melissa Melrose</div>
 </div>
 
+<audio id="bgMusic" src="/music-ambient.mp3" loop preload="auto"></audio>
+
 <script>
+const bgMusic = document.getElementById('bgMusic');
+let musicFading = false;
+
+function fadeInMusic() {
+  if (musicFading) return;
+  bgMusic.volume = 0;
+  bgMusic.play().catch(() => {});
+  let v = 0;
+  const t = setInterval(() => {
+    v = Math.min(v + 0.02, 0.35);
+    bgMusic.volume = v;
+    if (v >= 0.35) clearInterval(t);
+  }, 100);
+}
+
+function fadeOutMusic() {
+  musicFading = true;
+  let v = bgMusic.volume;
+  const t = setInterval(() => {
+    v = Math.max(v - 0.02, 0);
+    bgMusic.volume = v;
+    if (v <= 0) { bgMusic.pause(); clearInterval(t); musicFading = false; }
+  }, 100);
+}
+
 function go(n) {
   document.querySelectorAll('.step').forEach(s => s.classList.remove('on'));
   document.getElementById('s' + n).classList.add('on');
   window.scrollTo(0, 0);
+  if (n === 1) fadeInMusic();
+  if (n === 6) fadeOutMusic();
 }
-function restart() { go(0); }
+function restart() { go(0); fadeOutMusic(); }
 
 // Generic breath runner
 function runBreaths(ringId, wordId, guideId, countId, btnId, total, inhaleGuide, exhaleGuide, ringColor, onDone) {
