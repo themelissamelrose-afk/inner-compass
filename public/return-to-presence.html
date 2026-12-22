@@ -61,6 +61,7 @@
     .seal svg { opacity: 0.8; }
 
     .footer { font-family: 'Playfair Display', serif; font-size: 0.82rem; color: #c4967a; text-align: center; margin-top: 36px; opacity: 0.65; }
+    .hint { font-size: 0.88rem; color: #c4967a; font-style: italic; margin-top: 10px; display: none; }
   </style>
 </head>
 <body>
@@ -77,9 +78,10 @@
       <div class="card-h">No one is responsible for your emotional reactions except you.</div>
       <p class="body">Ouch, I know.</p>
       <div class="validate-box">"My reaction is my shit.<br>Their reaction is theirs."</div>
-      <p class="body">Instead of going into blame or shame when you react — use these steps to create space to respond. This is not about excusing what happened. It is about taking your power back.</p>
-      <p class="body" style="margin-top:16px;font-size:0.95rem;color:#6b5144;">Now — what has activated you?</p>
+      <p class="body">Instead of going into blame or shame when you react, use these steps to create space to respond. This is not about excusing what happened. It is about taking your power back.</p>
+      <p class="body" style="margin-top:16px;font-size:0.95rem;color:#6b5144;">Now, what has activated you?</p>
       <textarea id="situation" placeholder="Right now I am dealing with... / Something happened that... / Someone said or did..."></textarea>
+      <p class="hint" id="hintSituation">Write whatever is here, even just one sentence.</p>
       <button class="btn" onclick="goValidate()">Continue →</button>
     </div>
   </div>
@@ -111,9 +113,9 @@
     <div class="card centre">
       <span class="section-tag">Step 3 — Validate</span>
       <div class="validate-box" id="reactionValidation" style="text-align:left;"></div>
-      <p class="body" style="margin-top:8px;text-align:left;">Validating does not mean you are right — but acceptance helps soften the emotionally reactive state into one of awareness, so you can understand the deeper feeling underneath.</p>
-      <p class="body" style="text-align:left;font-size:0.88rem;color:#9a7d6e;">Our reactions are always connected to our deeper wounds. Understanding them is the portal to your healing — and the first step in becoming self-responsible for the emotions you carry.</p>
-      <p class="body" style="margin-top:4px;color:#9a7d6e;font-style:italic;font-size:0.9rem;">Now — three breaths. In through the nose, out through the mouth. Let your nervous system come home.</p>
+      <p class="body" style="margin-top:8px;text-align:left;">Validating does not mean you are right, but acceptance helps soften the emotionally reactive state into one of awareness, so you can understand the deeper feeling underneath.</p>
+      <p class="body" style="text-align:left;font-size:0.88rem;color:#9a7d6e;">Our reactions are always connected to our deeper wounds. Understanding them is the portal to your healing, and the first step in becoming self-responsible for the emotions you carry.</p>
+      <p class="body" style="margin-top:4px;color:#9a7d6e;font-style:italic;font-size:0.9rem;">Now, three breaths. In through the nose, out through the mouth. Let your nervous system come home.</p>
       <div class="breath-mini">
         <div class="mini-ring" id="miniRing"><div class="mini-inner"></div></div>
         <div class="mini-word" id="miniWord">Press begin</div>
@@ -180,6 +182,7 @@
       <p class="body">This feeling — the one in your body right now — it is not new. It has a history. It belongs to a younger version of you who felt this and did not have the words or the safety to fully be with it.</p>
       <p class="body" style="color:#9a7d6e;font-style:italic;font-size:0.9rem;">Let whatever comes, come. There is no wrong answer. Even an age, an image, or a sense is enough.</p>
       <textarea id="origin" placeholder="I have felt this before when... / This reminds me of... / I first felt this as..."></textarea>
+      <p class="hint" id="hintOrigin">Take your time, write whatever comes.</p>
       <button class="btn" onclick="goComplete()">Complete →</button>
     </div>
   </div>
@@ -192,7 +195,7 @@
       </div>
       <div class="card-h">You did something courageous today.</div>
       <p class="body">You did not run from what you were feeling. You turned toward it. You named it, felt it, and found it in your body. That is the work. That is how we move from reaction to response — one breath, one layer at a time.</p>
-      <div class="validate-box">Sit with this question before you move on:<br><br><em>"If I respond from presence rather than reaction — what would I choose differently?"</em></div>
+      <div class="validate-box">Sit with this question before you move on:<br><br><em>"If I respond from presence rather than reaction, what would I choose differently?"</em></div>
       <p class="body" style="margin-top:8px;font-size:0.9rem;color:#9a7d6e;">Journal your reflections. Come back to this practice any time you feel yourself spinning. It is always here.</p>
       <button class="btn-outline" onclick="location.reload()">Return to presence again</button>
     </div>
@@ -222,7 +225,8 @@
 
   function goValidate() {
     const sit = document.getElementById('situation').value.trim();
-    if (!sit) { alert('Write whatever is here — even one sentence.'); return; }
+    if (!sit) { document.getElementById('hintSituation').style.display = 'block'; return; }
+    document.getElementById('hintSituation').style.display = 'none';
     // Build validation message
     const box = document.getElementById('validationBox');
     box.textContent = 'What you are experiencing with "' + sit.substring(0,60) + (sit.length>60?'...':'"') + ' is real and it makes sense that it has activated you. It is okay that you are here.';
@@ -301,8 +305,9 @@
   function goComplete() {
     const origin = document.getElementById('origin');
     if (origin && !origin.value.trim() && document.getElementById('s7').classList.contains('on')) {
-      alert('Take your time — write whatever comes.'); return;
+      document.getElementById('hintOrigin').style.display = 'block'; return;
     }
+    if (document.getElementById('hintOrigin')) document.getElementById('hintOrigin').style.display = 'none';
     showStep('s8');
   }
 
