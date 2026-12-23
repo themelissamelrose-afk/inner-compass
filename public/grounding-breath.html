@@ -98,6 +98,12 @@
         <div class="s-item"><div class="s-dot">4</div><div class="s-text">Soul Star — breathe down through your crown × 3</div></div>
         <div class="s-item"><div class="s-dot">5</div><div class="s-text">Heart Space — integrate it all</div></div>
       </div>
+      <div style="margin: 18px 0 6px;">
+        <button id="introBtn" onclick="toggleIntro()" style="background:none;border:1.5px solid #c4967a;color:#c4967a;border-radius:30px;padding:10px 22px;font-family:inherit;font-size:0.95rem;cursor:pointer;letter-spacing:0.03em;">&#9654; Listen to Melissa first</button>
+        <div id="introBar" style="display:none;margin-top:10px;background:#f0e9e0;border-radius:6px;height:5px;overflow:hidden;">
+          <div id="introFill" style="height:100%;background:#c4967a;width:0%;transition:width 0.5s linear;"></div>
+        </div>
+      </div>
       <button class="btn" onclick="go(1)">I'm ready — begin</button>
     </div>
   </div>
@@ -239,9 +245,41 @@
 </div>
 
 <audio id="bgMusic" src="/music-ambient.mp3" loop preload="auto"></audio>
+<audio id="introAudio" src="/audio-grounding-breath.m4a" preload="auto"></audio>
 
 <script>
 const bgMusic = document.getElementById('bgMusic');
+
+// Voice intro player
+(function() {
+  const audio = document.getElementById('introAudio');
+  const btn = document.getElementById('introBtn');
+  const bar = document.getElementById('introBar');
+  const fill = document.getElementById('introFill');
+  let playing = false;
+
+  setInterval(() => {
+    if (audio.duration) fill.style.width = (audio.currentTime / audio.duration * 100) + '%';
+  }, 500);
+
+  audio.addEventListener('ended', () => {
+    btn.textContent = '▶ Listen to Melissa first';
+    playing = false;
+  });
+
+  window.toggleIntro = function() {
+    if (playing) {
+      audio.pause();
+      btn.textContent = '▶ Listen to Melissa first';
+      playing = false;
+    } else {
+      audio.play().catch(() => {});
+      btn.textContent = '⏸ Pause';
+      bar.style.display = 'block';
+      playing = true;
+    }
+  };
+})();
 let musicFading = false;
 
 function fadeInMusic() {
