@@ -505,6 +505,16 @@ function goTo(n) {
   document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
   document.getElementById('s' + n).classList.add('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Fade music down when leaving breath step
+  if (n === 6) {
+    const music = document.getElementById('medMusic');
+    let v = music.volume;
+    const t = setInterval(() => {
+      v = Math.max(v - 0.01, 0.06);
+      music.volume = v;
+      if (v <= 0.06) clearInterval(t);
+    }, 80);
+  }
 }
 
 // Stars
@@ -794,7 +804,7 @@ function pickSign(btn, i) {
       medVoice.play().catch(() => {
         stateEl.textContent = 'Recording arriving tomorrow night. For now, sit in silence and let what has arisen simply be.';
       });
-      medMusic.volume = 0.18;
+      medMusic.volume = 0.08;
       medMusic.play().catch(() => {});
       playIcon.innerHTML = PAUSE;
       ripple.classList.add('playing');
