@@ -565,7 +565,7 @@ function goTo(n) {
       btn.textContent = '▶ Listen to Melissa first';
       playing = false;
     } else {
-      if (audio.currentTime < 20) audio.currentTime = 20;
+      if (audio.currentTime < 18) audio.currentTime = 18;
       audio.play().catch(() => {});
       btn.textContent = '⏸ Pause';
       bar.style.display = 'block';
