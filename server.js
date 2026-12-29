@@ -139,7 +139,7 @@ const PUBLIC_ROUTES = new Set([
   '/grounding-breath', '/nervous-system', '/blame-observation', '/receiving-breath',
   '/bw-september', '/bw-october', '/bw-november', '/bw-december',
   '/yearly-audit-meditation',
-  '/fl-reveal-your-patterns', '/fl-module-two', '/fl-module-three', '/fl-module-four',
+  '/fl-reveal-your-patterns', '/fl-module-two', '/fl-module-three', '/fl-module-four', '/fl-module-five',
 ]);
 const PUBLIC_API_PREFIXES = ['/api/login', '/api/register', '/api/webinar-register', '/api/subscribe', '/api/webhook', '/api/activate', '/api/admin', '/api/quiz-register'];
 
@@ -1052,6 +1052,10 @@ app.get('/fl-module-three', (req, res) => {
 
 app.get('/fl-module-four', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'fl-module-four.html'));
+});
+
+app.get('/fl-module-five', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'fl-module-five.html'));
 });
 
 app.get('/inner-teen', (req, res) => {

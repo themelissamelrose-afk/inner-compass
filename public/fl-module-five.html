@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FL Module 5 | Rewiring Your Nervous System | Inner Compass</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #faf5ee; font-family: 'Lato', sans-serif; color: #4a3728; }
+    .container { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+
+    .brand { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 10px; }
+    .module-tag { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #9a7d6e; margin-bottom: 18px; }
+
+    .cover { margin-bottom: 48px; }
+    .cover-img { width: 100%; height: 320px; object-fit: cover; border-radius: 20px; margin-bottom: 32px; }
+    h1 { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: #5c2318; line-height: 1.25; margin-bottom: 10px; }
+    .subtitle { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #9a7d6e; font-style: italic; margin-bottom: 20px; }
+    .divider { width: 56px; height: 2px; background: #c4967a; margin: 20px 0; }
+    .opening-quote { font-family: 'Playfair Display', serif; font-size: 1.08rem; color: #5c2318; line-height: 1.75; font-style: italic; border-left: 3px solid #c4967a; padding-left: 20px; margin: 24px 0; }
+
+    .section-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 8px; display: block; }
+    h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #5c2318; margin-bottom: 16px; }
+    h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: #5c2318; margin-bottom: 10px; }
+
+    .content-card { background: #fff; border-radius: 20px; padding: 32px 36px; box-shadow: 0 4px 28px rgba(92,35,24,0.07); margin-bottom: 28px; }
+    .tinted-card { background: #f9f3eb; border-radius: 16px; padding: 24px 28px; margin: 18px 0; }
+
+    p { font-size: 0.96rem; line-height: 1.9; color: #4a3728; margin-bottom: 14px; }
+    p:last-child { margin-bottom: 0; }
+
+    .insight-box { background: #f9f3eb; border-left: 3px solid #c4967a; border-radius: 0 12px 12px 0; padding: 18px 22px; margin: 20px 0; }
+    .insight-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 8px; display: block; }
+    .insight-box p { font-size: 0.91rem; font-style: italic; }
+
+    .num-list { list-style: none; display: flex; flex-direction: column; gap: 18px; margin: 16px 0; }
+    .num-list li { display: flex; gap: 16px; align-items: flex-start; }
+    .num-dot { width: 32px; height: 32px; border-radius: 50%; background: #f2e8d9; border: 1.5px solid #c4967a; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 0.85rem; color: #5c2318; margin-top: 2px; }
+    .num-content h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; margin-bottom: 5px; }
+    .num-content p { font-size: 0.93rem; }
+
+    /* Trauma response cards */
+    .response-card { background: #fff; border-radius: 14px; padding: 22px 26px; margin: 12px 0; border: 1px solid #e8ddd3; }
+    .response-header { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+    .response-badge { background: #5c2318; color: #faf5ee; border-radius: 20px; padding: 4px 14px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; }
+    .response-card h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; }
+    .response-card p { font-size: 0.91rem; margin-bottom: 8px; }
+    .response-cue { background: #f9f3eb; border-radius: 10px; padding: 12px 16px; margin-top: 10px; font-size: 0.88rem; color: #4a3728; line-height: 1.75; }
+    .cue-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 4px; display: block; }
+
+    /* Attachment styles */
+    .attach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+    @media (max-width: 540px) { .attach-grid { grid-template-columns: 1fr; } }
+    .attach-card { background: #f9f3eb; border-radius: 14px; padding: 18px 20px; border: 1px solid #e8ddd3; }
+    .attach-card h4 { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: #5c2318; margin-bottom: 6px; }
+    .attach-card p { font-size: 0.88rem; line-height: 1.75; }
+
+    /* How to hold sections */
+    .hold-block { margin: 18px 0; }
+    .hold-row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; padding: 12px 16px; background: #f9f3eb; border-radius: 10px; }
+    .hold-dot { width: 8px; height: 8px; border-radius: 50%; background: #c4967a; flex-shrink: 0; margin-top: 7px; }
+    .hold-row p { font-size: 0.91rem; margin: 0; }
+
+    /* Script bank */
+    .script-exchange { background: #fff; border-radius: 14px; padding: 20px 24px; margin: 12px 0; border: 1px solid #e8ddd3; }
+    .script-says { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #9a7d6e; margin-bottom: 6px; display: block; }
+    .script-client { font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; margin-bottom: 12px; font-style: italic; }
+    .script-you { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 6px; display: block; }
+    .script-response { font-size: 0.93rem; line-height: 1.8; color: #4a3728; }
+
+    /* Spotting the state */
+    .state-card { background: #fff; border-radius: 14px; padding: 20px 24px; margin: 10px 0; border-left: 3px solid #c4967a; }
+    .state-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: #5c2318; margin-bottom: 4px; }
+    .state-sub { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #9a7d6e; margin-bottom: 12px; display: block; }
+    .state-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    @media (max-width: 540px) { .state-row { grid-template-columns: 1fr; } }
+    .state-col-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: #9a7d6e; margin-bottom: 4px; display: block; }
+    .state-col p { font-size: 0.88rem; line-height: 1.75; font-style: italic; }
+    .state-cue-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: #c4967a; margin-bottom: 4px; display: block; }
+    .state-cue { background: #f9f3eb; border-radius: 10px; padding: 10px 14px; font-size: 0.88rem; line-height: 1.75; }
+
+    /* Check-in sheet */
+    .checkin-card { background: #fff; border-radius: 20px; padding: 36px; box-shadow: 0 4px 28px rgba(92,35,24,0.07); margin-bottom: 28px; }
+    .checkin-section { margin-bottom: 28px; }
+    .checkin-section:last-child { margin-bottom: 0; }
+    .checkin-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 14px; display: block; }
+    .checkin-item { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+    .checkin-box { width: 20px; height: 20px; border: 1.5px solid #c4967a; border-radius: 4px; flex-shrink: 0; margin-top: 2px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
+    .checkin-box.checked { background: #c4967a; }
+    .checkin-box.checked::after { content: '✓'; color: #fff; font-size: 12px; line-height: 1; }
+    .checkin-item p { font-size: 0.93rem; line-height: 1.7; }
+    textarea { width: 100%; min-height: 100px; border: 1.5px solid #e8ddd3; border-radius: 12px; padding: 16px; font-family: 'Lato', sans-serif; font-size: 0.93rem; line-height: 1.75; color: #4a3728; background: #fdf9f5; resize: vertical; transition: border-color 0.2s; }
+    textarea:focus { outline: none; border-color: #c4967a; background: #fff; }
+    .save-hint { font-size: 0.75rem; color: #9a7d6e; margin-top: 6px; }
+
+    /* Journal */
+    .journal-card { background: #fff; border-radius: 20px; padding: 36px; box-shadow: 0 4px 28px rgba(92,35,24,0.07); margin-bottom: 28px; }
+    .q-block { margin-bottom: 32px; }
+    .q-block:last-child { margin-bottom: 0; }
+    .q-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 8px; display: block; }
+    .q-text { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: #5c2318; line-height: 1.6; margin-bottom: 12px; }
+
+    .divider-img { width: 100%; height: 200px; object-fit: cover; border-radius: 16px; margin: 32px 0; }
+
+    .closing-card { background: #5c2318; border-radius: 20px; padding: 40px 36px; color: #faf5ee; margin-bottom: 28px; }
+    .closing-card .section-label { color: #c4967a; }
+    .closing-card h2 { color: #fff; }
+    .closing-card p { color: #e8d8cc; }
+    .closing-quote { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #fff; font-style: italic; line-height: 1.75; margin-top: 20px; border-top: 1px solid rgba(196,150,122,0.3); padding-top: 20px; }
+
+    .bottom-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 48px; flex-wrap: wrap; gap: 14px; }
+    .print-btn { background: none; border: 1.5px solid #c4967a; color: #5c2318; border-radius: 30px; padding: 11px 26px; font-family: 'Lato', sans-serif; font-size: 0.85rem; letter-spacing: 0.05em; cursor: pointer; transition: all 0.2s; }
+    .print-btn:hover { background: #c4967a; color: #fff; }
+    .nav-link { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: #c4967a; text-decoration: none; }
+    .nav-link:hover { color: #5c2318; }
+
+    @media print {
+      body { background: #fff; }
+      .bottom-bar, textarea { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="brand">Inner Compass · Melissa Melrose</div>
+  <div class="module-tag">Foundations of Self · Facilitator Lens · Module Five</div>
+
+  <!-- Cover -->
+  <div class="cover">
+    <img src="/fl-m5-cover.jpeg" alt="" class="cover-img">
+    <h1>Rewiring Your<br>Nervous System</h1>
+    <div class="subtitle">The Facilitator Lens</div>
+    <div class="divider"></div>
+    <div class="opening-quote">
+      "The breath doesn't bypass the mind. It softens it enough for the heart to lead again."<br>
+      <span style="font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; font-style: normal; color: #9a7d6e;">Melissa Melrose</span>
+    </div>
+  </div>
+
+  <!-- Foundation -->
+  <div class="content-card">
+    <span class="section-label">Foundation</span>
+    <h2>Rewiring the Nervous System: The Art of Regulating Energy and Emotion</h2>
+    <p>As facilitators, one of the most sacred truths we must remember is this: the body holds the story until it feels safe to release it.</p>
+    <p>You cannot think your way out of protection. You must breathe your way through it. This is where the nervous system becomes both the map and the medicine.</p>
+    <p>In Foundations of Self, we explore this through the question: "Why do I feel like I am still struggling?" From a facilitator's lens, this question opens the doorway into the somatic intelligence of the body, where the fight, flight, freeze, fawn, and flop responses live as unintegrated energy patterns.</p>
+    <div class="tinted-card">
+      <p>These are not flaws or failures. They are protective imprints that once kept us safe, but now block the flow of love, trust, and truth. Our role is to meet them without shame and without force.</p>
+    </div>
+  </div>
+
+  <!-- The Mind as Protector -->
+  <div class="content-card">
+    <span class="section-label">The Inner Saboteur</span>
+    <h2>The Mind as Protector</h2>
+    <p>When we begin awakening to our truth, the mind or ego will often resist. Its purpose is safety, not sabotage, yet it clings to old certainty even when those patterns cause pain.</p>
+    <h3 style="margin-top: 18px; margin-bottom: 12px;">This Resistance Often Looks Like</h3>
+    <div class="tinted-card">
+      <p style="margin-bottom: 8px;">Overthinking and self-analysis: "I'll fix it when I understand it."</p>
+      <p style="margin-bottom: 8px;">Avoidance through distraction: "I'm too busy, tired, or overwhelmed."</p>
+      <p style="margin-bottom: 8px;">Emotional spirals of guilt, shame, or self-judgement.</p>
+      <p>The body tensing in subtle fear when new awareness emerges.</p>
+    </div>
+    <div class="insight-box">
+      <span class="insight-label">Facilitator Insight</span>
+      <p>The mind is logical, but what limits us is not. Healing requires us to enter the illogical realm of feeling. Your role is to create an environment where the nervous system can feel safe enough to relax control and let emotion move.</p>
+    </div>
+  </div>
+
+  <!-- The Cycle of Defence -->
+  <div class="content-card">
+    <span class="section-label">What You Will See</span>
+    <h2>The Cycle of Defence: When the Mind Meets Change</h2>
+    <p>As awareness deepens, the ego feels uncertain. It will try to anchor itself in old patterns, not out of defiance, but devotion to safety.</p>
+    <div class="tinted-card">
+      <p style="margin-bottom: 8px;">Clients rationalising their emotions: "I'm fine now" or "That's in the past."</p>
+      <p style="margin-bottom: 8px;">Physical tension, shallow breath, or a frozen expression mid session.</p>
+      <p style="margin-bottom: 8px;">Emotional avoidance through humour or storytelling.</p>
+      <p>Self-blame or intellectualising the experience instead of feeling it.</p>
+    </div>
+    <p style="margin-top: 16px;">Our job is to notice when protection arises, without shame and without force. When we meet defence with compassion instead of correction, the body relaxes. Only then does healing begin.</p>
+    <div class="insight-box">
+      <span class="insight-label">Always Remember</span>
+      <p>Bring them back to the present moment and ask for the first thing that comes into their mind. Never shame what comes up. It is not logical, and it does not need to be.</p>
+    </div>
+  </div>
+
+  <!-- The Nervous System -->
+  <div class="content-card">
+    <span class="section-label">The Body's Language</span>
+    <h2>The Nervous System: The Body's Language of Safety</h2>
+    <p>The nervous system is the bridge between the mind's stories and the body's truth. When a person feels threatened, physically, emotionally, or psychologically, their body automatically activates a stress response.</p>
+    <p>These reactions were designed to keep us alive. But when safety is never restored, these survival states become habitual, a way of being rather than responding. This is what we call dysregulation.</p>
+    <p>As facilitators, we learn to track this not through words but through the language of the body.</p>
+    <div class="tinted-card">
+      <p style="margin-bottom: 8px; font-weight: 700; color: #5c2318;">What it can look like:</p>
+      <p style="margin-bottom: 6px;">Shallow or held breath. Restlessness or fidgeting.</p>
+      <p style="margin-bottom: 6px;">Sudden withdrawal or dissociation.</p>
+      <p>Hypervigilance or overexplaining. Numbness, collapse, or fatigue.</p>
+    </div>
+    <div class="insight-box" style="margin-top: 20px;">
+      <span class="insight-label">Your Role</span>
+      <p>Notice the state. Breathe with it. Hold space for it without urgency. Model regulation through your tone, pace, and grounded presence. Safety is felt, not instructed.</p>
+    </div>
+  </div>
+
+  <!-- The Five Core Trauma Responses -->
+  <div class="content-card">
+    <span class="section-label">Facilitator Reference</span>
+    <h2>The Five Core Trauma Responses</h2>
+    <p style="margin-bottom: 20px; font-style: italic; color: #9a7d6e;">"These are not flaws. They are the body's love letters to its own survival." — Melissa Melrose</p>
+
+    <div class="response-card">
+      <div class="response-header">
+        <span class="response-badge">Fight</span>
+        <h4>Control and Confrontation</h4>
+      </div>
+      <p>The need to dominate or defend, often hiding fear beneath anger.</p>
+      <div class="response-cue">
+        <span class="cue-label">Facilitator Cue</span>
+        Ground their energy through slower breath, eye contact, and containment. Invite them to release control through longer exhales.
+      </div>
+    </div>
+
+    <div class="response-card">
+      <div class="response-header">
+        <span class="response-badge">Flight</span>
+        <h4>Avoidance and Overdrive</h4>
+      </div>
+      <p>The urge to escape discomfort through busyness, perfectionism, or analysis.</p>
+      <div class="response-cue">
+        <span class="cue-label">Facilitator Cue</span>
+        Slow the pace. Encourage pauses and stillness. Offer reassurance that nothing needs to be fixed right now.
+      </div>
+    </div>
+
+    <div class="response-card">
+      <div class="response-header">
+        <span class="response-badge">Freeze</span>
+        <h4>Numbness and Disconnection</h4>
+      </div>
+      <p>A shutdown state when energy feels too overwhelming to process.</p>
+      <div class="response-cue">
+        <span class="cue-label">Facilitator Cue</span>
+        Soften light, deepen breath rhythm, and anchor safety through body awareness. Let silence be medicine.
+      </div>
+    </div>
+
+    <div class="response-card">
+      <div class="response-header">
+        <span class="response-badge">Fawn</span>
+        <h4>Pleasing and Appeasing</h4>
+      </div>
+      <p>Over-giving or self-abandoning to maintain harmony.</p>
+      <div class="response-cue">
+        <span class="cue-label">Facilitator Cue</span>
+        Validate their needs. Encourage boundaries. Use gentle reminders that they are safe even when others are uncomfortable.
+      </div>
+    </div>
+
+    <div class="response-card">
+      <div class="response-header">
+        <span class="response-badge">Flop</span>
+        <h4>Collapse and Exhaustion</h4>
+      </div>
+      <p>A complete shutdown of energy and willpower.</p>
+      <div class="response-cue">
+        <span class="cue-label">Facilitator Cue</span>
+        Prioritise rest and nourishment post session. Invite gentle touch (hand to heart), slower breathing, and micro movements to reawaken presence.
+      </div>
+    </div>
+  </div>
+
+  <!-- Attachment Styles -->
+  <div class="content-card">
+    <span class="section-label">Context</span>
+    <h2>Attachment Styles and Emotional Safety</h2>
+    <p>The way we regulate is deeply tied to how we first learned safety, through connection. Each attachment style reflects a nervous system pattern. Facilitators hold awareness that attachment is not pathology, it is patterning. With awareness and breath, these patterns can be gently rewired.</p>
+    <div class="attach-grid">
+      <div class="attach-card">
+        <h4>Secure</h4>
+        <p>Safety in connection. Comfortable with love and boundaries.</p>
+      </div>
+      <div class="attach-card">
+        <h4>Avoidant</h4>
+        <p>Safety in independence. Distance protects vulnerability.</p>
+      </div>
+      <div class="attach-card">
+        <h4>Anxious</h4>
+        <p>Safety through closeness. Fear of abandonment drives connection.</p>
+      </div>
+      <div class="attach-card">
+        <h4>Disorganised</h4>
+        <p>Safety in chaos. Love and fear coexist in confusion.</p>
+      </div>
+    </div>
+    <div class="tinted-card" style="margin-top: 4px;">
+      <p>Each breath becomes a re-parenting moment: a new imprint of safety in the body.</p>
+    </div>
+  </div>
+
+  <!-- From Reaction to Regulation -->
+  <div class="content-card">
+    <span class="section-label">Facilitation Process</span>
+    <h2>From Reaction to Regulation</h2>
+    <p>When someone becomes reactive, they are no longer in the present moment. They are in survival. Their breath shortens, the body tightens, and their awareness collapses into protection. You cannot bring logic to the limbic system. You must bring breath and safety.</p>
+
+    <h3 style="margin-top: 20px; margin-bottom: 14px;">How to Hold This</h3>
+    <div class="hold-block">
+      <div class="hold-row"><div class="hold-dot"></div><p><strong>Pause the pace.</strong> Soften your tone and slow your rhythm.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p><strong>Model the breath.</strong> Your regulated breathing invites theirs to mirror you.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p><strong>Acknowledge without analysis.</strong> Say: "Notice what's happening right now, can we stay with that?"</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p><strong>Invite body awareness.</strong> Ask what they sense, not what they think.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p><strong>Guide integration.</strong> Once emotion has moved, ask: "What truth do you feel beneath that?"</p></div>
+    </div>
+
+    <div class="insight-box">
+      <span class="insight-label">What to Observe</span>
+      <p>When a client begins to regulate, their body will show it: breath deepens, jaw softens, shoulders drop, tears flow, or laughter releases. That is the nervous system completing a cycle, not breaking down.</p>
+    </div>
+  </div>
+
+  <!-- Mirror Work -->
+  <div class="content-card">
+    <span class="section-label">Practice</span>
+    <h2>Mirror Work: Through the Facilitator's Eyes</h2>
+    <p>Mirror work is not about self-admiration. It is about self-witnessing. When clients meet their own eyes, they meet their truth without projection or story. As a facilitator, you are teaching them to hold themselves the way you hold them in session, with neutrality, compassion, and presence.</p>
+    <p>Many clients have never looked at themselves without criticism or avoidance. The mirror brings up the shadow of shame, self-judgement, and unworthiness. When held with guidance, it becomes a portal to self-acceptance and nervous system softening.</p>
+
+    <h3 style="margin-top: 20px; margin-bottom: 14px;">How to Hold This</h3>
+    <div class="hold-block">
+      <div class="hold-row"><div class="hold-dot"></div><p>Prepare your client. Let them know resistance or emotion is normal.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Create grounding first. Hand to heart, deep breath, slow presence.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Guide them to meet their gaze softly, not forcefully.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Encourage compassion-based affirmations: "I am willing to love myself, even when I feel unworthy."</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Allow silence between repetitions. The nervous system integrates in stillness.</p></div>
+    </div>
+
+    <div class="insight-box">
+      <span class="insight-label">What to Observe</span>
+      <p>Emotional softening, tears, and gentle breath indicate surrender. Numbness, laughter, or avoidance indicate protection. Hold space for either without judgement. The goal is awareness, not outcome.</p>
+    </div>
+  </div>
+
+  <!-- The Reaction as Portal -->
+  <div class="content-card">
+    <span class="section-label">Practice</span>
+    <h2>The Reaction as Portal: From Awareness to Ownership</h2>
+    <p>Your role is not to help the client "solve" their reaction but to help them befriend it. Every reaction is a doorway back to the original wound seeking resolution.</p>
+    <p>Reactions reveal the client's attachment pattern and their core belief, their Personal Lie. By guiding them into observation rather than identification, you shift them from victim to witness, from reactivity to responsibility.</p>
+
+    <h3 style="margin-top: 20px; margin-bottom: 14px;">How to Hold This</h3>
+    <div class="hold-block">
+      <div class="hold-row"><div class="hold-dot"></div><p>Ask: "What does this remind you of?" or "Where do you feel this in your body?"</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Reflect without fixing: "It sounds like this part of you is protecting something tender underneath."</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Use breath to regulate between questioning: inhale for awareness, exhale for release.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Keep them anchored in the body, not lost in mental loops.</p></div>
+    </div>
+
+    <div class="insight-box">
+      <span class="insight-label">What to Observe</span>
+      <p>Moments of insight often come as release, not as words. Tears, breath sighs, or body movements indicate integration is happening. Allow space for silence. Wisdom often arises there.</p>
+    </div>
+  </div>
+
+  <!-- Facilitator Integration -->
+  <div class="content-card">
+    <span class="section-label">Your Own Practice</span>
+    <h2>Facilitator Integration: Modelling Self-Responsibility</h2>
+    <p>The nervous system of the facilitator becomes the template of trust for every client interaction. Your ability to remain steady, transparent, and compassionate models what regulation looks and feels like.</p>
+    <p>If you collapse when a client becomes reactive, they will unconsciously match your dysregulation. If you meet them with stillness and curiosity, they will learn safety through you. Healing happens through co-regulation before self-regulation.</p>
+
+    <h3 style="margin-top: 20px; margin-bottom: 14px;">How to Hold This</h3>
+    <div class="hold-block">
+      <div class="hold-row"><div class="hold-dot"></div><p>Return to your own breath before intervening.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Track your sensations as much as theirs. Are you tightening, rushing, rescuing?</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Let awareness guide you, not impulse.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>End sessions with grounding and integration. Do not leave the body open or the story incomplete.</p></div>
+    </div>
+
+    <div class="tinted-card">
+      <p>When you walk away from a session feeling calm, connected, and compassionate, even if your client was emotional, you have held regulation. That is mastery in facilitation.</p>
+    </div>
+  </div>
+
+  <!-- Spotting the State -->
+  <div class="content-card">
+    <span class="section-label">Quick Reference</span>
+    <h2>Spotting the State</h2>
+    <p style="margin-bottom: 20px;">A glance sheet for the middle of a session. Every state is protection, not pathology. Notice it, breathe with it, never shame it, and bring them back to the present moment. A client can move through several states in one session. Track the breath and the body, not just the words.</p>
+
+    <div class="state-card">
+      <div class="state-name">Fight</div>
+      <span class="state-sub">Control and Confrontation</span>
+      <div class="state-row">
+        <div class="state-col">
+          <span class="state-col-label">You may see</span>
+          <p>Tight jaw or fists, sharp tone, arguing, anger, pushing back.</p>
+        </div>
+        <div class="state-col">
+          <span class="state-col-label">They may say</span>
+          <p>"That's not true." "Why would I do that?" "I'm not angry."</p>
+        </div>
+      </div>
+      <span class="state-cue-label">You can do</span>
+      <div class="state-cue">Slow your pace, soften your voice, keep gentle eye contact, and invite longer exhales.</div>
+    </div>
+
+    <div class="state-card">
+      <div class="state-name">Flight</div>
+      <span class="state-sub">Avoidance and Overdrive</span>
+      <div class="state-row">
+        <div class="state-col">
+          <span class="state-col-label">You may see</span>
+          <p>Fast talking, restlessness, shallow breath, changing the subject, needing to fix it.</p>
+        </div>
+        <div class="state-col">
+          <span class="state-col-label">They may say</span>
+          <p>"I'm too busy." "Can we move on?" "I just need to understand it."</p>
+        </div>
+      </div>
+      <span class="state-cue-label">You can do</span>
+      <div class="state-cue">Slow the pace, invite pauses and stillness, and remind them nothing needs fixing right now.</div>
+    </div>
+
+    <div class="state-card">
+      <div class="state-name">Freeze</div>
+      <span class="state-sub">Numbness and Disconnection</span>
+      <div class="state-row">
+        <div class="state-col">
+          <span class="state-col-label">You may see</span>
+          <p>Glazed eyes, long silences, very still body, flat voice, breath that nearly stops.</p>
+        </div>
+        <div class="state-col">
+          <span class="state-col-label">They may say</span>
+          <p>"I feel nothing." "I don't know." "I can't think."</p>
+        </div>
+      </div>
+      <span class="state-cue-label">You can do</span>
+      <div class="state-cue">Soften the room, steady your breath, anchor them to the feet and chair, and let silence be medicine.</div>
+    </div>
+
+    <div class="state-card">
+      <div class="state-name">Fawn</div>
+      <span class="state-sub">Pleasing and Appeasing</span>
+      <div class="state-row">
+        <div class="state-col">
+          <span class="state-col-label">You may see</span>
+          <p>Smiling through discomfort, agreeing quickly, apologising, watching your reaction.</p>
+        </div>
+        <div class="state-col">
+          <span class="state-col-label">They may say</span>
+          <p>"Sorry!" "Whatever works for you." "Am I doing this right?"</p>
+        </div>
+      </div>
+      <span class="state-cue-label">You can do</span>
+      <div class="state-cue">Validate their needs, ask what they want, invite a small boundary, and remind them they are safe.</div>
+    </div>
+
+    <div class="state-card">
+      <div class="state-name">Flop</div>
+      <span class="state-sub">Collapse and Exhaustion</span>
+      <div class="state-row">
+        <div class="state-col">
+          <span class="state-col-label">You may see</span>
+          <p>Slumped body, heavy eyelids, very little energy, giving up on the exercise.</p>
+        </div>
+        <div class="state-col">
+          <span class="state-col-label">They may say</span>
+          <p>"I'm so tired." "I can't do this." "What's the point?"</p>
+        </div>
+      </div>
+      <span class="state-cue-label">You can do</span>
+      <div class="state-cue">Stop pushing, invite hand to heart and a small slow breath, keep the rest of the session short, and prioritise rest afterwards.</div>
+    </div>
+  </div>
+
+  <!-- Script Bank -->
+  <div class="content-card">
+    <span class="section-label">Script Bank</span>
+    <h2>What to Say</h2>
+    <p>For the moments when a client gets activated, shuts down, or protects themselves. These are starting points, not lines to recite. Let your own voice, warmth, and pace shape them, and always leave a pause after you speak.</p>
+
+    <div class="tinted-card" style="margin: 20px 0;">
+      <p style="margin-bottom: 8px;"><strong>Three things to always hold:</strong></p>
+      <p style="margin-bottom: 6px;">Bring them back to the present moment. Ask: "What is here, right now?"</p>
+      <p style="margin-bottom: 6px;">Write, draw or say the first thing that comes. No editing, no waiting for it to make sense.</p>
+      <p>Never shame what comes up. It is not logical, and it does not need to be.</p>
+    </div>
+
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"I'm fine now. That's in the past."</div>
+      <span class="script-you">You can say</span>
+      <div class="script-response">I'm glad. Let's take one slow breath together and notice what your body says as well.</div>
+    </div>
+
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"I don't understand why I'm reacting like this."</div>
+      <span class="script-you">You can say</span>
+      <div class="script-response">It doesn't need to make sense. What did you notice in your body first?</div>
+    </div>
+
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"I'm overreacting."</div>
+      <span class="script-you">You can say</span>
+      <div class="script-response">You're not overreacting. Your body is protecting you. Let's slow down and breathe, and I'm right here.</div>
+    </div>
+
+    <div class="script-exchange">
+      <span class="script-says">When a client laughs or jokes when something heavy comes up</span>
+      <div class="script-client">(Humour or deflection)</div>
+      <span class="script-you">You can say</span>
+      <div class="script-response">I love that you can laugh. Let's pause for one breath and notice what is underneath it.</div>
+    </div>
+
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"I'm so angry at them."</div>
+      <span class="script-you">You can say</span>
+      <div class="script-response">Of course you are. Let's lengthen your exhale. Where do you feel that anger in your body?</div>
+    </div>
+
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"I feel numb. Nothing is happening."</div>
+      <span class="script-you">You can say</span>
+      <div class="script-response">Numbness is protection, and nothing needs to be pushed. Feel the chair under you and the floor under your feet.</div>
+    </div>
+
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"Sorry, am I taking too long?"</div>
+      <span class="script-you">You can say</span>
+      <div class="script-response">There's no rush and nothing to apologise for. What do you need right now?</div>
+    </div>
+
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"I'm so tired. I can't do this."</div>
+      <span class="script-you">You can say</span>
+      <div class="script-response">Then we rest. Hand on your heart, one small breath. We can stop here.</div>
+    </div>
+
+    <div class="insight-box" style="margin-top: 20px;">
+      <span class="insight-label">Facilitator Tip</span>
+      <p>Slow down, lower your voice, and return to your own breath before you speak. Your steady nervous system is the first thing they borrow.</p>
+    </div>
+  </div>
+
+  <!-- Divider -->
+  <img src="/fl-m5-divider.jpeg" alt="" class="divider-img">
+
+  <!-- Facilitator Check-In Sheet -->
+  <div class="checkin-card">
+    <span class="section-label">Your Check-In</span>
+    <h2>Facilitator Check-In Sheet</h2>
+    <p style="margin-bottom: 28px; color: #9a7d6e; font-size: 0.88rem;">Your nervous system is the template of trust. Check in before, during, and after every session.</p>
+
+    <div class="checkin-section">
+      <span class="checkin-label">Before the Session</span>
+      <div class="checkin-item">
+        <div class="checkin-box" onclick="this.classList.toggle('checked')"></div>
+        <p>I have breathed deeply into my belly three times.</p>
+      </div>
+      <div class="checkin-item">
+        <div class="checkin-box" onclick="this.classList.toggle('checked')"></div>
+        <p>I have one hand on my heart and one on my abdomen, and I feel my feet.</p>
+      </div>
+      <div style="margin-top: 14px;">
+        <p style="font-size: 0.91rem; margin-bottom: 8px; font-style: italic; color: #5c2318;">How calm do I feel in my body right now, 1 to 10, and what do I notice?</p>
+        <textarea id="ci_before" placeholder="Note your number and what you observe..."></textarea>
+        <div class="save-hint">Auto-saved to this device</div>
+      </div>
+    </div>
+
+    <div class="checkin-section">
+      <span class="checkin-label">During the Session</span>
+      <div class="checkin-item">
+        <div class="checkin-box" onclick="this.classList.toggle('checked')"></div>
+        <p>Am I tightening, rushing, or rescuing?</p>
+      </div>
+      <div class="checkin-item">
+        <div class="checkin-box" onclick="this.classList.toggle('checked')"></div>
+        <p>Have I returned to my own breath before intervening?</p>
+      </div>
+      <div class="checkin-item">
+        <div class="checkin-box" onclick="this.classList.toggle('checked')"></div>
+        <p>Am I letting awareness guide me, not impulse?</p>
+      </div>
+    </div>
+
+    <div class="checkin-section">
+      <span class="checkin-label">After the Session</span>
+      <div class="checkin-item">
+        <div class="checkin-box" onclick="this.classList.toggle('checked')"></div>
+        <p>Do I feel calm, connected, and compassionate, even if my client was emotional?</p>
+      </div>
+      <div style="margin-top: 14px;">
+        <p style="font-size: 0.91rem; margin-bottom: 8px; font-style: italic; color: #5c2318;">What did my body do when my client became reactive?</p>
+        <textarea id="ci_reactive" placeholder="Write freely..."></textarea>
+        <div class="save-hint">Auto-saved to this device</div>
+      </div>
+      <div style="margin-top: 14px;">
+        <p style="font-size: 0.91rem; margin-bottom: 8px; font-style: italic; color: #5c2318;">What do I need now to ground and clear?</p>
+        <textarea id="ci_clear" placeholder="A shake, a stretch, three long exhales, water, a walk..."></textarea>
+        <div class="save-hint">Auto-saved to this device</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Facilitator Journal -->
+  <div class="journal-card">
+    <span class="section-label">Your Reflection</span>
+    <h2>Facilitator Journal</h2>
+    <p style="margin-bottom: 28px;">These prompts are for your own reflection on how you hold this work.</p>
+
+    <div class="q-block">
+      <span class="q-label">Reflection One</span>
+      <div class="q-text">What does dysregulation feel like in your body, and how does it subtly affect the way you hold space?</div>
+      <textarea id="j1" placeholder="Write freely..."></textarea>
+      <div class="save-hint">Auto-saved to this device</div>
+    </div>
+
+    <div class="q-block">
+      <span class="q-label">Reflection Two</span>
+      <div class="q-text">How does your own mind or ego try to protect you when you are facilitating deep emotional release?</div>
+      <textarea id="j2" placeholder="Write freely..."></textarea>
+      <div class="save-hint">Auto-saved to this device</div>
+    </div>
+
+    <div class="q-block">
+      <span class="q-label">Reflection Three</span>
+      <div class="q-text">When have you experienced the power of co-regulation, where your calm became another person's safety?</div>
+      <textarea id="j3" placeholder="Write freely..."></textarea>
+      <div class="save-hint">Auto-saved to this device</div>
+    </div>
+  </div>
+
+  <!-- Closing Card -->
+  <div class="closing-card">
+    <span class="section-label">Module Five</span>
+    <h2>Safety is Built in the Space Between Breaths</h2>
+    <p>Rewiring the nervous system is not about controlling emotions. It is about building safety around them. It is where the breath becomes the meeting point between trauma and truth.</p>
+    <p>When you hold space for another's reactivity without absorbing it, when you breathe instead of react, when you stay in love instead of logic, you become the living bridge between body, mind, and spirit.</p>
+    <div class="closing-quote">"Your breath becomes the anchor of remembrance. Your presence becomes their permission to heal." — Melissa Melrose</div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="bottom-bar">
+    <a href="/fl-module-four" class="nav-link">← Module Four</a>
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    <a href="/fl-module-six" class="nav-link">Module Six →</a>
+  </div>
+
+</div>
+
+<script>
+  const PREFIX = 'fl_m5_';
+  const fields = ['ci_before','ci_reactive','ci_clear','j1','j2','j3'];
+  fields.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const saved = localStorage.getItem(PREFIX + id);
+    if (saved) el.value = saved;
+    el.addEventListener('input', () => localStorage.setItem(PREFIX + id, el.value));
+  });
+</script>
+</body>
+</html>
