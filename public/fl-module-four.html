@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FL Module 4 | Reconnecting to Your Body | Inner Compass</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #faf5ee; font-family: 'Lato', sans-serif; color: #4a3728; }
+    .container { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+
+    .brand { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 10px; }
+    .module-tag { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #9a7d6e; margin-bottom: 18px; }
+
+    .cover { margin-bottom: 48px; }
+    .cover-img { width: 100%; height: 320px; object-fit: cover; border-radius: 20px; margin-bottom: 32px; }
+    h1 { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: #5c2318; line-height: 1.25; margin-bottom: 10px; }
+    .subtitle { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #9a7d6e; font-style: italic; margin-bottom: 20px; }
+    .divider { width: 56px; height: 2px; background: #c4967a; margin: 20px 0; }
+    .opening-quote { font-family: 'Playfair Display', serif; font-size: 1.08rem; color: #5c2318; line-height: 1.75; font-style: italic; border-left: 3px solid #c4967a; padding-left: 20px; margin: 24px 0; }
+
+    .section-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 8px; display: block; }
+    h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #5c2318; margin-bottom: 16px; }
+    h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: #5c2318; margin-bottom: 10px; }
+
+    .content-card { background: #fff; border-radius: 20px; padding: 32px 36px; box-shadow: 0 4px 28px rgba(92,35,24,0.07); margin-bottom: 28px; }
+    .tinted-card { background: #f9f3eb; border-radius: 16px; padding: 24px 28px; margin: 18px 0; }
+
+    p { font-size: 0.96rem; line-height: 1.9; color: #4a3728; margin-bottom: 14px; }
+    p:last-child { margin-bottom: 0; }
+
+    .num-list { list-style: none; display: flex; flex-direction: column; gap: 18px; margin: 16px 0; }
+    .num-list li { display: flex; gap: 16px; align-items: flex-start; }
+    .num-dot { width: 32px; height: 32px; border-radius: 50%; background: #f2e8d9; border: 1.5px solid #c4967a; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 0.85rem; color: #5c2318; margin-top: 2px; }
+    .num-content h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; margin-bottom: 5px; }
+    .num-content p { font-size: 0.93rem; }
+
+    .insight-box { background: #f9f3eb; border-left: 3px solid #c4967a; border-radius: 0 12px 12px 0; padding: 18px 22px; margin: 20px 0; }
+    .insight-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 8px; display: block; }
+    .insight-box p { font-size: 0.91rem; font-style: italic; }
+
+    .somatic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+    @media (max-width: 540px) { .somatic-grid { grid-template-columns: 1fr; } }
+    .somatic-item { background: #f9f3eb; border-radius: 14px; padding: 18px 20px; border: 1px solid #e8ddd3; }
+    .somatic-item h4 { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: #5c2318; margin-bottom: 6px; }
+    .somatic-item p { font-size: 0.88rem; line-height: 1.75; }
+
+    .grounded-steps { display: flex; flex-direction: column; gap: 12px; margin: 18px 0; }
+    .grounded-step { background: #fff; border: 1.5px solid #e8ddd3; border-radius: 14px; padding: 16px 20px; display: flex; gap: 14px; align-items: flex-start; }
+    .gs-num { width: 28px; height: 28px; border-radius: 50%; background: #5c2318; color: #faf5ee; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 0.8rem; flex-shrink: 0; margin-top: 2px; }
+    .grounded-step p { font-size: 0.93rem; margin: 0; }
+
+    .drawing-step { background: #fff; border-radius: 14px; padding: 20px 24px; margin: 10px 0; border-left: 3px solid #c4967a; }
+    .drawing-step-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 6px; display: block; }
+    .drawing-step h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; margin-bottom: 8px; }
+    .drawing-step p { font-size: 0.91rem; }
+
+    .script-exchange { background: #fff; border-radius: 14px; padding: 20px 24px; margin: 12px 0; border: 1px solid #e8ddd3; }
+    .script-says { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #9a7d6e; margin-bottom: 6px; display: block; }
+    .script-client { font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; margin-bottom: 12px; font-style: italic; }
+    .script-you { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 6px; display: block; }
+    .script-response { font-size: 0.93rem; line-height: 1.8; color: #4a3728; }
+
+    .dissoc-box { background: #fff; border-radius: 14px; padding: 18px 22px; margin: 10px 0; border-left: 3px solid #9a7d6e; }
+    .dissoc-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #9a7d6e; margin-bottom: 6px; display: block; }
+    .dissoc-box p { font-size: 0.91rem; }
+
+    .practice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+    @media (max-width: 540px) { .practice-grid { grid-template-columns: 1fr; } }
+    .practice-card { background: #f9f3eb; border-radius: 14px; padding: 20px 22px; border: 1px solid #e8ddd3; }
+    .practice-card h4 { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: #5c2318; margin-bottom: 8px; }
+    .practice-card p { font-size: 0.88rem; line-height: 1.75; }
+
+    .divider-img { width: 100%; height: 200px; object-fit: cover; border-radius: 16px; margin: 32px 0; }
+
+    .journal-card { background: #fff; border-radius: 20px; padding: 36px; box-shadow: 0 4px 28px rgba(92,35,24,0.07); margin-bottom: 28px; }
+    .q-block { margin-bottom: 32px; }
+    .q-block:last-child { margin-bottom: 0; }
+    .q-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 8px; display: block; }
+    .q-text { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: #5c2318; line-height: 1.6; margin-bottom: 12px; }
+    textarea { width: 100%; min-height: 120px; border: 1.5px solid #e8ddd3; border-radius: 12px; padding: 16px; font-family: 'Lato', sans-serif; font-size: 0.93rem; line-height: 1.75; color: #4a3728; background: #fdf9f5; resize: vertical; transition: border-color 0.2s; }
+    textarea:focus { outline: none; border-color: #c4967a; background: #fff; }
+    .save-hint { font-size: 0.75rem; color: #9a7d6e; margin-top: 6px; }
+
+    .closing-card { background: #5c2318; border-radius: 20px; padding: 40px 36px; color: #faf5ee; margin-bottom: 28px; }
+    .closing-card .section-label { color: #c4967a; }
+    .closing-card h2 { color: #fff; }
+    .closing-card p { color: #e8d8cc; }
+    .closing-quote { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #fff; font-style: italic; line-height: 1.75; margin-top: 20px; border-top: 1px solid rgba(196,150,122,0.3); padding-top: 20px; }
+
+    .bottom-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 48px; flex-wrap: wrap; gap: 14px; }
+    .print-btn { background: none; border: 1.5px solid #c4967a; color: #5c2318; border-radius: 30px; padding: 11px 26px; font-family: 'Lato', sans-serif; font-size: 0.85rem; letter-spacing: 0.05em; cursor: pointer; transition: all 0.2s; }
+    .print-btn:hover { background: #c4967a; color: #fff; }
+    .nav-link { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: #c4967a; text-decoration: none; }
+    .nav-link:hover { color: #5c2318; }
+
+    @media print {
+      body { background: #fff; }
+      .bottom-bar, textarea { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="brand">Inner Compass · Melissa Melrose</div>
+  <div class="module-tag">Foundations of Self · Facilitator Lens · Module Four</div>
+
+  <!-- Cover -->
+  <div class="cover">
+    <img src="/fl-m4-cover.jpeg" alt="" class="cover-img">
+    <h1>Reconnecting<br>to Your Body</h1>
+    <div class="subtitle">The Facilitator Lens</div>
+    <div class="divider"></div>
+    <div class="opening-quote">
+      "If you listen to your body when it whispers, you won't have to hear it scream."
+    </div>
+  </div>
+
+  <!-- Feeling Safe is the Foundation -->
+  <div class="content-card">
+    <span class="section-label">Foundation</span>
+    <h2>Feeling Safe is the Foundation</h2>
+    <p>Feeling safe in the body is the foundation of true healing. Safety is not just physical. It is emotional, energetic, and spiritual.</p>
+    <p>When we feel safe, the nervous system relaxes. The breath deepens. Intuition becomes clearer. And we begin to trust the messages that arise from within.</p>
+    <p>But for many, the body has not felt safe for a very long time. We disconnect to survive, living in the mind, overthinking, controlling, or numbing to avoid discomfort. This separation becomes the root of burnout, anxiety, and even physical illness.</p>
+    <div class="tinted-card">
+      <p>The body is always communicating through sensation, tension, and emotion. But when we operate from fear or constant mental noise, we miss these messages. The longer we ignore them, the louder the body speaks, until it finally screams for our attention through pain, fatigue, or illness. Healing begins when we return home to the body.</p>
+    </div>
+  </div>
+
+  <!-- Why It Matters -->
+  <div class="content-card">
+    <span class="section-label">The Science of Embodiment</span>
+    <h2>Why Reconnecting to the Body Matters</h2>
+    <p>The body is not separate from our consciousness. It is the vessel that holds our entire life story. Every emotion, every belief, every unspoken truth lives within its tissues, posture, and breath.</p>
+    <p>When we disconnect from our body, we lose access to this wisdom. We override needs, dismiss fatigue, and seek control in the mind. This strategy eventually leads to emotional exhaustion, autoimmune symptoms, and disconnection from purpose.</p>
+    <p>Somatic work allows us to turn toward the body instead of away from it. Through breathwork, movement, and nervous system regulation, we return to presence. This process teaches that the body is not the enemy. It is the messenger.</p>
+    <h3 style="margin-top: 20px; margin-bottom: 14px;">Somatic Reconnection Helps Us To</h3>
+    <div class="somatic-grid">
+      <div class="somatic-item">
+        <h4>Release Trauma and Stress</h4>
+        <p>Rather than analysing, we let the body express. Sensation moves through when we give it space.</p>
+      </div>
+      <div class="somatic-item">
+        <h4>Access Inner Wisdom</h4>
+        <p>The body knows what the mind forgets. Sensation is information, not a problem to be solved.</p>
+      </div>
+      <div class="somatic-item">
+        <h4>Regulate Emotions</h4>
+        <p>Safety grows as we stay present with sensation. The nervous system learns it can feel without being overwhelmed.</p>
+      </div>
+      <div class="somatic-item">
+        <h4>Prevent Burnout</h4>
+        <p>Embodiment restores energy and vitality. We stop pushing through and start listening early.</p>
+      </div>
+    </div>
+    <div class="tinted-card" style="margin-top: 18px;">
+      <p>To come home to the body is to come home to truth. To finally remember that safety and belonging were never outside of us.</p>
+    </div>
+  </div>
+
+  <!-- The Facilitator Lens -->
+  <div class="content-card">
+    <span class="section-label">Your Role</span>
+    <h2>The Facilitator Lens</h2>
+    <p>As a facilitator, you are helping clients re-establish a relationship with their body. A relationship that may have been fractured by trauma, stress, or dissociation.</p>
+    <p>The key principle is <strong>safety before depth.</strong> No emotional release or insight can happen without safety. Model calm regulation through your own breath, tone, and body language. Clients will mirror your nervous system.</p>
+
+    <h3 style="margin-top: 22px; margin-bottom: 14px;">What You May Notice in Sessions</h3>
+    <div class="dissoc-box">
+      <span class="dissoc-label">Watch for</span>
+      <p>A client disconnecting or spacing out (dissociation). Rapid talking, shallow breathing, or avoidance of the body. Emotional overwhelm or tears as sensations arise.</p>
+    </div>
+
+    <h3 style="margin-top: 22px; margin-bottom: 14px;">Your Role</h3>
+    <p>Hold steady presence. Ground them back through the breath, gentle reminders, and eye contact.</p>
+    <div class="tinted-card">
+      <p style="margin-bottom: 10px; font-style: italic; color: #5c2318;">"You're doing beautifully, stay with your breath."</p>
+      <p style="font-style: italic; color: #5c2318;">"Notice your feet on the floor. You are safe to feel this."</p>
+    </div>
+    <div class="insight-box">
+      <span class="insight-label">Facilitator Insight</span>
+      <p>Never interpret what a client draws or expresses during the body mapping exercise. The body's language is symbolic, not logical. Your task is to support awareness, not analysis.</p>
+    </div>
+  </div>
+
+  <!-- Facilitator Practice: Grounded Presence -->
+  <div class="content-card">
+    <span class="section-label">Before Every Session</span>
+    <h2>Facilitator Practice: Grounded Presence</h2>
+    <p>Only begin once you feel grounded in your own body. This practice takes less than two minutes and shifts everything.</p>
+    <div class="grounded-steps">
+      <div class="grounded-step">
+        <div class="gs-num">1</div>
+        <p>Breathe deeply into your belly three times.</p>
+      </div>
+      <div class="grounded-step">
+        <div class="gs-num">2</div>
+        <p>Place one hand on your heart, one on your abdomen.</p>
+      </div>
+      <div class="grounded-step">
+        <div class="gs-num">3</div>
+        <p>Whisper: "I am safe to feel."</p>
+      </div>
+      <div class="grounded-step">
+        <div class="gs-num">4</div>
+        <p>Visualise roots from your feet into the Earth. Feel the ground hold you before you hold your client.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Symbolic Drawing Exercise -->
+  <div class="content-card">
+    <span class="section-label">Facilitator Tool</span>
+    <h2>Reconnecting to the Body: Symbolic Drawing Exercise</h2>
+    <p><strong>Purpose:</strong> To help clients bypass the thinking mind and access the subconscious through visual expression, using colour, symbol, and shape to reveal where the body holds emotion and tension.</p>
+
+    <div class="drawing-step" style="margin-top: 20px;">
+      <span class="drawing-step-label">Step One</span>
+      <h4>Physical Body Awareness</h4>
+      <p>Ask your client to rate how connected or comfortable they feel in their body on a scale of 1 to 10. Invite them to close their eyes, take a few deep breaths, and scan their body slowly from feet to crown.</p>
+    </div>
+
+    <div class="drawing-step">
+      <span class="drawing-step-label">Step Two</span>
+      <h4>Drawing the Body Map</h4>
+      <p>On the provided worksheet or a simple gingerbread-style outline, ask them to use colours, shapes, or symbols to represent how they physically feel: pain, tightness, numbness, or flow. Encourage them to draw first and think later.</p>
+    </div>
+
+    <div class="drawing-step">
+      <span class="drawing-step-label">Step Three</span>
+      <h4>Word Association</h4>
+      <p>Once complete, invite them to look at each symbol and write one word beside it. The first word that comes to mind. Bring them back to the present moment and ask for the first thing that comes into their mind. Never shame what comes up. It is not logical, and it does not need to be.</p>
+    </div>
+
+    <div class="drawing-step">
+      <span class="drawing-step-label">Step Four</span>
+      <h4>Conscious Connected Writing</h4>
+      <p>On a new page, guide them to write freely about each word or symbol. Free flow, no editing or filtering. Offer these prompts: "What does this shape or colour remind me of?" and "When have I felt this in my body before?"</p>
+    </div>
+
+    <div class="drawing-step">
+      <span class="drawing-step-label">Step Five</span>
+      <h4>Emotional Body Mapping</h4>
+      <p>Repeat the same process, focusing now on emotional sensations. Where do they feel sadness, joy, anger, fear, or numbness in their body? Use colour and symbol again to represent this layer.</p>
+    </div>
+
+    <div class="tinted-card" style="margin-top: 20px;">
+      <p style="margin-bottom: 10px;"><strong>Integration:</strong> Close with three grounding breaths. Have them place both hands on the heart and whisper: "I belong in my body. My body belongs to me."</p>
+      <p><strong>Journal prompts for closing reflection:</strong> "What did I learn from my body today?" and "What message is asking to be heard?"</p>
+    </div>
+  </div>
+
+  <!-- Script Bank -->
+  <div class="content-card">
+    <span class="section-label">Script Bank</span>
+    <h2>What to Say</h2>
+    <p>For the moments in Module Four when a client feels nothing, feels afraid, or does not trust their body. These are starting points, not lines to recite. Let your own voice, warmth, and pace shape them, and always leave a pause after you speak.</p>
+
+    <div class="tinted-card" style="margin-bottom: 20px;">
+      <p style="margin-bottom: 8px;"><strong>Three things to always hold:</strong></p>
+      <p style="margin-bottom: 6px;">Bring them back to the present moment. Ask: "What is here, right now?"</p>
+      <p style="margin-bottom: 6px;">Write or draw the first thing that comes. No editing, no waiting for it to make sense.</p>
+      <p>Never shame what comes up. It is not logical, and it does not need to be.</p>
+    </div>
+
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"I feel nothing in my body."</div>
+      <span class="script-you">You can say</span>
+      <div class="script-response">Nothing is a valid answer. Numbness is protection. Just notice where the chair or the floor touches you, and let that be enough.</div>
+    </div>
+
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"I'm scared to feel this."</div>
+      <span class="script-you">You can say</span>
+      <div class="script-response">That makes sense. You don't have to go all the way in. We can stay at the edge. Feel your feet, take a slow breath, and tell me when you need to pause.</div>
+    </div>
+
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"My body has betrayed me."</div>
+      <span class="script-you">You can say</span>
+      <div class="script-response">Your body has been protecting you the only way it knows how. It is not against you. Let's thank it, and listen to what it has been saying.</div>
+    </div>
+
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"I don't know what to draw."</div>
+      <span class="script-you">You can say</span>
+      <div class="script-response">There's no right way. Pick the colour that feels like how you feel right now, and draw the first shape that comes. It doesn't need to make sense.</div>
+    </div>
+
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"What does my drawing mean?"</div>
+      <span class="script-you">You can say</span>
+      <div class="script-response">I won't interpret it for you. The body's language is symbolic, not logical. What does it remind you of?</div>
+    </div>
+
+    <div class="script-exchange">
+      <span class="script-says">When a client cries or the body begins to shake</span>
+      <div class="script-client">(Tears, trembling, or release)</div>
+      <span class="script-you">You can say</span>
+      <div class="script-response">You're safe. Let it move through you. I'm right here, and nothing needs to be fixed.</div>
+    </div>
+
+    <div class="insight-box" style="margin-top: 20px;">
+      <span class="insight-label">Facilitator Tip</span>
+      <p>Slow down, lower your voice, and keep your own feet on the floor. Your steady body tells theirs it is safe to feel.</p>
+    </div>
+  </div>
+
+  <!-- When a Client Leaves Their Body -->
+  <div class="content-card">
+    <span class="section-label">When It Gets Difficult</span>
+    <h2>When a Client Leaves Their Body</h2>
+    <p>Sometimes, as sensation rises, a client goes somewhere else. This is dissociation. It is the body's protection, not a failure, and not resistance. Your job is not to pull them back. It is to make it safe enough to return.</p>
+
+    <h3 style="margin-top: 20px; margin-bottom: 12px;">What It Can Look Like</h3>
+    <div class="dissoc-box">
+      <span class="dissoc-label">Signs</span>
+      <p>Glazed or faraway eyes, or looking through you. Going very quiet or flat, or suddenly talking fast or joking. A very still body, or breath that nearly stops. Saying "I feel nothing," or losing track of what you asked.</p>
+    </div>
+
+    <h3 style="margin-top: 22px; margin-bottom: 12px;">What to Do, Gently and in This Order</h3>
+    <ul class="num-list">
+      <li>
+        <div class="num-dot">1</div>
+        <div class="num-content">
+          <h4>Slow everything down</h4>
+          <p>Lower your voice and use shorter sentences. Your calm pace regulates theirs.</p>
+        </div>
+      </li>
+      <li>
+        <div class="num-dot">2</div>
+        <div class="num-content">
+          <h4>Eyes open</h4>
+          <p>Invite them to open their eyes, soften their gaze, and look around the room.</p>
+        </div>
+      </li>
+      <li>
+        <div class="num-dot">3</div>
+        <div class="num-content">
+          <h4>Bring them to the present moment</h4>
+          <p>"What is here, right now?" Name three things they can see and one thing they can hear.</p>
+        </div>
+      </li>
+      <li>
+        <div class="num-dot">4</div>
+        <div class="num-content">
+          <h4>Feel the ground</h4>
+          <p>Feet pressing into the floor, hands on thighs, the weight of the chair. Physical contact with something solid.</p>
+        </div>
+      </li>
+      <li>
+        <div class="num-dot">5</div>
+        <div class="num-content">
+          <h4>Touch or temperature</h4>
+          <p>Rub the hands together, hold something cool, or place a hand on the heart. Sensation anchors awareness.</p>
+        </div>
+      </li>
+      <li>
+        <div class="num-dot">6</div>
+        <div class="num-content">
+          <h4>Breathe gently</h4>
+          <p>Slow breaths with a long exhale. Avoid big or fast breathing, which can push them further away.</p>
+        </div>
+      </li>
+      <li>
+        <div class="num-dot">7</div>
+        <div class="num-content">
+          <h4>Wait</h4>
+          <p>When they return, welcome them softly: "Welcome back. Nothing needs to be fixed." Pause the exercise, keep the next one shorter, and let your client set the pace.</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="insight-box" style="margin-top: 20px;">
+      <span class="insight-label">Important</span>
+      <p>Do not push them to go deeper, interpret what happened, or shame it. If dissociation is frequent or severe, your client may need trauma-informed professional support alongside your work. Refer them on with care.</p>
+    </div>
+  </div>
+
+  <!-- Facilitator Embodiment Practices -->
+  <div class="content-card">
+    <span class="section-label">Your Own Practice</span>
+    <h2>Facilitator Embodiment Practices</h2>
+    <p>Your own relationship with your body becomes the ground on which you hold space for others.</p>
+    <div class="practice-grid">
+      <div class="practice-card">
+        <h4>Daily Observer Practice</h4>
+        <p>Notice moments when you leave your body. Pause. Breathe. Ask: "What am I feeling right now?" This is the same practice you are asking of your clients.</p>
+      </div>
+      <div class="practice-card">
+        <h4>Nervous System Reset</h4>
+        <p>Humming or chanting activates the vagus nerve. A simple way to drop into parasympathetic calm before and after sessions.</p>
+      </div>
+      <div class="practice-card">
+        <h4>Clearing Practice</h4>
+        <p>After facilitating, gently shake the body, stretch, and take three full exhales through the mouth to clear energy from the session.</p>
+      </div>
+      <div class="practice-card">
+        <h4>Mirror Practice</h4>
+        <p>Look into your eyes, place a hand on your heart, and say aloud: "I am safe in my body. I trust my body's wisdom." Notice where resistance softens over time.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Divider -->
+  <img src="/fl-m4-divider.jpeg" alt="" class="divider-img">
+
+  <!-- Facilitator Journal -->
+  <div class="journal-card">
+    <span class="section-label">Your Reflection</span>
+    <h2>Facilitator Journal</h2>
+    <p style="margin-bottom: 28px;">These prompts are for your own reflection after working with this module, in sessions or in your personal practice.</p>
+
+    <div class="q-block">
+      <span class="q-label">Reflection One</span>
+      <div class="q-text">When do you feel most connected to your body, and when do you feel most disconnected? What are the conditions that create each state?</div>
+      <textarea id="j1" placeholder="Write freely..."></textarea>
+      <div class="save-hint">Auto-saved to this device</div>
+    </div>
+
+    <div class="q-block">
+      <span class="q-label">Reflection Two</span>
+      <div class="q-text">How do you know when your body is signalling stress or overwhelm? What are your early whispers, before the screaming begins?</div>
+      <textarea id="j2" placeholder="Write freely..."></textarea>
+      <div class="save-hint">Auto-saved to this device</div>
+    </div>
+
+    <div class="q-block">
+      <span class="q-label">Reflection Three</span>
+      <div class="q-text">What happens in you when a client expresses strong physical emotion? Can you stay embodied in your own system while holding space for theirs?</div>
+      <textarea id="j3" placeholder="Write freely..."></textarea>
+      <div class="save-hint">Auto-saved to this device</div>
+    </div>
+
+    <div class="q-block">
+      <span class="q-label">Reflection Four</span>
+      <div class="q-text">What practices bring you back when you lose presence in a session? Build your own toolkit here.</div>
+      <textarea id="j4" placeholder="Write freely..."></textarea>
+      <div class="save-hint">Auto-saved to this device</div>
+    </div>
+
+    <div class="q-block">
+      <span class="q-label">Reflection Five</span>
+      <div class="q-text">What is your relationship to your own body right now? What would it mean to truly come home to it?</div>
+      <textarea id="j5" placeholder="Write freely..."></textarea>
+      <div class="save-hint">Auto-saved to this device</div>
+    </div>
+  </div>
+
+  <!-- Closing Card -->
+  <div class="closing-card">
+    <span class="section-label">Module Four</span>
+    <h2>Reconnection is Not About Control</h2>
+    <p>Reconnection is about trust. When we remember that the body is not against us but for us, we begin to experience life through the lens of compassion rather than fear.</p>
+    <p>As facilitators, we are the bridge between mind and body, helping others to translate sensation into understanding, and understanding into freedom.</p>
+    <p>When clients learn to listen to their body's whispers, they no longer need it to scream. They begin to live not just from the mind, but from the whole self. Embodied, awake, and alive.</p>
+    <div class="closing-quote">"The body is always speaking. Our work is to teach people to listen before they have to."</div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="bottom-bar">
+    <a href="/fl-module-three" class="nav-link">← Module Three</a>
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    <a href="/fl-module-five" class="nav-link">Module Five →</a>
+  </div>
+
+</div>
+
+<script>
+  const PREFIX = 'fl_m4_';
+  const fields = ['j1','j2','j3','j4','j5'];
+  fields.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const saved = localStorage.getItem(PREFIX + id);
+    if (saved) el.value = saved;
+    el.addEventListener('input', () => localStorage.setItem(PREFIX + id, el.value));
+  });
+</script>
+</body>
+</html>
