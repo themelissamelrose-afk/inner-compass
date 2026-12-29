@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FL Module 1 | Become the Observer | Inner Compass</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #faf5ee; font-family: 'Lato', sans-serif; color: #4a3728; }
+    .container { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+
+    /* Brand */
+    .brand { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 10px; }
+    .module-tag { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #9a7d6e; margin-bottom: 18px; }
+
+    /* Cover */
+    .cover { margin-bottom: 48px; }
+    .cover-img { width: 100%; height: 320px; object-fit: cover; border-radius: 20px; margin-bottom: 32px; }
+    h1 { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: #5c2318; line-height: 1.25; margin-bottom: 10px; }
+    .subtitle { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #9a7d6e; font-style: italic; margin-bottom: 20px; }
+    .divider { width: 56px; height: 2px; background: #c4967a; margin: 20px 0; }
+    .opening-quote { font-family: 'Playfair Display', serif; font-size: 1.08rem; color: #5c2318; line-height: 1.75; font-style: italic; border-left: 3px solid #c4967a; padding-left: 20px; margin: 24px 0; }
+
+    /* Section headers */
+    .section-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 8px; display: block; }
+    h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #5c2318; margin-bottom: 16px; }
+    h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: #5c2318; margin-bottom: 10px; }
+
+    /* Cards */
+    .card { background: #fff; border-radius: 20px; padding: 36px 36px; box-shadow: 0 4px 28px rgba(92,35,24,0.07); margin-bottom: 28px; }
+    .content-card { background: #fff; border-radius: 20px; padding: 32px 36px; box-shadow: 0 4px 28px rgba(92,35,24,0.07); margin-bottom: 28px; }
+    .tinted-card { background: #f9f3eb; border-radius: 16px; padding: 24px 28px; margin: 18px 0; }
+
+    p { font-size: 0.96rem; line-height: 1.9; color: #4a3728; margin-bottom: 14px; }
+    p:last-child { margin-bottom: 0; }
+
+    /* Numbered list */
+    .num-list { list-style: none; display: flex; flex-direction: column; gap: 18px; margin: 16px 0; }
+    .num-list li { display: flex; gap: 16px; align-items: flex-start; }
+    .num-dot { width: 32px; height: 32px; border-radius: 50%; background: #f2e8d9; border: 1.5px solid #c4967a; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 0.85rem; color: #5c2318; margin-top: 2px; }
+    .num-content h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; margin-bottom: 5px; }
+    .num-content p { font-size: 0.93rem; }
+
+    /* Two column contrast */
+    .contrast-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+    @media (max-width: 540px) { .contrast-grid { grid-template-columns: 1fr; } }
+    .contrast-box { border-radius: 14px; padding: 20px 22px; }
+    .contrast-box.mind { background: #f0ece8; border: 1px solid #d4c4b8; }
+    .contrast-box.heart { background: #fdf5ec; border: 1px solid #c4967a; }
+    .contrast-box h4 { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: #5c2318; margin-bottom: 8px; }
+    .contrast-box p { font-size: 0.88rem; line-height: 1.75; }
+
+    /* Insight box */
+    .insight-box { background: #f9f3eb; border-left: 3px solid #c4967a; border-radius: 0 12px 12px 0; padding: 18px 22px; margin: 20px 0; }
+    .insight-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 8px; display: block; }
+    .insight-box p { font-size: 0.91rem; font-style: italic; }
+
+    /* Journal */
+    .journal-card { background: #fff; border-radius: 20px; padding: 36px; box-shadow: 0 4px 28px rgba(92,35,24,0.07); margin-bottom: 28px; }
+    .q-block { margin-bottom: 32px; }
+    .q-block:last-child { margin-bottom: 0; }
+    .q-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 8px; display: block; }
+    .q-text { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: #5c2318; line-height: 1.6; margin-bottom: 12px; }
+    textarea { width: 100%; min-height: 120px; border: 1.5px solid #e8ddd3; border-radius: 12px; padding: 16px; font-family: 'Lato', sans-serif; font-size: 0.93rem; line-height: 1.75; color: #4a3728; background: #fdf9f5; resize: vertical; transition: border-color 0.2s; }
+    textarea:focus { outline: none; border-color: #c4967a; background: #fff; }
+    .save-hint { font-size: 0.75rem; color: #9a7d6e; margin-top: 6px; }
+
+    /* Action cards */
+    .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 8px 0; }
+    @media (max-width: 540px) { .action-grid { grid-template-columns: 1fr; } }
+    .action-card { background: #f9f3eb; border-radius: 16px; padding: 22px 22px; border: 1px solid #e8ddd3; text-decoration: none; display: block; transition: box-shadow 0.2s, transform 0.2s; }
+    .action-card:hover { box-shadow: 0 6px 24px rgba(92,35,24,0.1); transform: translateY(-2px); }
+    .ac-tag { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 8px; display: block; }
+    .ac-title { font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; margin-bottom: 6px; }
+    .ac-desc { font-size: 0.83rem; color: #9a7d6e; line-height: 1.6; }
+    .action-link { display: inline-block; margin-top: 12px; font-size: 0.8rem; color: #c4967a; letter-spacing: 0.05em; text-transform: uppercase; }
+
+    /* Closing card */
+    .closing-card { background: #5c2318; border-radius: 20px; padding: 40px 36px; color: #faf5ee; margin-bottom: 28px; }
+    .closing-card .section-label { color: #c4967a; }
+    .closing-card h2 { color: #fff; }
+    .closing-card p { color: #e8d8cc; }
+    .closing-quote { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #fff; font-style: italic; line-height: 1.75; margin-top: 20px; border-top: 1px solid rgba(196,150,122,0.3); padding-top: 20px; }
+
+    /* Divider image */
+    .divider-img { width: 100%; height: 200px; object-fit: cover; border-radius: 16px; margin: 32px 0; }
+
+    /* Print / Nav */
+    .bottom-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 48px; flex-wrap: wrap; gap: 14px; }
+    .print-btn { background: none; border: 1.5px solid #c4967a; color: #5c2318; border-radius: 30px; padding: 11px 26px; font-family: 'Lato', sans-serif; font-size: 0.85rem; letter-spacing: 0.05em; cursor: pointer; transition: all 0.2s; }
+    .print-btn:hover { background: #c4967a; color: #fff; }
+    .nav-link { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: #c4967a; text-decoration: none; }
+    .nav-link:hover { color: #5c2318; }
+
+    @media print {
+      body { background: #fff; }
+      .bottom-bar, textarea { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .action-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Brand + Tag -->
+  <div class="brand">Inner Compass · Melissa Melrose</div>
+  <div class="module-tag">Foundations of Self · Facilitator Lens · Module One</div>
+
+  <!-- Cover -->
+  <div class="cover">
+    <img src="/expand-cover.jpg" alt="" class="cover-img">
+    <h1>Become the Observer<br>of Your Mind</h1>
+    <div class="subtitle">The Facilitator Lens</div>
+    <div class="divider"></div>
+    <div class="opening-quote">
+      "Step back and observe. The mind's chatter is not you, but a passing tide. In that stillness, your true self awaits."
+    </div>
+  </div>
+
+  <!-- Why We Begin Here -->
+  <div class="content-card">
+    <span class="section-label">Foundation</span>
+    <h2>Why We Begin Here</h2>
+    <p>The first step in Foundations of Self is learning to become the observer of the mind. Because most people don't even realise how consumed they are by thought, nor how deeply disconnected they are from their body.</p>
+    <p>When someone lives in the mind's space, they are unconsciously running old programs of fear, control, and protection. These mental loops distract them from the real feelings stored deeper in the body.</p>
+    <p>Their present-day chaos is often a projection, an external conflict that keeps them safe from facing the internal pain they've been protecting since childhood.</p>
+    <div class="tinted-card">
+      <p>Becoming the observer breaks this cycle. It allows us to step back with curiosity and compassion, to notice the difference between mind and heart, and to recognise how survival has been running the show. It is the foundation for every other step, because until we create awareness of thought patterns, we cannot safely journey into the body, the breath, or the nervous system.</p>
+    </div>
+  </div>
+
+  <!-- Why It Matters -->
+  <div class="content-card">
+    <span class="section-label">The Facilitator's Role</span>
+    <h2>Why This Matters in Your Work</h2>
+    <p>As a facilitator, you are not just teaching your clients a technique. You are guiding them into an entirely new way of relating to themselves.</p>
+    <p>When you help a client become the observer of their mind, you are helping them:</p>
+    <ul class="num-list" style="margin-top:4px;">
+      <li><div class="num-dot">1</div><div class="num-content"><p>Recognise their survival patterns rather than act from them.</p></div></li>
+      <li><div class="num-dot">2</div><div class="num-content"><p>Build trust in presence instead of retreating into projection.</p></div></li>
+      <li><div class="num-dot">3</div><div class="num-content"><p>Reconnect body and breath by anchoring awareness into sensation.</p></div></li>
+    </ul>
+    <div class="insight-box" style="margin-top:20px;">
+      <span class="insight-label">Facilitator Insight</span>
+      <p>This step also shows you, as the guide, where a client is still unconsciously protecting. Their language, energy, and thought patterns will reveal the deeper imprints they carry. Your role is to reflect these patterns gently, while modelling presence yourself.</p>
+    </div>
+  </div>
+
+  <!-- 3 Laws -->
+  <div class="content-card">
+    <span class="section-label">Practice</span>
+    <h2>The 3 Laws of Self Observation</h2>
+    <p>These three laws help retrain the nervous system to witness life rather than react to it. Most clients live in loops of judgment, comparison, and resistance. Self observation creates the first crack in that cycle.</p>
+    <ul class="num-list">
+      <li>
+        <div class="num-dot">1</div>
+        <div class="num-content">
+          <h4>Self Observation Without Judgment</h4>
+          <p>Purpose: to meet thoughts and feelings with neutrality rather than criticism. Model non-judgment yourself. If a client cries, fidgets, or laughs nervously, your presence says: this is okay. Neutral acceptance from you becomes the mirror that allows them to accept themselves.</p>
+        </div>
+      </li>
+      <li>
+        <div class="num-dot">2</div>
+        <div class="num-content">
+          <h4>Don't Change What Is Observed</h4>
+          <p>Purpose: to let the nervous system complete its cycles without interference. Many clients will want to rush into fixing or dismissing what they see. Use gentle reminders like "Can you let that be here for a moment longer?" or "Notice without needing to fix." This builds tolerance and trust.</p>
+        </div>
+      </li>
+      <li>
+        <div class="num-dot">3</div>
+        <div class="num-content">
+          <h4>Stay Connected to the Body</h4>
+          <p>Purpose: to anchor observation in sensation, not just thought. Continually guide clients back into felt awareness, their breath, heartbeat, belly, or hands. This ensures observation leads to embodiment, not dissociation.</p>
+        </div>
+      </li>
+    </ul>
+    <div class="insight-box">
+      <span class="insight-label">Facilitator Insight</span>
+      <p>Your tone, eyes, and body language communicate more than your words. If you carry neutrality in yourself, the client will feel safe enough to stop judging what arises within them. Holding space here is about being the example. Your calm breath, steady gaze, and unhurried presence teach clients the very skill they are learning.</p>
+    </div>
+  </div>
+
+  <!-- Mind's Space -->
+  <div class="content-card">
+    <span class="section-label">Practice</span>
+    <h2>The Mind's Space</h2>
+    <p>This practice helps clients physically feel the difference between living from the mind and living from the heart. It brings unconscious living into conscious awareness so they can begin to notice: "Oh, I'm in my head again."</p>
+    <div class="contrast-grid">
+      <div class="contrast-box mind">
+        <h4>The Mind's Space</h4>
+        <p>A stark boardroom with rigid charts, lists, and strict rules. Everything is controlled, orderly, and limiting. From here, life feels confined by the past and pressured by the need for certainty.</p>
+      </div>
+      <div class="contrast-box heart">
+        <h4>The Heart's Space</h4>
+        <p>A warm, inviting room that feels like home. Soft lighting, gentle music, calm and expansion. From here, there is a natural sense of knowing, excitement, and supportive inner guidance.</p>
+      </div>
+    </div>
+    <div class="insight-box">
+      <span class="insight-label">Facilitator Lens</span>
+      <p>Your role is not to push clients into the heart. It is to help them recognise the difference and trust that both spaces exist. Clients may resist the heart's space at first. It can feel unfamiliar or even unsafe if they're used to protecting themselves in the mind. Hold compassion for this.</p>
+    </div>
+  </div>
+
+  <img src="/expand-journal.jpg" alt="" class="divider-img">
+
+  <!-- Conscious Connected Writing -->
+  <div class="content-card">
+    <span class="section-label">Practice</span>
+    <h2>Conscious Connected Writing</h2>
+    <p>Writing has a unique way of bypassing the polished, defensive part of the mind. When clients allow a free flow of words onto the page, without editing, censoring, or worrying about making sense, they create a direct line to their subconscious.</p>
+    <p>This process helps reveal the difference between what they think (protective mind) and what they truly feel (authentic self). For many clients, this is the first time they encounter their inner dialogue without filters.</p>
+    <div class="tinted-card">
+      <h3>What It Reveals</h3>
+      <ul style="list-style:none; display:flex; flex-direction:column; gap:8px; margin-top:8px;">
+        <li style="font-size:0.93rem; color:#4a3728; padding-left:16px; border-left:2px solid #c4967a;">Hidden self-talk patterns that run on autopilot (often critical or shaming)</li>
+        <li style="font-size:0.93rem; color:#4a3728; padding-left:16px; border-left:2px solid #c4967a;">Limiting beliefs they didn't know were still active</li>
+        <li style="font-size:0.93rem; color:#4a3728; padding-left:16px; border-left:2px solid #c4967a;">Projections of blame onto others, which become powerful opportunities for self responsibility</li>
+        <li style="font-size:0.93rem; color:#4a3728; padding-left:16px; border-left:2px solid #c4967a;">Emotional undercurrents that don't show up in day-to-day interactions</li>
+      </ul>
+    </div>
+    <div class="insight-box">
+      <span class="insight-label">When Clients Resist</span>
+      <p>Resistance often masks a fear of meeting their raw, unfiltered inner world. Remind them: "It doesn't need to make sense. It just needs to flow." "This is not for anyone else's eyes. It's for your freedom." Keep the pen moving, even if all they write is "I don't know what to write."</p>
+    </div>
+    <div class="insight-box">
+      <span class="insight-label">For Yourself</span>
+      <p>As a facilitator in training, practise this daily. Notice how your tone toward yourself changes over time. This will not only free you personally, but also sharpen your ability to hear and reflect hidden beliefs when clients speak.</p>
+    </div>
+  </div>
+
+  <!-- Sacred Six -->
+  <div class="content-card">
+    <span class="section-label">Practice</span>
+    <h2>Sacred Six Breathing</h2>
+    <p>Most people do not breathe fully. Instead, they shallow breathe into the upper chest, a survival mechanism that traps the body in a chronic sympathetic state. Over time, it creates anxiety, fatigue, and emotional disconnection.</p>
+    <p>The Sacred Six regulates the nervous system through rhythmic inhale, hold, exhale, hold. It signals to the body that it is safe to soften and rest, and reintroduces clients to their own breath as a tool for stability and transformation.</p>
+    <div class="tinted-card">
+      <h3>What It Reveals in Clients</h3>
+      <ul style="list-style:none; display:flex; flex-direction:column; gap:8px; margin-top:8px;">
+        <li style="font-size:0.93rem; color:#4a3728; padding-left:16px; border-left:2px solid #c4967a;"><strong>Tension in the belly.</strong> Many clients cannot breathe fully into it, so used to holding in the abdomen.</li>
+        <li style="font-size:0.93rem; color:#4a3728; padding-left:16px; border-left:2px solid #c4967a;"><strong>Difficulty with the exhale.</strong> Struggling to release shows resistance to letting go, or a system wired to stay on guard.</li>
+        <li style="font-size:0.93rem; color:#4a3728; padding-left:16px; border-left:2px solid #c4967a;"><strong>Restlessness.</strong> Agitation when asked to slow down reveals how uncomfortable safety and stillness feel.</li>
+      </ul>
+    </div>
+    <div class="insight-box">
+      <span class="insight-label">Facilitator Practice for Yourself</span>
+      <p>Use Sacred Six before and after every client session. Track your own patterns: where do you tense, resist, or want to rush? The more you embody this practice, the more your presence will transmit safety to your clients.</p>
+    </div>
+    <div class="action-grid">
+      <a href="/sacred-six-breath" class="action-card">
+        <span class="ac-tag">Practice</span>
+        <div class="ac-title">Sacred Six Breath</div>
+        <div class="ac-desc">The foundational breath. Use this before and after every client session.</div>
+        <span class="action-link">Open Practice &rarr;</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Heart Awakening -->
+  <div class="content-card">
+    <span class="section-label">Practice</span>
+    <h2>Heart Awakening Meditation</h2>
+    <p>Most clients arrive in breathwork disconnected from their bodies and trapped in their heads. The heart space is often the most defended, built on years of armouring against rejection, grief, or shame.</p>
+    <p>This meditation gently bridges the mind-body divide by bringing awareness into the heart as a felt, living centre of love. By guiding clients into this space, you give them a direct somatic experience of safety, compassion, and connection.</p>
+    <div class="tinted-card">
+      <h3>How It Heals</h3>
+      <p>The meditation works by softening the defences around the heart and allowing the client to meet themselves with compassion. With every exhale, they create more space for tenderness. Over time, the heart begins to open, trust rebuilds, and self love becomes less of an idea and more of a lived state.</p>
+    </div>
+    <div class="insight-box">
+      <span class="insight-label">The Facilitator's Role</span>
+      <p>Model softness in your own breath and tone as you guide. Normalise resistance: remind them it's okay if the heart feels tight or closed at first. Celebrate even subtle shifts. A moment of warmth, a single tear, or a sense of ease is a breakthrough. Encourage clients to journal afterwards to anchor the experience.</p>
+    </div>
+    <div class="action-grid">
+      <a href="/heart-awakening" class="action-card">
+        <span class="ac-tag">Practice</span>
+        <div class="ac-title">Heart Awakening Meditation</div>
+        <div class="ac-desc">Guide your client into the heart as a felt, living centre of love.</div>
+        <span class="action-link">Open Practice &rarr;</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Journal -->
+  <div class="journal-card">
+    <span class="section-label">Your Reflection</span>
+    <h2>Closing Reflection</h2>
+    <p style="margin-bottom:28px; color:#6b5144;">As a facilitator, your first task is not to change your client, but to sit beside them as they begin to notice their own mind. Use these questions to deepen your own practice of observation.</p>
+
+    <div class="q-block">
+      <span class="q-label">Question One</span>
+      <div class="q-text">Why do we begin Foundations of Self with Becoming the Observer? What does this foundation make possible in a client's journey?</div>
+      <textarea id="q1" placeholder="Write freely here..." oninput="save('q1')"></textarea>
+      <div class="save-hint" id="hint1"></div>
+    </div>
+
+    <div class="q-block">
+      <span class="q-label">Question Two</span>
+      <div class="q-text">How comfortable are you with observing your own mind without judgment? Where do you still find yourself wanting to fix or change what you see?</div>
+      <textarea id="q2" placeholder="Write freely here..." oninput="save('q2')"></textarea>
+      <div class="save-hint" id="hint2"></div>
+    </div>
+
+    <div class="q-block">
+      <span class="q-label">Question Three</span>
+      <div class="q-text">Where do you notice your own mind pulling you into fixing, analysing, or distracting? How can you return to being the compassionate observer?</div>
+      <textarea id="q3" placeholder="Write freely here..." oninput="save('q3')"></textarea>
+      <div class="save-hint" id="hint3"></div>
+    </div>
+
+    <div class="q-block">
+      <span class="q-label">Question Four</span>
+      <div class="q-text">Can you sit in neutrality when your client expresses chaos or fear, modelling the stillness you want them to find? What comes up in you when they are in distress?</div>
+      <textarea id="q4" placeholder="Write freely here..." oninput="save('q4')"></textarea>
+      <div class="save-hint" id="hint4"></div>
+    </div>
+  </div>
+
+  <!-- Closing -->
+  <div class="closing-card">
+    <span class="section-label">Closing</span>
+    <h2>Become the Observer</h2>
+    <p>The chaos in a client's life is rarely about the present. It is the mind's way of distracting them from what once felt too much to feel. Your role is to guide them gently back, from head to body, from judgment to curiosity, from fear to presence.</p>
+    <p>In learning to observe themselves with compassion, they begin to see that freedom is not found in fixing the mind, but in creating space around it. This is where the first seeds of self responsibility are planted, and where the path of true transformation begins.</p>
+    <div class="closing-quote">
+      "You cannot take someone deeper than you are willing to go yourself."
+    </div>
+  </div>
+
+  <!-- Bottom nav -->
+  <div class="bottom-bar">
+    <a href="/fl-workbooks" class="nav-link">&larr; All Modules</a>
+    <button class="print-btn" onclick="window.print()">Print Workbook</button>
+    <a href="/fl-module-two" class="nav-link">Module Two &rarr;</a>
+  </div>
+
+</div>
+
+<script>
+const PREFIX = 'fl_m1_';
+
+function save(id) {
+  const val = document.getElementById(id).value;
+  localStorage.setItem(PREFIX + id, val);
+  const hint = document.getElementById('hint' + id.replace('q',''));
+  if (hint) { hint.textContent = 'Saved'; setTimeout(() => { hint.textContent = ''; }, 1500); }
+}
+
+function load() {
+  ['q1','q2','q3','q4'].forEach(id => {
+    const saved = localStorage.getItem(PREFIX + id);
+    if (saved) document.getElementById(id).value = saved;
+  });
+}
+
+load();
+</script>
+</body>
+</html>
