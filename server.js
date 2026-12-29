@@ -139,6 +139,7 @@ const PUBLIC_ROUTES = new Set([
   '/grounding-breath', '/nervous-system', '/blame-observation', '/receiving-breath',
   '/bw-september', '/bw-october', '/bw-november', '/bw-december',
   '/yearly-audit-meditation',
+  '/fl-reveal-your-patterns',
 ]);
 const PUBLIC_API_PREFIXES = ['/api/login', '/api/register', '/api/webinar-register', '/api/subscribe', '/api/webhook', '/api/activate', '/api/admin', '/api/quiz-register'];
 
@@ -1035,6 +1036,10 @@ app.get('/bw-december', (req, res) => {
 
 app.get('/yearly-audit-meditation', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'yearly-audit-meditation.html'));
+});
+
+app.get('/fl-reveal-your-patterns', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'fl-reveal-your-patterns.html'));
 });
 
 app.get('/fl-module-one', (req, res) => {
