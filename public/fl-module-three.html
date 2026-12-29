@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FL Module 3 | Uncover Your Personal Lie | Inner Compass</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #faf5ee; font-family: 'Lato', sans-serif; color: #4a3728; }
+    .container { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+
+    .brand { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 10px; }
+    .module-tag { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #9a7d6e; margin-bottom: 18px; }
+
+    .cover { margin-bottom: 48px; }
+    .cover-img { width: 100%; height: 320px; object-fit: cover; border-radius: 20px; margin-bottom: 32px; }
+    h1 { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: #5c2318; line-height: 1.25; margin-bottom: 10px; }
+    .subtitle { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #9a7d6e; font-style: italic; margin-bottom: 20px; }
+    .divider { width: 56px; height: 2px; background: #c4967a; margin: 20px 0; }
+    .opening-quote { font-family: 'Playfair Display', serif; font-size: 1.08rem; color: #5c2318; line-height: 1.75; font-style: italic; border-left: 3px solid #c4967a; padding-left: 20px; margin: 24px 0; }
+
+    .section-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 8px; display: block; }
+    h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #5c2318; margin-bottom: 16px; }
+    h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: #5c2318; margin-bottom: 10px; }
+
+    .card { background: #fff; border-radius: 20px; padding: 36px; box-shadow: 0 4px 28px rgba(92,35,24,0.07); margin-bottom: 28px; }
+    .content-card { background: #fff; border-radius: 20px; padding: 32px 36px; box-shadow: 0 4px 28px rgba(92,35,24,0.07); margin-bottom: 28px; }
+    .tinted-card { background: #f9f3eb; border-radius: 16px; padding: 24px 28px; margin: 18px 0; }
+
+    p { font-size: 0.96rem; line-height: 1.9; color: #4a3728; margin-bottom: 14px; }
+    p:last-child { margin-bottom: 0; }
+
+    .num-list { list-style: none; display: flex; flex-direction: column; gap: 18px; margin: 16px 0; }
+    .num-list li { display: flex; gap: 16px; align-items: flex-start; }
+    .num-dot { width: 32px; height: 32px; border-radius: 50%; background: #f2e8d9; border: 1.5px solid #c4967a; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 0.85rem; color: #5c2318; margin-top: 2px; }
+    .num-content h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; margin-bottom: 5px; }
+    .num-content p { font-size: 0.93rem; }
+
+    .insight-box { background: #f9f3eb; border-left: 3px solid #c4967a; border-radius: 0 12px 12px 0; padding: 18px 22px; margin: 20px 0; }
+    .insight-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 8px; display: block; }
+    .insight-box p { font-size: 0.91rem; font-style: italic; }
+
+    .question-block { background: #f9f3eb; border-radius: 14px; padding: 22px 26px; margin: 14px 0; }
+    .q-num { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 6px; display: block; }
+    .q-text-plain { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: #5c2318; line-height: 1.6; }
+
+    .clearing-step { background: #fff; border: 1.5px solid #e8ddd3; border-radius: 14px; padding: 18px 22px; margin: 10px 0; display: flex; gap: 14px; align-items: flex-start; }
+    .step-num { width: 28px; height: 28px; border-radius: 50%; background: #5c2318; color: #faf5ee; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 0.8rem; flex-shrink: 0; margin-top: 2px; }
+    .clearing-step p { font-size: 0.93rem; margin: 0; }
+
+    .session-flow { display: flex; flex-direction: column; gap: 14px; margin: 16px 0; }
+    .flow-step { background: #fff; border-radius: 14px; padding: 20px 24px; border: 1px solid #e8ddd3; }
+    .flow-step-header { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; }
+    .flow-badge { background: #5c2318; color: #faf5ee; border-radius: 20px; padding: 4px 14px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; }
+    .flow-time { font-size: 11px; color: #9a7d6e; letter-spacing: 1px; }
+    .flow-step h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; margin-bottom: 6px; }
+    .flow-step p { font-size: 0.91rem; margin-bottom: 8px; }
+    .flow-step ul { padding-left: 18px; margin-top: 6px; }
+    .flow-step ul li { font-size: 0.9rem; line-height: 1.8; color: #4a3728; }
+
+    .practice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+    @media (max-width: 540px) { .practice-grid { grid-template-columns: 1fr; } }
+    .practice-card { background: #f9f3eb; border-radius: 14px; padding: 20px 22px; border: 1px solid #e8ddd3; }
+    .practice-card h4 { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: #5c2318; margin-bottom: 8px; }
+    .practice-card p { font-size: 0.88rem; line-height: 1.75; }
+
+    .lie-box { background: #fff; border-radius: 14px; padding: 18px 22px; margin: 10px 0; border-left: 3px solid #9a7d6e; }
+    .lie-box-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #9a7d6e; margin-bottom: 6px; display: block; }
+    .lie-box p { font-size: 0.91rem; }
+
+    .divider-img { width: 100%; height: 200px; object-fit: cover; border-radius: 16px; margin: 32px 0; }
+
+    .journal-card { background: #fff; border-radius: 20px; padding: 36px; box-shadow: 0 4px 28px rgba(92,35,24,0.07); margin-bottom: 28px; }
+    .q-block { margin-bottom: 32px; }
+    .q-block:last-child { margin-bottom: 0; }
+    .q-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 8px; display: block; }
+    .q-text { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: #5c2318; line-height: 1.6; margin-bottom: 12px; }
+    textarea { width: 100%; min-height: 120px; border: 1.5px solid #e8ddd3; border-radius: 12px; padding: 16px; font-family: 'Lato', sans-serif; font-size: 0.93rem; line-height: 1.75; color: #4a3728; background: #fdf9f5; resize: vertical; transition: border-color 0.2s; }
+    textarea:focus { outline: none; border-color: #c4967a; background: #fff; }
+    .save-hint { font-size: 0.75rem; color: #9a7d6e; margin-top: 6px; }
+
+    .session-note-card { background: #fff; border-radius: 20px; padding: 36px; box-shadow: 0 4px 28px rgba(92,35,24,0.07); margin-bottom: 28px; }
+    .note-row { margin-bottom: 24px; }
+    .note-row:last-child { margin-bottom: 0; }
+    .note-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 6px; display: block; }
+    .note-hint { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: #5c2318; margin-bottom: 10px; font-style: italic; }
+    .note-row input[type="text"] { width: 100%; border: 1.5px solid #e8ddd3; border-radius: 10px; padding: 12px 16px; font-family: 'Lato', sans-serif; font-size: 0.93rem; color: #4a3728; background: #fdf9f5; transition: border-color 0.2s; }
+    .note-row input[type="text"]:focus { outline: none; border-color: #c4967a; background: #fff; }
+    .note-inline { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 540px) { .note-inline { grid-template-columns: 1fr; } }
+
+    .closing-card { background: #5c2318; border-radius: 20px; padding: 40px 36px; color: #faf5ee; margin-bottom: 28px; }
+    .closing-card .section-label { color: #c4967a; }
+    .closing-card h2 { color: #fff; }
+    .closing-card p { color: #e8d8cc; }
+    .closing-quote { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #fff; font-style: italic; line-height: 1.75; margin-top: 20px; border-top: 1px solid rgba(196,150,122,0.3); padding-top: 20px; }
+
+    .bottom-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 48px; flex-wrap: wrap; gap: 14px; }
+    .print-btn { background: none; border: 1.5px solid #c4967a; color: #5c2318; border-radius: 30px; padding: 11px 26px; font-family: 'Lato', sans-serif; font-size: 0.85rem; letter-spacing: 0.05em; cursor: pointer; transition: all 0.2s; }
+    .print-btn:hover { background: #c4967a; color: #fff; }
+    .nav-link { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: #c4967a; text-decoration: none; }
+    .nav-link:hover { color: #5c2318; }
+
+    @media print {
+      body { background: #fff; }
+      .bottom-bar, textarea { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .session-note-card, .journal-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Brand + Tag -->
+  <div class="brand">Inner Compass · Melissa Melrose</div>
+  <div class="module-tag">Foundations of Self · Facilitator Lens · Module Three</div>
+
+  <!-- Cover -->
+  <div class="cover">
+    <img src="/fl-m3-cover.jpeg" alt="" class="cover-img">
+    <h1>Uncover Your<br>Personal Lie</h1>
+    <div class="subtitle">The Facilitator Lens</div>
+    <div class="divider"></div>
+    <div class="opening-quote">
+      "The Personal Lie is the most negative thought a person holds about themselves. It is not the truth of who they are. It is the story that survival built to keep them safe."
+    </div>
+  </div>
+
+  <!-- Why We Uncover the Personal Lie -->
+  <div class="content-card">
+    <span class="section-label">Foundation</span>
+    <h2>Why We Uncover the Personal Lie</h2>
+    <p>Sondra Ray, one of the founding teachers of rebirthing breathwork, identified the Personal Lie as one of the nine core imprints that shape a person's entire reality. She called them the "9 Biggies." The Personal Lie sits at the centre of this framework as the belief that organises everything else.</p>
+    <p>It is formed early in life, often before the age of five, as the mind's response to a painful or overwhelming experience. The young child cannot yet process complexity, so they collapse it into a single conclusion about themselves: "I am not enough," "I am unlovable," "I am a burden," "Something is wrong with me."</p>
+    <div class="tinted-card">
+      <p>This conclusion becomes the lens through which every subsequent experience is filtered. The mind gathers evidence to confirm it, the survival patterns are built around protecting it, and the entire life is shaped in relationship to it. Uncovering the Personal Lie is not about blame or shame. It is about bringing this hidden organising belief into the light so it can finally be released.</p>
+    </div>
+  </div>
+
+  <!-- Why It Matters -->
+  <div class="content-card">
+    <span class="section-label">The Science</span>
+    <h2>Why the Personal Lie Matters</h2>
+    <p>Dr Bruce Lipton's research on cellular memory shows us that beliefs do not live only in the mind. They become encoded in the body at a cellular level. When a belief is formed in childhood under emotional intensity, it is registered as truth by the nervous system and stored as a physical pattern.</p>
+    <p>This means the Personal Lie is not just a thought. It is a felt reality that the body has been living inside of, often for decades. This is why affirmations alone rarely work. The mind may accept a new truth while the body is still running the old one.</p>
+    <div class="insight-box">
+      <span class="insight-label">Facilitator Insight</span>
+      <p>As a facilitator, your role is to help clients access the lie at the level where it lives, in the body, in the breath, in the felt sense, not just in conversation. The breathwork that follows this inquiry is what allows the nervous system to begin releasing the cellular imprint of that early belief.</p>
+    </div>
+  </div>
+
+  <!-- The 5 Questions -->
+  <div class="content-card">
+    <span class="section-label">Facilitator Tool</span>
+    <h2>Revealing the Personal Lie: The 5 Questions</h2>
+    <p>These five questions are used as a guided inquiry process during a session. They are designed to bypass the defended mind and access the deeper belief the client is carrying. Use them slowly, with space between each question. Allow silence. Watch the body.</p>
+    <div class="num-list" style="margin-top: 20px;">
+      <li>
+        <div class="num-dot">1</div>
+        <div class="num-content">
+          <div class="question-block">
+            <span class="q-num">Question One</span>
+            <div class="q-text-plain">"What is your most negative thought about yourself?"</div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="num-dot">2</div>
+        <div class="num-content">
+          <div class="question-block">
+            <span class="q-num">Question Two</span>
+            <div class="q-text-plain">"Why doesn't life work perfectly for you?"</div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="num-dot">3</div>
+        <div class="num-content">
+          <div class="question-block">
+            <span class="q-num">Question Three</span>
+            <div class="q-text-plain">"What are you afraid people will find out about you?"</div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="num-dot">4</div>
+        <div class="num-content">
+          <div class="question-block">
+            <span class="q-num">Question Four</span>
+            <div class="q-text-plain">"What is your most negative thought about your birth?"</div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="num-dot">5</div>
+        <div class="num-content">
+          <div class="question-block">
+            <span class="q-num">Question Five</span>
+            <div class="q-text-plain">"What is the worst thought you have about yourself?"</div>
+          </div>
+        </div>
+      </li>
+    </div>
+    <div class="insight-box">
+      <span class="insight-label">Facilitator Insight</span>
+      <p>Notice where the client's answers converge. The Personal Lie is usually the belief that appears in some form across multiple questions. It may shift in wording but the felt quality remains the same. Trust the thread rather than the exact words. The lie lives in the resonance, not the language.</p>
+    </div>
+  </div>
+
+  <!-- Clearing the Personal Lie -->
+  <div class="content-card">
+    <span class="section-label">Facilitator Tool</span>
+    <h2>Clearing the Personal Lie: The Sequence</h2>
+    <p>Once the Personal Lie has been identified, guide the client through this clearing sequence. It works by naming the lie, refusing its premise, reclaiming the original truth, and opening to release. Read it slowly, pausing after each line to allow the words to land in the body.</p>
+    <p style="margin-bottom: 20px;">Use the client's own words for the blank spaces, exactly as they named the lie and their new truth.</p>
+    <div class="clearing-step">
+      <div class="step-num">1</div>
+      <p>"I forgive myself for thinking ____."</p>
+    </div>
+    <div class="clearing-step">
+      <div class="step-num">2</div>
+      <p>"The universe did not create me with that negative."</p>
+    </div>
+    <div class="clearing-step">
+      <div class="step-num">3</div>
+      <p>"The universe created me as ____."</p>
+    </div>
+    <div class="clearing-step">
+      <div class="step-num">4</div>
+      <p>"I am as the universe created me. Therefore that negative about me is a lie."</p>
+    </div>
+    <div class="clearing-step">
+      <div class="step-num">5</div>
+      <p>"I let go of the stubborn refusal to let go of that thought. I allow my guides, angels and Holy Spirit to undo this for me."</p>
+    </div>
+    <div class="clearing-step">
+      <div class="step-num">6</div>
+      <p>"I am now willing to see myself as ____."</p>
+    </div>
+    <div class="insight-box">
+      <span class="insight-label">Facilitator Insight</span>
+      <p>The clearing sequence is not about intellectual agreement. It is about the moment of willingness. If a client resists, that resistance is information. Acknowledge it, stay present, and invite them to simply be willing to be willing. That is enough to begin the shift.</p>
+    </div>
+  </div>
+
+  <!-- Facilitator Session Flow -->
+  <div class="content-card">
+    <span class="section-label">Session Structure</span>
+    <h2>Facilitator Session Flow</h2>
+    <p>This is a suggested structure for a full session focused on uncovering and clearing the Personal Lie. Adapt timing based on the client and what arises.</p>
+    <div class="session-flow">
+      <div class="flow-step">
+        <div class="flow-step-header">
+          <span class="flow-badge">Step 1</span>
+          <span class="flow-time">5 to 10 minutes</span>
+        </div>
+        <h4>Opening and Grounding</h4>
+        <p>Begin with a grounding practice to bring the client into the body before any inquiry begins. The nervous system needs to feel safe before it will allow the deeper layers to surface.</p>
+        <ul>
+          <li>Three to five minutes of conscious connected breathing or box breath</li>
+          <li>Body scan: invite awareness into the feet, belly, chest</li>
+          <li>Brief check-in: "What are you noticing right now?"</li>
+        </ul>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-header">
+          <span class="flow-badge">Step 2</span>
+          <span class="flow-time">20 to 30 minutes</span>
+        </div>
+        <h4>Guided Inquiry: The 5 Questions</h4>
+        <p>Move through the five questions slowly and with spacious pauses. Watch the body throughout. When something lands, slow down even more.</p>
+        <ul>
+          <li>Use open curiosity, never urgency</li>
+          <li>Reflect back what you hear without interpretation</li>
+          <li>Name the Personal Lie when it has revealed itself clearly, using the client's exact words</li>
+          <li>Ask: "Does that feel true in your body when you say it?"</li>
+        </ul>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-header">
+          <span class="flow-badge">Step 3</span>
+          <span class="flow-time">15 minutes</span>
+        </div>
+        <h4>The Clearing Sequence</h4>
+        <p>Once the lie is named and felt, move into the clearing. Guide the client through each step slowly, using their own words in the blanks.</p>
+        <ul>
+          <li>Read each line and invite the client to repeat it aloud</li>
+          <li>Pause after each step, ask "how does that feel?"</li>
+          <li>Stay with any emotion that surfaces, do not rush through it</li>
+        </ul>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-header">
+          <span class="flow-badge">Integration</span>
+          <span class="flow-time">30 to 60 minutes</span>
+        </div>
+        <h4>Breathwork and Integration</h4>
+        <p>The breathwork session follows the clearing to allow the nervous system to complete what the inquiry began. The body now has permission to release the cellular imprint.</p>
+        <ul>
+          <li>Hold the new truth as an intention at the start of the breath session</li>
+          <li>After breathwork, invite the client to journal: "What wants to be known?" and "What are you willing to release?"</li>
+          <li>Reflect back the shift you observed in them during the session</li>
+        </ul>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-header">
+          <span class="flow-badge">Closing</span>
+          <span class="flow-time">10 to 15 minutes</span>
+        </div>
+        <h4>Closing Reflection and Grounding</h4>
+        <p>Always close with grounding to prevent the client leaving in an open state. Use one or more of the following:</p>
+        <ul>
+          <li>Feet on the floor, hands on the belly, three slow breaths</li>
+          <li>Name three things they can see in the room</li>
+          <li>Offer a glass of water and two minutes of silence</li>
+          <li>Ask: "What do you want to carry with you from today?"</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Facilitator Embodiment Practices -->
+  <div class="content-card">
+    <span class="section-label">Your Own Practice</span>
+    <h2>Facilitator Embodiment Practices</h2>
+    <p>You cannot guide a client through material you have not met in yourself. These practices support you in staying clear and present as you hold this work.</p>
+    <div class="practice-grid">
+      <div class="practice-card">
+        <h4>Daily Observer Practice</h4>
+        <p>Each morning, take five minutes to notice your own thoughts without engaging them. Simply watch. Name what arises. Build the same capacity in yourself that you are cultivating in your clients.</p>
+      </div>
+      <div class="practice-card">
+        <h4>Clearing Your Own Lie</h4>
+        <p>Know your own Personal Lie. Run the clearing sequence on yourself regularly, especially before sessions. You hold space better when you are not unconsciously identified with your own imprint.</p>
+      </div>
+      <div class="practice-card">
+        <h4>Nervous System Reset</h4>
+        <p>After a session, take ten minutes to reset before moving on. Breath, movement, cold water on the wrists, or a walk outside. Discharge what you held in the room.</p>
+      </div>
+      <div class="practice-card">
+        <h4>Mirror Practice</h4>
+        <p>Look into your own eyes in a mirror for two minutes each day. Notice what arises. This is the same invitation you are offering your clients: to meet themselves without looking away.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- When the Lie Won't Reveal Itself -->
+  <div class="content-card">
+    <span class="section-label">When It Gets Difficult</span>
+    <h2>When the Lie Won't Reveal Itself</h2>
+    <p>Not every client will access their Personal Lie in a single session. This is normal. The mind's protections are intelligent and have been in place for a reason. Here is what to watch for and what to do.</p>
+
+    <h3 style="margin-top: 20px; margin-bottom: 12px;">What It Can Look Like</h3>
+    <div class="lie-box">
+      <span class="lie-box-label">Pattern</span>
+      <p><strong>Polished answers.</strong> The client gives articulate, well-structured responses that feel rehearsed. They may have done personal development work before and know the right language. Listen underneath the words, not just to them.</p>
+    </div>
+    <div class="lie-box">
+      <span class="lie-box-label">Pattern</span>
+      <p><strong>"I don't know."</strong> Repeated genuinely, this can signal that the client is very close to something they are not ready to name. Meet it with patience, not pressure. "What if you did know, what would it be?"</p>
+    </div>
+    <div class="lie-box">
+      <span class="lie-box-label">Pattern</span>
+      <p><strong>Humour or deflection.</strong> Jokes, subject changes, or redirecting to other people's stories are all forms of protection. Acknowledge them warmly, then gently return: "What about you, in this moment?"</p>
+    </div>
+    <div class="lie-box">
+      <span class="lie-box-label">Pattern</span>
+      <p><strong>Numbness or blankness.</strong> The client goes flat, disconnected, or reports feeling nothing. This is often a sign of a highly activated nervous system in freeze. Do not push into the inquiry. Return to the body first.</p>
+    </div>
+
+    <h3 style="margin-top: 24px; margin-bottom: 12px;">What You Can Do</h3>
+    <ul class="num-list">
+      <li>
+        <div class="num-dot">1</div>
+        <div class="num-content">
+          <h4>Bring them to the present moment</h4>
+          <p>Invite three slow breaths. Ask "What do you notice in your body right now?" Return to sensation before returning to inquiry.</p>
+        </div>
+      </li>
+      <li>
+        <div class="num-dot">2</div>
+        <div class="num-content">
+          <h4>Use the first thing that comes</h4>
+          <p>"Don't think about it, just say the first thing that comes: what is the worst thought you have about yourself?" Speed bypasses the defended mind.</p>
+        </div>
+      </li>
+      <li>
+        <div class="num-dot">3</div>
+        <div class="num-content">
+          <h4>Go to the body</h4>
+          <p>Ask "If this thought had a location in your body, where would it be?" or "What does that feeling need to say?" The body often speaks when the mind will not.</p>
+        </div>
+      </li>
+      <li>
+        <div class="num-dot">4</div>
+        <div class="num-content">
+          <h4>Look at the mask</h4>
+          <p>Ask "What do you show the world that is not how you really feel?" The gap between the mask and the inner experience often reveals the lie directly.</p>
+        </div>
+      </li>
+      <li>
+        <div class="num-dot">5</div>
+        <div class="num-content">
+          <h4>Look for the thread</h4>
+          <p>Ask "Is there a theme in the painful moments of your life? A feeling that keeps returning?" Patterns across time point toward the core belief underneath.</p>
+        </div>
+      </li>
+      <li>
+        <div class="num-dot">6</div>
+        <div class="num-content">
+          <h4>Let it wait</h4>
+          <p>If nothing is surfacing, do not force it. Move into breathwork and trust the process. The lie often reveals itself through the breath when the inquiry has cleared enough of the top layer. Note what you observed and return to it next session.</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="insight-box" style="margin-top: 20px;">
+      <span class="insight-label">If a Client Becomes Overwhelmed</span>
+      <p>Stop the inquiry immediately. Ground them in the room. Bring them back to the breath, the body, the present. If they are significantly distressed or dissociated, refer on appropriately. The inquiry can wait. Safety cannot.</p>
+    </div>
+  </div>
+
+  <!-- Closing Reflection -->
+  <div class="content-card">
+    <span class="section-label">The Facilitator's Lens</span>
+    <h2>Closing Reflection</h2>
+    <p>After working with a client on the Personal Lie, take time to reflect on what you witnessed and what it brought up in you. The clearer you are about your own material, the more space you create for theirs.</p>
+    <div class="tinted-card">
+      <p>The most powerful thing you can do for a client in this module is to truly believe that the lie is not true. Not just intellectually, but in the way you hold them. When you see someone and your eyes say "you are not that," they begin to feel it. That is the transmission. That is the work.</p>
+    </div>
+  </div>
+
+  <!-- Divider -->
+  <img src="/fl-m3-divider.jpeg" alt="" class="divider-img">
+
+  <!-- Session Note Sheet -->
+  <div class="session-note-card">
+    <span class="section-label">Session Notes</span>
+    <h2>Session Note Sheet</h2>
+    <p style="margin-bottom: 24px; color: #9a7d6e; font-size: 0.88rem;">Notes auto-save to this device. For client confidentiality, do not share this page.</p>
+
+    <div class="note-row">
+      <div class="note-inline">
+        <div>
+          <span class="note-label">Client Initials</span>
+          <input type="text" id="sn_initials" placeholder="e.g. M.R." autocomplete="off">
+        </div>
+        <div>
+          <span class="note-label">Date and Session Number</span>
+          <input type="text" id="sn_date" placeholder="e.g. 29 Dec 2026, Session 3" autocomplete="off">
+        </div>
+      </div>
+    </div>
+
+    <div class="note-row">
+      <span class="note-label">Their Most Negative Thought About Themselves</span>
+      <div class="note-hint">In their exact words</div>
+      <textarea id="sn_lie" placeholder="Write exactly what they said..."></textarea>
+    </div>
+
+    <div class="note-row">
+      <span class="note-label">What I Noticed in Their Body and Breath</span>
+      <textarea id="sn_body" placeholder="Posture, breath, tension, voice quality, what shifted..."></textarea>
+    </div>
+
+    <div class="note-row">
+      <span class="note-label">The Word, Feeling or Story That Kept Repeating</span>
+      <textarea id="sn_thread" placeholder="The theme or thread across the five questions..."></textarea>
+    </div>
+
+    <div class="note-row">
+      <span class="note-label">Their Personal Lie</span>
+      <div class="note-hint">In their exact wording, as it finally named itself</div>
+      <textarea id="sn_personal_lie" placeholder="The core belief in their own words..."></textarea>
+    </div>
+
+    <div class="note-row">
+      <span class="note-label">Their New Truth</span>
+      <div class="note-hint">The affirmation they chose at the end of the clearing</div>
+      <textarea id="sn_new_truth" placeholder="What they are now willing to see themselves as..."></textarea>
+    </div>
+
+    <div class="note-row">
+      <span class="note-label">What I Want to Reflect Back to Them Next Session</span>
+      <textarea id="sn_next" placeholder="The shift you witnessed, the moment of opening, what to tend to next time..."></textarea>
+    </div>
+
+    <div class="save-hint">All fields auto-save as you type.</div>
+  </div>
+
+  <!-- Reflection Journal -->
+  <div class="journal-card">
+    <span class="section-label">Your Reflection</span>
+    <h2>Facilitator Journal</h2>
+    <p style="margin-bottom: 28px;">These prompts are for your own reflection after working with this module, in sessions or in your personal practice.</p>
+
+    <div class="q-block">
+      <span class="q-label">Reflection One</span>
+      <div class="q-text">What is your own Personal Lie? What is the most negative thought you hold about yourself, and how long have you been living inside it?</div>
+      <textarea id="j1" placeholder="Write freely..."></textarea>
+      <div class="save-hint">Auto-saved to this device</div>
+    </div>
+
+    <div class="q-block">
+      <span class="q-label">Reflection Two</span>
+      <div class="q-text">When you work with clients on this material, what surfaces in you? What resistance, recognition, or emotion arises, and what does it tell you about your own unfinished clearing?</div>
+      <textarea id="j2" placeholder="Write freely..."></textarea>
+      <div class="save-hint">Auto-saved to this device</div>
+    </div>
+
+    <div class="q-block">
+      <span class="q-label">Reflection Three</span>
+      <div class="q-text">What would become possible in your life and your work if the lie was no longer running in the background? What would you do, say, or allow if you truly believed you were as the universe created you?</div>
+      <textarea id="j3" placeholder="Write freely..."></textarea>
+      <div class="save-hint">Auto-saved to this device</div>
+    </div>
+  </div>
+
+  <!-- Closing Card -->
+  <div class="closing-card">
+    <span class="section-label">Module Three</span>
+    <h2>The Lie Was Never the Truth</h2>
+    <p>Every client you guide through this work carries a belief that has shaped their reality for years, sometimes decades. What you are offering them is not a new story. You are offering them a return to the one that was always true.</p>
+    <p>Do this work in yourself first. The more you have cleared your own lie, the more powerfully you hold the truth for others.</p>
+    <div class="closing-quote">"You are not what happened to you. You are what you choose to become in the knowing that it was never true."</div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="bottom-bar">
+    <a href="/fl-module-two" class="nav-link">← Module Two</a>
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    <a href="/fl-module-four" class="nav-link">Module Four →</a>
+  </div>
+
+</div>
+
+<script>
+  const PREFIX = 'fl_m3_';
+
+  const fields = ['sn_initials','sn_date','sn_lie','sn_body','sn_thread','sn_personal_lie','sn_new_truth','sn_next','j1','j2','j3'];
+
+  fields.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const saved = localStorage.getItem(PREFIX + id);
+    if (saved) el.value = saved;
+    el.addEventListener('input', () => {
+      localStorage.setItem(PREFIX + id, el.value);
+    });
+  });
+</script>
+</body>
+</html>
