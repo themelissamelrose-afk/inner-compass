@@ -139,6 +139,7 @@ const PUBLIC_ROUTES = new Set([
   '/grounding-breath', '/nervous-system', '/blame-observation', '/receiving-breath',
   '/bw-september', '/bw-october', '/bw-november', '/bw-december',
   '/yearly-audit-meditation',
+  '/fl-reveal-your-patterns', '/fl-module-two',
 ]);
 const PUBLIC_API_PREFIXES = ['/api/login', '/api/register', '/api/webinar-register', '/api/subscribe', '/api/webhook', '/api/activate', '/api/admin', '/api/quiz-register'];
 
