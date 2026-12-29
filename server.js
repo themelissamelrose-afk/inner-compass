@@ -1042,8 +1042,8 @@ app.get('/fl-reveal-your-patterns', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'fl-reveal-your-patterns.html'));
 });
 
-app.get('/fl-module-one', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'fl-module-one.html'));
+app.get('/fl-module-two', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'fl-module-two.html'));
 });
 
 app.get('/inner-teen', (req, res) => {
