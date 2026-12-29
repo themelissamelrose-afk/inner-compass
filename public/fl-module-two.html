@@ -281,6 +281,65 @@
     </div>
   </div>
 
+  <!-- Script Bank -->
+  <div class="content-card">
+    <span class="section-label">Script Bank</span>
+    <h2>What to Say</h2>
+    <p style="color:#6b5144;">For the moments in Module Two when a client gets stuck, resists, or goes quiet. These are not scripts to recite — they are starting points. Let your own voice, warmth and pace shape them, and always leave a pause after you speak.</p>
+
+    <div class="tinted-card" style="margin-bottom:16px;">
+      <h3 style="margin-bottom:12px;">Three things to always hold</h3>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+        <li style="font-size:0.93rem;color:#4a3728;padding-left:16px;border-left:2px solid #c4967a;">Bring them back to the present moment. Ask: "What is here, right now?"</li>
+        <li style="font-size:0.93rem;color:#4a3728;padding-left:16px;border-left:2px solid #c4967a;">Write the first thing that comes into their mind. No editing, no waiting for it to make sense.</li>
+        <li style="font-size:0.93rem;color:#4a3728;padding-left:16px;border-left:2px solid #c4967a;">Never shame what comes up. It isn't logical, and it doesn't need to be. It is old protection speaking.</li>
+      </ul>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px;margin:20px 0;">
+      <div class="insight-box">
+        <span class="insight-label">When a client says "I don't know what I feel."</span>
+        <p><strong>You can say:</strong> That's okay. We don't need to know yet. Let's start with your body. Where do you notice the most tension right now?</p>
+      </div>
+      <div class="insight-box">
+        <span class="insight-label">When a client says "This is silly. I don't have anything to write."</span>
+        <p><strong>You can say:</strong> It might feel silly, and that's often the protective mind. Keep the pen moving, even if all you write is "I don't know what to write."</p>
+      </div>
+      <div class="insight-box">
+        <span class="insight-label">When a client says "I can't stop thinking."</span>
+        <p><strong>You can say:</strong> You're not here to stop your thoughts. Just notice them, like weather passing through. What are you noticing right now?</p>
+      </div>
+      <div class="insight-box">
+        <span class="insight-label">When a client says "I can't feel anything in my heart."</span>
+        <p><strong>You can say:</strong> That's completely okay. Numbness is a form of protection. Place a hand there, breathe, and let it be exactly as it is.</p>
+      </div>
+      <div class="insight-box">
+        <span class="insight-label">When a client says "I think I'm doing it wrong."</span>
+        <p><strong>You can say:</strong> There is no wrong way here. What you're noticing is exactly the practice.</p>
+      </div>
+      <div class="insight-box">
+        <span class="insight-label">When a client says "That doesn't even make sense. Why would I think that?"</span>
+        <p><strong>You can say:</strong> It doesn't need to make sense. Write the first thing that comes into your mind, and let it be there without judging it.</p>
+      </div>
+      <div class="insight-box">
+        <span class="insight-label">When a client cries, or goes very quiet</span>
+        <p><strong>You can say:</strong> You're safe. Nothing needs to be fixed. Let's take one slow breath together, and take all the time you need.</p>
+      </div>
+    </div>
+
+    <div class="insight-box">
+      <span class="insight-label">Facilitator Tip</span>
+      <p>Slow down, lower your voice, and let silence do some of the work. Your calm body is the most reassuring thing you can offer.</p>
+    </div>
+
+    <div class="q-block" style="margin-top:24px;">
+      <span class="q-label">Your Own Words</span>
+      <div class="q-text">What do you find yourself saying that helps a client soften?</div>
+      <textarea id="q5" placeholder="Write freely here..." oninput="save('q5')"></textarea>
+      <div class="save-hint" id="hint5"></div>
+    </div>
+  </div>
+
   <!-- Journal -->
   <div class="journal-card">
     <span class="section-label">Your Reflection</span>
@@ -347,7 +406,7 @@ function save(id) {
 }
 
 function load() {
-  ['q1','q2','q3','q4'].forEach(id => {
+  ['q1','q2','q3','q4','q5'].forEach(id => {
     const saved = localStorage.getItem(PREFIX + id);
     if (saved) document.getElementById(id).value = saved;
   });
