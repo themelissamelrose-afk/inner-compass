@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FL Module Seven: Leave Shame Behind | Foundations of Self</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #faf5ee;
+    --burgundy: #5c2318;
+    --rose: #c4967a;
+    --brown: #4a3728;
+    --muted: #9a7d6e;
+    --card: #ffffff;
+    --border: #e8ddd0;
+  }
+  body { background: var(--cream); color: var(--brown); font-family: 'Lato', sans-serif; font-weight: 400; line-height: 1.7; }
+  h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+
+  /* Hero */
+  .hero { position: relative; height: 480px; overflow: hidden; }
+  .hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(92,35,24,0.45) 0%, rgba(92,35,24,0.65) 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; text-align: center; }
+  .hero-label { font-family: 'Lato', sans-serif; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.75); margin-bottom: 0.75rem; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); color: #fff; font-weight: 700; line-height: 1.15; margin-bottom: 1rem; }
+  .hero-sub { font-size: 1.05rem; color: rgba(255,255,255,0.88); font-style: italic; max-width: 560px; }
+
+  /* Layout */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 1.5rem; }
+  .section { padding: 3rem 0; }
+  .section + .section { border-top: 1px solid var(--border); }
+
+  /* Cards */
+  .card { background: var(--card); border-radius: 12px; padding: 2rem; box-shadow: 0 2px 12px rgba(74,55,40,0.07); margin-bottom: 1.5rem; }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  @media (max-width: 600px) { .card-grid { grid-template-columns: 1fr; } }
+
+  /* Section headings */
+  .section-label { font-family: 'Lato', sans-serif; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--rose); margin-bottom: 0.5rem; }
+  .section-title { font-size: 1.75rem; color: var(--burgundy); margin-bottom: 1rem; }
+  .section-intro { color: var(--muted); font-size: 1rem; margin-bottom: 1.75rem; max-width: 680px; }
+
+  /* Quote block */
+  .quote-block { border-left: 3px solid var(--rose); padding: 1.25rem 1.5rem; background: #fff8f4; border-radius: 0 8px 8px 0; margin: 1.5rem 0; }
+  .quote-block p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.1rem; color: var(--burgundy); line-height: 1.6; }
+  .quote-block cite { display: block; margin-top: 0.6rem; font-family: 'Lato', sans-serif; font-size: 0.82rem; color: var(--muted); font-style: normal; letter-spacing: 0.05em; }
+
+  /* Lists */
+  .styled-list { list-style: none; padding: 0; }
+  .styled-list li { padding: 0.55rem 0 0.55rem 1.4rem; position: relative; border-bottom: 1px solid var(--border); font-size: 0.97rem; }
+  .styled-list li:last-child { border-bottom: none; }
+  .styled-list li::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 7px; height: 7px; border-radius: 50%; background: var(--rose); }
+
+  /* Steps */
+  .steps { counter-reset: step; }
+  .step { display: flex; gap: 1.25rem; padding: 1.1rem 0; border-bottom: 1px solid var(--border); }
+  .step:last-child { border-bottom: none; }
+  .step-num { counter-increment: step; min-width: 36px; height: 36px; background: var(--burgundy); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+  .step-num::before { content: counter(step); }
+  .step-body h4 { font-size: 1rem; color: var(--burgundy); margin-bottom: 0.3rem; }
+  .step-body p { font-size: 0.95rem; color: var(--brown); }
+
+  /* Script bank */
+  .script { background: var(--card); border-radius: 10px; padding: 1.4rem 1.5rem; margin-bottom: 1rem; border: 1px solid var(--border); }
+  .script-client { font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+  .script-says { font-style: italic; color: var(--burgundy); font-size: 1rem; margin-bottom: 0.9rem; border-left: 3px solid var(--rose); padding-left: 0.9rem; }
+  .script-response-label { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rose); margin-bottom: 0.3rem; }
+  .script-response { font-size: 0.97rem; color: var(--brown); }
+
+  /* Practice box */
+  .practice-box { background: linear-gradient(135deg, #fff8f4 0%, #faf5ee 100%); border: 1px solid #e8d5c8; border-radius: 12px; padding: 1.75rem; margin-bottom: 1.25rem; }
+  .practice-box h4 { color: var(--burgundy); font-size: 1.1rem; margin-bottom: 0.6rem; }
+  .practice-box p { font-size: 0.95rem; color: var(--brown); }
+
+  /* Divider image */
+  .divider-img { width: 100%; height: 300px; object-fit: cover; object-position: center 40%; display: block; }
+
+  /* Warning / note box */
+  .note-box { background: #fdf6f0; border: 1px solid #e2c9b8; border-radius: 10px; padding: 1.25rem 1.5rem; margin: 1.25rem 0; }
+  .note-box h4 { color: var(--burgundy); font-size: 1rem; margin-bottom: 0.5rem; }
+  .note-box p, .note-box li { font-size: 0.95rem; color: var(--brown); }
+
+  /* Table */
+  table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+  th { background: var(--burgundy); color: #fff; font-family: 'Lato', sans-serif; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.65rem 1rem; text-align: left; }
+  td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); font-size: 0.95rem; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #faf7f3; }
+
+  /* Interactive note sheet */
+  .form-section { background: var(--card); border-radius: 12px; padding: 2rem; box-shadow: 0 2px 12px rgba(74,55,40,0.07); margin-bottom: 1.5rem; }
+  .form-section h3 { font-size: 1.25rem; color: var(--burgundy); margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--border); }
+  .form-row { margin-bottom: 1.25rem; }
+  .form-row label { display: block; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+  .form-row input[type="text"], .form-row textarea { width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem 1rem; font-family: 'Lato', sans-serif; font-size: 0.95rem; color: var(--brown); background: var(--cream); resize: vertical; }
+  .form-row textarea { min-height: 80px; }
+  .form-row input:focus, .form-row textarea:focus { outline: none; border-color: var(--rose); box-shadow: 0 0 0 3px rgba(196,150,122,0.15); }
+  .checkbox-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .checkbox-label { display: flex; align-items: flex-start; gap: 0.65rem; cursor: pointer; font-size: 0.95rem; color: var(--brown); }
+  .checkbox-label input { margin-top: 3px; accent-color: var(--burgundy); flex-shrink: 0; }
+  .save-btn { background: var(--burgundy); color: #fff; border: none; border-radius: 8px; padding: 0.75rem 2rem; font-family: 'Lato', sans-serif; font-size: 0.9rem; letter-spacing: 0.08em; cursor: pointer; transition: background 0.2s; }
+  .save-btn:hover { background: #7a2f20; }
+  .save-status { font-size: 0.82rem; color: var(--muted); margin-top: 0.5rem; display: none; }
+
+  /* Journal */
+  .journal-prompt { background: var(--card); border-radius: 10px; padding: 1.4rem 1.5rem; margin-bottom: 1rem; border-left: 4px solid var(--rose); }
+  .journal-prompt p { font-size: 0.97rem; color: var(--brown); margin-bottom: 0.75rem; font-style: italic; }
+  .journal-prompt textarea { width: 100%; border: 1px solid var(--border); border-radius: 6px; padding: 0.65rem 0.9rem; font-family: 'Lato', sans-serif; font-size: 0.93rem; color: var(--brown); background: var(--cream); min-height: 90px; resize: vertical; }
+  .journal-prompt textarea:focus { outline: none; border-color: var(--rose); box-shadow: 0 0 0 3px rgba(196,150,122,0.15); }
+
+  /* Tag */
+  .tag { display: inline-block; background: rgba(92,35,24,0.08); color: var(--burgundy); border-radius: 20px; padding: 0.2rem 0.75rem; font-size: 0.8rem; letter-spacing: 0.05em; margin: 0.15rem; }
+
+  /* Shame response cards */
+  .response-card { background: var(--card); border-radius: 10px; padding: 1.3rem 1.5rem; border-top: 4px solid var(--rose); margin-bottom: 1rem; }
+  .response-card h4 { color: var(--burgundy); font-size: 1rem; margin-bottom: 0.4rem; }
+  .response-card p { font-size: 0.95rem; color: var(--brown); }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <img src="/fl-m7-cover.jpeg" alt="Leave Shame Behind">
+  <div class="hero-overlay">
+    <div class="hero-label">Foundations of Self &bull; Facilitator Lens &bull; Module Seven</div>
+    <h1>Leave Shame Behind</h1>
+    <p class="hero-sub">Holding sacred space when shame enters the room</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Opening Quotes -->
+  <div class="section">
+    <div class="section-label">Opening Reflection</div>
+    <div class="quote-block">
+      <p>"Shame is a soul-eating emotion."</p>
+      <cite>C.G. Jung</cite>
+    </div>
+    <div class="quote-block">
+      <p>"Shame is the most powerful, master emotion. It is the fear that we are not good enough."</p>
+      <cite>Brene Brown</cite>
+    </div>
+  </div>
+
+  <!-- Shame is Rarely Logical -->
+  <div class="section">
+    <div class="section-label">Understanding the Territory</div>
+    <div class="section-title">Shame Is Rarely Logical</div>
+    <p class="section-intro">Shame does not respond to reason. Before you can guide a client through it, you need to understand what you are actually meeting.</p>
+    <div class="card">
+      <h4 style="color:var(--burgundy);margin-bottom:1rem;">What Shame Actually Is</h4>
+      <ul class="styled-list">
+        <li>A deeply painful feeling that we are fundamentally flawed, broken, or unworthy of love and belonging</li>
+        <li>Not the same as guilt (which says "I did something bad") -- shame says "I am bad"</li>
+        <li>Often pre-verbal, rooted in early experiences before language was available</li>
+        <li>Manifests as fear of visibility, perfectionism, withdrawal, or aggression</li>
+        <li>Thrives in secrecy, silence, and judgement -- and dissolves in empathy</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Facilitator Lens -->
+  <div class="section">
+    <div class="section-label">Facilitator Lens</div>
+    <div class="section-title">How to Hold This in Session</div>
+    <p class="section-intro">Shame is fragile. The way you approach it determines whether the client can stay present with it, or whether it drives them deeper underground.</p>
+    <div class="card-grid">
+      <div class="practice-box">
+        <h4>Never Confront Directly</h4>
+        <p>Naming shame too early or too bluntly can cause the client to shut down completely. Invite curiosity rather than confrontation. Meet it sideways.</p>
+      </div>
+      <div class="practice-box">
+        <h4>Invite Curiosity</h4>
+        <p>Phrases like "I wonder..." or "What do you notice..." create safety. Shame cannot survive in an atmosphere of gentle, non-judgmental attention.</p>
+      </div>
+      <div class="practice-box">
+        <h4>Slow Everything Down</h4>
+        <p>When shame is present, the pace of the session needs to slow. The body is working hard. Give it time and space to breathe.</p>
+      </div>
+      <div class="practice-box">
+        <h4>Your Presence Is the Tool</h4>
+        <p>You cannot logic shame away. Your calm, compassionate, non-reactive presence is what creates the conditions for shame to soften. The client needs to feel safe being seen.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recognising Shame Triggers -->
+  <div class="section">
+    <div class="section-label">In the Room</div>
+    <div class="section-title">Recognising Shame Triggers</div>
+    <p class="section-intro">Shame often enters without being named. Learn to recognise it in the body, the voice, and the behaviour.</p>
+    <div class="card">
+      <h4 style="color:var(--burgundy);margin-bottom:1rem;">Physical Signs of Shame</h4>
+      <ul class="styled-list">
+        <li>Breath pause or shallow breathing</li>
+        <li>Downcast eyes, unable to hold your gaze</li>
+        <li>Body collapsing, shoulders rounding inward</li>
+        <li>An urge to hide, apologise, or disappear</li>
+        <li>Sudden perfectionism or self-criticism ("I'm being so silly")</li>
+        <li>Silence that feels heavier than usual</li>
+      </ul>
+    </div>
+    <div class="card" style="margin-top:1.25rem;">
+      <h4 style="color:var(--burgundy);margin-bottom:1rem;">What to Say When You Notice It</h4>
+      <ul class="styled-list">
+        <li>"Take your time. There is no rush here."</li>
+        <li>"You don't need to explain or justify anything."</li>
+        <li>"I notice your breath changed. Can we just pause for a moment?"</li>
+        <li>"You are safe to feel whatever is here."</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Shame Responses: Brene Brown -->
+  <div class="section">
+    <div class="section-label">Research Lens</div>
+    <div class="section-title">Three Ways Clients Leave Presence</div>
+    <p class="section-intro">Brene Brown identifies three shame responses. Recognising which one is active helps you meet the client where they actually are.</p>
+    <div class="response-card">
+      <h4>Move Away</h4>
+      <p>Withdrawing, hiding, keeping secrets, going silent. The client retreats inward and becomes hard to reach. They may minimise or shut down.</p>
+    </div>
+    <div class="response-card">
+      <h4>Move Toward</h4>
+      <p>Pleasing, appeasing, seeking approval, apologising constantly. The client may work very hard to be "good" in session -- to perform okayness or compliance.</p>
+    </div>
+    <div class="response-card">
+      <h4>Move Against</h4>
+      <p>Using shame as aggression -- deflecting with anger, blaming others, or becoming defensive. This can look like resistance but is often deep pain turned outward.</p>
+    </div>
+  </div>
+
+  <!-- Journaling Through Shame -->
+  <div class="section">
+    <div class="section-label">In-Session Tool</div>
+    <div class="section-title">Journaling Through Shame</div>
+    <p class="section-intro">These prompts are for the client to explore in writing, either during or between sessions. Each has a facilitator context note to guide how you introduce it.</p>
+    <div class="card">
+      <div class="steps">
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Where does shame live in your body?</h4>
+            <p><em>Facilitator note:</em> Ask the client to close their eyes and scan inward. Invite them to describe the sensation rather than the story. "What colour is it? What texture? Where exactly do you feel it?"</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>What story does shame tell you about yourself?</h4>
+            <p><em>Facilitator note:</em> This is about the core belief, not the event. Help the client distil it to its essence: "I am too much," "I am not enough," "I do not deserve..."</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>When did you first hear that story?</h4>
+            <p><em>Facilitator note:</em> Gently trace the origin. This is not to re-traumatise but to help the client see that the story has a source -- and therefore, it is not simply true.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Whose voice is it in the story?</h4>
+            <p><em>Facilitator note:</em> Often it is a parent, a teacher, a cultural message. Naming the source helps the client begin to separate themselves from it.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>What does the part of you that carries this shame most need to hear?</h4>
+            <p><em>Facilitator note:</em> This is a compassion bridge. You may offer a reflection here -- "What would you say to a child who felt this way?" -- to help bypass the inner critic.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>What would your life look like if this shame no longer ran the show?</h4>
+            <p><em>Facilitator note:</em> This opens the door to the new narrative. What becomes possible? Who do they become? This is a visioning question, not a pressure to fix.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>What one small act of self-compassion could you offer yourself today?</h4>
+            <p><em>Facilitator note:</em> End with something embodied and practical. Shame lives in abstraction; compassion needs to land in the body.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stepping Out of Shame -->
+  <div class="section">
+    <div class="section-label">Somatic Practice</div>
+    <div class="section-title">Stepping Out of Shame: Movement and Breath</div>
+    <p class="section-intro">This 7-step somatic practice helps the client physically move through and out of shame. Guide them through it slowly, allowing time between each step.</p>
+    <div class="card">
+      <div class="steps">
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Notice where shame is sitting in the body</h4>
+            <p>Invite the client to close their eyes and simply locate the sensation. No story, no analysis -- just: where is it?</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Name it without judgement</h4>
+            <p>"There is shame here." Not "I am shameful." The separation matters. We are naming a visitor, not claiming an identity.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Place one hand on the area of sensation</h4>
+            <p>Physical touch, even from oneself, communicates safety. This is a nervous system signal: "I am here. You are not alone."</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Take three slow, full breaths</h4>
+            <p>Exhale longer than you inhale. This activates the parasympathetic nervous system and signals the body that the threat has passed.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Soften the area where shame is held</h4>
+            <p>Imagine breathing warmth into it. If helpful, the client can gently move the body -- roll the shoulders, open the chest, lift the gaze.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Whisper or silently offer a compassion phrase</h4>
+            <p>"I see you. You are not broken. You are human." Allow it to land rather than rushing past it.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Return to the room</h4>
+            <p>Gently open the eyes. Feel the chair, feel the ground. Notice what has shifted -- even slightly. Invite the client to name one thing that feels different.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Divider image -->
+  <img src="/fl-m7-divider.jpeg" alt="Reconnection and healing" class="divider-img">
+
+  <!-- Validation Practice -->
+  <div class="section">
+    <div class="section-label">Core Practice</div>
+    <div class="section-title">The Power of Validation</div>
+    <p class="section-intro">Validation is not agreement -- it is acknowledgement. It says: "Your experience makes sense. I am not afraid of what you are carrying." This alone can begin to dissolve shame.</p>
+    <div class="card">
+      <h4 style="color:var(--burgundy);margin-bottom:1.2rem;">The Validation Practice: Three Moves</h4>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Notice</h4>
+            <p>Name what you are observing without interpretation. "I notice you went quiet then." "I see your jaw tightening." This shows the client they are truly being seen.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Affirm</h4>
+            <p>Acknowledge that the feeling makes sense given their experience. "Of course you feel that way. Anyone who had been through what you have been through would feel this."</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Reassure</h4>
+            <p>Bring the client back to safety in the present moment. "You are here now. You made it through. And you do not have to carry this alone."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sacred Presence Practice -->
+  <div class="section">
+    <div class="section-label">When Shame Arises in Session</div>
+    <div class="section-title">Sacred Presence Practice</div>
+    <p class="section-intro">This is the practice you return to whenever shame enters the room and you need to anchor the client -- and yourself -- in safety.</p>
+    <div class="card">
+      <div class="steps">
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Slow the pace</h4>
+            <p>Say nothing for a moment. Let silence do the work. Shame often needs space before words can reach it.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Soften your own body</h4>
+            <p>Relax your face, your shoulders. Your nervous system regulates theirs. If you hold tension, they hold tension.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Make gentle eye contact</h4>
+            <p>Not intense, not demanding. Soft, warm, available. Let your eyes say: "I am not afraid of what you are showing me."</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Name without assumption</h4>
+            <p>"Something shifted just then. Would you like to stay with it, or would you prefer to move on?" Always give the client choice.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Offer a grounding anchor</h4>
+            <p>"Can you feel your feet on the floor?" Simple, embodied, immediate. This brings the client back into the present.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Reflect without fixing</h4>
+            <p>Resist the urge to make it better. Witness instead. "I hear how much pain is here." Full stop. No advice. No reassurance that rushes past the feeling.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Close with connection</h4>
+            <p>"You didn't have to show me that. I'm glad you did. You are safe here." Let them know that being seen -- truly seen -- did not change how you regard them.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- When Shame Shows Up -->
+  <div class="section">
+    <div class="section-label">Facilitator Reference</div>
+    <div class="section-title">When Shame Shows Up: What to Do</div>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>What You See</th><th>What It May Be</th><th>How to Respond</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Breath pause, freeze</td>
+            <td>Shame activating the freeze response</td>
+            <td>Slow down. Invite breath. Say nothing yet.</td>
+          </tr>
+          <tr>
+            <td>Downcast eyes, urge to hide</td>
+            <td>Moving away (Brene Brown)</td>
+            <td>Soften your presence. Do not demand eye contact. Wait.</td>
+          </tr>
+          <tr>
+            <td>Constant apologising, pleasing</td>
+            <td>Moving toward (Brene Brown)</td>
+            <td>Gently interrupt. "You have nothing to apologise for here."</td>
+          </tr>
+          <tr>
+            <td>Defensiveness, deflection</td>
+            <td>Moving against (Brene Brown)</td>
+            <td>Stay regulated. Do not match the energy. Hold the space.</td>
+          </tr>
+          <tr>
+            <td>Perfectionism or self-criticism</td>
+            <td>Shame masked as high standards</td>
+            <td>"What would it mean if that weren't true?" Create a crack in the story.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box" style="margin-top:1.25rem;">
+      <h4>When to Pause and Refer</h4>
+      <p>If shame is clearly rooted in trauma that is beyond the scope of your work, or if the client becomes dysregulated in a way you cannot safely hold, honour the boundary of your role. Have a referral pathway ready. This is not failure -- it is good facilitating.</p>
+    </div>
+  </div>
+
+  <!-- Script Bank -->
+  <div class="section">
+    <div class="section-label">Script Bank</div>
+    <div class="section-title">What to Say When Shame Enters the Room</div>
+    <p class="section-intro">These are not scripts to memorise but possibilities to have nearby. Use them as starting points, then follow the client's lead.</p>
+
+    <div class="script">
+      <div class="script-client">Client says</div>
+      <div class="script-says">"I'm sorry, I'm being silly."</div>
+      <div class="script-response-label">You might say</div>
+      <div class="script-response">"There is nothing to apologise for. What you're feeling is real, and it matters. Let's just stay with it for a moment."</div>
+    </div>
+
+    <div class="script">
+      <div class="script-client">Client says</div>
+      <div class="script-says">"I shouldn't feel this way."</div>
+      <div class="script-response-label">You might say</div>
+      <div class="script-response">"That makes perfect sense given what you've been through. Your feelings are not mistakes -- they are information. Can we get curious about what this one is trying to tell you?"</div>
+    </div>
+
+    <div class="script">
+      <div class="script-client">Client says</div>
+      <div class="script-says">"I'm too much. I'm not enough."</div>
+      <div class="script-response-label">You might say</div>
+      <div class="script-response">"You are safe. You are seen. And you are not too much for this space. Let's take a breath together and just be with that for a moment."</div>
+    </div>
+
+    <div class="script">
+      <div class="script-client">Client says</div>
+      <div class="script-says">"I don't want you to see me like this."</div>
+      <div class="script-response-label">You might say</div>
+      <div class="script-response">"I'm not going anywhere. What I see is someone being incredibly brave. You don't have to manage how I see you in here."</div>
+    </div>
+
+    <div class="script">
+      <div class="script-client">Client says</div>
+      <div class="script-says">"It's my fault. I should have known better."</div>
+      <div class="script-response-label">You might say</div>
+      <div class="script-response">"Notice if you feel pulled to hide or fix that thought. What if we just sat with it for a moment without trying to resolve it yet? What is underneath the 'I should have known'?"</div>
+    </div>
+
+    <div class="script">
+      <div class="script-client">Client says</div>
+      <div class="script-says">"I keep overthinking it."</div>
+      <div class="script-response-label">You might say</div>
+      <div class="script-response">"Let's take a breath together and drop out of the head for a moment. Where do you feel this in your body right now? Let's start there."</div>
+    </div>
+
+    <div class="script">
+      <div class="script-client">Client says</div>
+      <div class="script-says">"That doesn't even make sense."</div>
+      <div class="script-response-label">You might say</div>
+      <div class="script-response">"It doesn't need to make sense yet. Feelings often don't have logic -- and that's okay. Can we just let it be here for a moment without needing to understand it?"</div>
+    </div>
+
+    <div class="script">
+      <div class="script-client">Client cries, goes silent, body collapses</div>
+      <div class="script-says">(non-verbal)</div>
+      <div class="script-response-label">You might say</div>
+      <div class="script-response">"You are not alone in this. I'm right here. Take all the time you need. This is safe."</div>
+    </div>
+  </div>
+
+  <!-- Integration -->
+  <div class="section">
+    <div class="section-label">Integration and Reflection</div>
+    <div class="section-title">Closing the Session</div>
+    <div class="card-grid">
+      <div class="practice-box">
+        <h4>Signs of Shift</h4>
+        <ul class="styled-list" style="margin-top:0.5rem;">
+          <li>Breath softens or deepens</li>
+          <li>Client speaks a new truth aloud</li>
+          <li>Body posture opens</li>
+          <li>Tears of relief rather than collapse</li>
+          <li>Client makes eye contact and stays present</li>
+        </ul>
+      </div>
+      <div class="practice-box">
+        <h4>Client Practices Between Sessions</h4>
+        <ul class="styled-list" style="margin-top:0.5rem;">
+          <li>Daily compassion phrase (morning or evening)</li>
+          <li>Journaling through the shame prompts</li>
+          <li>Movement and breath practice when shame arises</li>
+          <li>Reaching out rather than retreating when overwhelmed</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Facilitator Self-Inquiry -->
+  <div class="section">
+    <div class="section-label">Facilitator Reflection</div>
+    <div class="section-title">Leaving Shame Behind -- Your Own Work</div>
+    <p class="section-intro">You cannot take a client somewhere you have never been willing to go yourself. These questions are for your own reflection, not for session use.</p>
+    <div class="card">
+      <ul class="styled-list">
+        <li>Where does shame still live in your own story? What shape does it take?</li>
+        <li>What happens in your body when a client expresses deep shame? What do you notice in yourself?</li>
+        <li>Whose voice is in your own shame narrative -- and when did you first hear it?</li>
+        <li>How do you tend to respond when you feel shame? Do you move away, toward, or against?</li>
+        <li>What do you most need to hear when shame arises in you -- and can you offer that to yourself?</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Holding Space Reflection -->
+  <div class="section">
+    <div class="section-label">Facilitator Reflection</div>
+    <div class="section-title">Holding Space for Shame</div>
+    <div class="card">
+      <ul class="styled-list">
+        <li>What did you notice in the client's body when shame was present?</li>
+        <li>How did your own nervous system respond? Were you regulated throughout?</li>
+        <li>Did you feel the urge to fix, rescue, or move past the shame quickly? What happened?</li>
+        <li>What felt most natural to offer -- and what felt harder?</li>
+        <li>What would you do differently next time, and what would you do exactly the same?</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Realigning in Relationships -->
+  <div class="section">
+    <div class="section-label">Beyond the Session</div>
+    <div class="section-title">Realigning in Relationships</div>
+    <p class="section-intro">Shame does not live only in the therapy room -- it shapes every relationship the client moves through. These questions help them connect the internal work to their relational life.</p>
+    <div class="card">
+      <ul class="styled-list">
+        <li>Where in your relationships do you hide, perform, or shrink to manage how others see you?</li>
+        <li>What would it look like to let one person truly see you -- without editing or apologising?</li>
+        <li>What relationship in your life most needs you to stop carrying shame into it?</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Interactive Session Note Sheet -->
+  <div class="section">
+    <div class="section-label">Interactive Tool</div>
+    <div class="section-title">Session Note Sheet</div>
+    <p class="section-intro">Use this during or after session. Notes save automatically to this device.</p>
+
+    <div class="form-section">
+      <h3>Session Details</h3>
+      <div class="card-grid">
+        <div class="form-row">
+          <label>Client Initials</label>
+          <input type="text" id="fl7_initials" placeholder="e.g. J.S." oninput="fl7Save()">
+        </div>
+        <div class="form-row">
+          <label>Date</label>
+          <input type="text" id="fl7_date" placeholder="dd/mm/yyyy" oninput="fl7Save()">
+        </div>
+        <div class="form-row">
+          <label>Session Number</label>
+          <input type="text" id="fl7_session_num" placeholder="e.g. 7" oninput="fl7Save()">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Shame in the Session</h3>
+      <div class="form-row">
+        <label>Where shame showed up in the body / breath</label>
+        <textarea id="fl7_shame_body" placeholder="Describe the physical signs you observed..." oninput="fl7Save()"></textarea>
+      </div>
+      <div class="form-row">
+        <label>The shame pattern that showed up (Brene Brown)</label>
+        <div class="checkbox-group">
+          <label class="checkbox-label"><input type="checkbox" id="fl7_move_away" onchange="fl7Save()"> Move away (withdrawing, hiding, silence)</label>
+          <label class="checkbox-label"><input type="checkbox" id="fl7_move_toward" onchange="fl7Save()"> Move toward (pleasing, appeasing, apologising)</label>
+          <label class="checkbox-label"><input type="checkbox" id="fl7_move_against" onchange="fl7Save()"> Move against (deflecting, defensiveness, anger)</label>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>The story shame told</label>
+        <textarea id="fl7_shame_story" placeholder="What was the core belief or message?" oninput="fl7Save()"></textarea>
+      </div>
+      <div class="form-row">
+        <label>The validation practised</label>
+        <textarea id="fl7_validation" placeholder="What did you notice, affirm, or reassure?" oninput="fl7Save()"></textarea>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Signs of Release</h3>
+      <div class="checkbox-group">
+        <label class="checkbox-label"><input type="checkbox" id="fl7_tears" onchange="fl7Save()"> Tears or deeper breath</label>
+        <label class="checkbox-label"><input type="checkbox" id="fl7_laughter" onchange="fl7Save()"> Laughter or lightness</label>
+        <label class="checkbox-label"><input type="checkbox" id="fl7_jaw" onchange="fl7Save()"> Softer jaw or shoulders</label>
+        <label class="checkbox-label"><input type="checkbox" id="fl7_presence" onchange="fl7Save()"> Stayed in presence throughout</label>
+        <label class="checkbox-label"><input type="checkbox" id="fl7_new_truth" onchange="fl7Save()"> Spoke a new truth aloud</label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Closing Notes</h3>
+      <div class="form-row">
+        <label>Their new truth (what shifted)</label>
+        <textarea id="fl7_new_truth_text" placeholder="What did they name as their new truth or insight?" oninput="fl7Save()"></textarea>
+      </div>
+      <div class="form-row">
+        <label>What to reflect back next session</label>
+        <textarea id="fl7_next_session" placeholder="Themes, openings, or threads to follow..." oninput="fl7Save()"></textarea>
+      </div>
+      <div class="form-row">
+        <label>Facilitator notes (your own observations)</label>
+        <textarea id="fl7_facilitator_notes" placeholder="What did you notice in yourself? What would you do differently?" oninput="fl7Save()"></textarea>
+      </div>
+      <button class="save-btn" onclick="fl7SaveManual()">Save Notes</button>
+      <div class="save-status" id="fl7_save_status">Notes saved.</div>
+    </div>
+  </div>
+
+  <!-- Journal -->
+  <div class="section">
+    <div class="section-label">Facilitator Journal</div>
+    <div class="section-title">Your Reflection After Session</div>
+    <p class="section-intro">These prompts are for you, not the client. Use them to process what arose, integrate what you learned, and return to yourself after holding heavy work.</p>
+
+    <div class="journal-prompt">
+      <p>What did you feel in your own body when shame entered the session today? Where did it land?</p>
+      <textarea id="fl7_j1" placeholder="Your reflection..." oninput="fl7Save()"></textarea>
+    </div>
+    <div class="journal-prompt">
+      <p>Was there a moment when you wanted to fix, rescue, or move the client past the shame quickly? What happened in you?</p>
+      <textarea id="fl7_j2" placeholder="Your reflection..." oninput="fl7Save()"></textarea>
+    </div>
+    <div class="journal-prompt">
+      <p>What is one thing you are taking away from today's session -- for your own relationship with shame?</p>
+      <textarea id="fl7_j3" placeholder="Your reflection..." oninput="fl7Save()"></textarea>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+const FL7_KEY = 'fl_m7_notes';
+
+function fl7GetData() {
+  return {
+    initials: document.getElementById('fl7_initials').value,
+    date: document.getElementById('fl7_date').value,
+    session_num: document.getElementById('fl7_session_num').value,
+    shame_body: document.getElementById('fl7_shame_body').value,
+    move_away: document.getElementById('fl7_move_away').checked,
+    move_toward: document.getElementById('fl7_move_toward').checked,
+    move_against: document.getElementById('fl7_move_against').checked,
+    shame_story: document.getElementById('fl7_shame_story').value,
+    validation: document.getElementById('fl7_validation').value,
+    tears: document.getElementById('fl7_tears').checked,
+    laughter: document.getElementById('fl7_laughter').checked,
+    jaw: document.getElementById('fl7_jaw').checked,
+    presence: document.getElementById('fl7_presence').checked,
+    new_truth: document.getElementById('fl7_new_truth').checked,
+    new_truth_text: document.getElementById('fl7_new_truth_text').value,
+    next_session: document.getElementById('fl7_next_session').value,
+    facilitator_notes: document.getElementById('fl7_facilitator_notes').value,
+    j1: document.getElementById('fl7_j1').value,
+    j2: document.getElementById('fl7_j2').value,
+    j3: document.getElementById('fl7_j3').value,
+  };
+}
+
+function fl7SetData(d) {
+  if (!d) return;
+  if (d.initials !== undefined) document.getElementById('fl7_initials').value = d.initials;
+  if (d.date !== undefined) document.getElementById('fl7_date').value = d.date;
+  if (d.session_num !== undefined) document.getElementById('fl7_session_num').value = d.session_num;
+  if (d.shame_body !== undefined) document.getElementById('fl7_shame_body').value = d.shame_body;
+  if (d.move_away !== undefined) document.getElementById('fl7_move_away').checked = d.move_away;
+  if (d.move_toward !== undefined) document.getElementById('fl7_move_toward').checked = d.move_toward;
+  if (d.move_against !== undefined) document.getElementById('fl7_move_against').checked = d.move_against;
+  if (d.shame_story !== undefined) document.getElementById('fl7_shame_story').value = d.shame_story;
+  if (d.validation !== undefined) document.getElementById('fl7_validation').value = d.validation;
+  if (d.tears !== undefined) document.getElementById('fl7_tears').checked = d.tears;
+  if (d.laughter !== undefined) document.getElementById('fl7_laughter').checked = d.laughter;
+  if (d.jaw !== undefined) document.getElementById('fl7_jaw').checked = d.jaw;
+  if (d.presence !== undefined) document.getElementById('fl7_presence').checked = d.presence;
+  if (d.new_truth !== undefined) document.getElementById('fl7_new_truth').checked = d.new_truth;
+  if (d.new_truth_text !== undefined) document.getElementById('fl7_new_truth_text').value = d.new_truth_text;
+  if (d.next_session !== undefined) document.getElementById('fl7_next_session').value = d.next_session;
+  if (d.facilitator_notes !== undefined) document.getElementById('fl7_facilitator_notes').value = d.facilitator_notes;
+  if (d.j1 !== undefined) document.getElementById('fl7_j1').value = d.j1;
+  if (d.j2 !== undefined) document.getElementById('fl7_j2').value = d.j2;
+  if (d.j3 !== undefined) document.getElementById('fl7_j3').value = d.j3;
+}
+
+let fl7Timer = null;
+function fl7Save() {
+  clearTimeout(fl7Timer);
+  fl7Timer = setTimeout(() => {
+    localStorage.setItem(FL7_KEY, JSON.stringify(fl7GetData()));
+  }, 600);
+}
+
+function fl7SaveManual() {
+  localStorage.setItem(FL7_KEY, JSON.stringify(fl7GetData()));
+  const s = document.getElementById('fl7_save_status');
+  s.style.display = 'block';
+  s.textContent = 'Notes saved at ' + new Date().toLocaleTimeString();
+  setTimeout(() => { s.style.display = 'none'; }, 3000);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(FL7_KEY));
+    fl7SetData(saved);
+  } catch(e) {}
+});
+</script>
+</body>
+</html>
