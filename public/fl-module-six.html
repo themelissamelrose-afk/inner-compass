@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FL Module 6 | Shift from Blame to Self-Responsibility | Inner Compass</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #faf5ee; font-family: 'Lato', sans-serif; color: #4a3728; }
+    .container { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+
+    .brand { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 10px; }
+    .module-tag { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #9a7d6e; margin-bottom: 18px; }
+
+    .cover { margin-bottom: 48px; }
+    .cover-img { width: 100%; height: 320px; object-fit: cover; border-radius: 20px; margin-bottom: 32px; }
+    h1 { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: #5c2318; line-height: 1.25; margin-bottom: 10px; }
+    .subtitle { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #9a7d6e; font-style: italic; margin-bottom: 20px; }
+    .divider { width: 56px; height: 2px; background: #c4967a; margin: 20px 0; }
+    .opening-quote { font-family: 'Playfair Display', serif; font-size: 1.08rem; color: #5c2318; line-height: 1.75; font-style: italic; border-left: 3px solid #c4967a; padding-left: 20px; margin: 24px 0; }
+
+    .section-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 8px; display: block; }
+    h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #5c2318; margin-bottom: 16px; }
+    h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: #5c2318; margin-bottom: 10px; }
+
+    .content-card { background: #fff; border-radius: 20px; padding: 32px 36px; box-shadow: 0 4px 28px rgba(92,35,24,0.07); margin-bottom: 28px; }
+    .tinted-card { background: #f9f3eb; border-radius: 16px; padding: 24px 28px; margin: 18px 0; }
+
+    p { font-size: 0.96rem; line-height: 1.9; color: #4a3728; margin-bottom: 14px; }
+    p:last-child { margin-bottom: 0; }
+
+    .insight-box { background: #f9f3eb; border-left: 3px solid #c4967a; border-radius: 0 12px 12px 0; padding: 18px 22px; margin: 20px 0; }
+    .insight-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 8px; display: block; }
+    .insight-box p { font-size: 0.91rem; font-style: italic; }
+
+    .num-list { list-style: none; display: flex; flex-direction: column; gap: 18px; margin: 16px 0; }
+    .num-list li { display: flex; gap: 16px; align-items: flex-start; }
+    .num-dot { width: 32px; height: 32px; border-radius: 50%; background: #f2e8d9; border: 1.5px solid #c4967a; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 0.85rem; color: #5c2318; margin-top: 2px; }
+    .num-content h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; margin-bottom: 5px; }
+    .num-content p { font-size: 0.93rem; }
+
+    .lang-quote { background: #f9f3eb; border-radius: 12px; padding: 16px 20px; margin: 10px 0; font-family: 'Playfair Display', serif; font-size: 0.98rem; color: #5c2318; font-style: italic; line-height: 1.7; }
+
+    .hold-block { margin: 18px 0; }
+    .hold-row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; padding: 12px 16px; background: #f9f3eb; border-radius: 10px; }
+    .hold-dot { width: 8px; height: 8px; border-radius: 50%; background: #c4967a; flex-shrink: 0; margin-top: 7px; }
+    .hold-row p { font-size: 0.91rem; margin: 0; }
+
+    .breath-step { background: #fff; border: 1.5px solid #e8ddd3; border-radius: 14px; padding: 16px 20px; margin: 10px 0; display: flex; gap: 14px; align-items: flex-start; }
+    .bs-num { width: 28px; height: 28px; border-radius: 50%; background: #5c2318; color: #faf5ee; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 0.8rem; flex-shrink: 0; margin-top: 2px; }
+    .breath-step p { font-size: 0.93rem; margin: 0; }
+
+    .observe-step { background: #f9f3eb; border-radius: 14px; padding: 18px 22px; margin: 10px 0; }
+    .observe-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 6px; display: block; }
+    .observe-step p { font-size: 0.91rem; }
+
+    .blame-box { background: #fff; border-radius: 14px; padding: 18px 22px; margin: 10px 0; border-left: 3px solid #9a7d6e; }
+    .blame-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #9a7d6e; margin-bottom: 6px; display: block; }
+    .blame-box p { font-size: 0.91rem; }
+
+    .script-exchange { background: #fff; border-radius: 14px; padding: 20px 24px; margin: 12px 0; border: 1px solid #e8ddd3; }
+    .script-says { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #9a7d6e; margin-bottom: 6px; display: block; }
+    .script-client { font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; margin-bottom: 12px; font-style: italic; }
+    .script-you { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 6px; display: block; }
+    .script-response { font-size: 0.93rem; line-height: 1.8; color: #4a3728; }
+
+    .integration-item { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+    .int-dot { width: 10px; height: 10px; border-radius: 50%; background: #c4967a; flex-shrink: 0; margin-top: 6px; }
+    .integration-item p { font-size: 0.93rem; margin: 0; }
+
+    .divider-img { width: 100%; height: 200px; object-fit: cover; border-radius: 16px; margin: 32px 0; }
+
+    .session-note-card { background: #fff; border-radius: 20px; padding: 36px; box-shadow: 0 4px 28px rgba(92,35,24,0.07); margin-bottom: 28px; }
+    .note-row { margin-bottom: 24px; }
+    .note-row:last-child { margin-bottom: 0; }
+    .note-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 6px; display: block; }
+    .note-hint { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: #5c2318; margin-bottom: 10px; font-style: italic; }
+    .note-row input[type="text"] { width: 100%; border: 1.5px solid #e8ddd3; border-radius: 10px; padding: 12px 16px; font-family: 'Lato', sans-serif; font-size: 0.93rem; color: #4a3728; background: #fdf9f5; transition: border-color 0.2s; }
+    .note-row input[type="text"]:focus { outline: none; border-color: #c4967a; background: #fff; }
+    textarea { width: 100%; min-height: 110px; border: 1.5px solid #e8ddd3; border-radius: 12px; padding: 16px; font-family: 'Lato', sans-serif; font-size: 0.93rem; line-height: 1.75; color: #4a3728; background: #fdf9f5; resize: vertical; transition: border-color 0.2s; }
+    textarea:focus { outline: none; border-color: #c4967a; background: #fff; }
+    .save-hint { font-size: 0.75rem; color: #9a7d6e; margin-top: 6px; }
+
+    .checkin-item { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+    .checkin-box { width: 20px; height: 20px; border: 1.5px solid #c4967a; border-radius: 4px; flex-shrink: 0; margin-top: 2px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
+    .checkin-box.checked { background: #c4967a; }
+    .checkin-box.checked::after { content: '✓'; color: #fff; font-size: 12px; line-height: 1; }
+    .checkin-item p { font-size: 0.93rem; line-height: 1.7; }
+
+    .journal-card { background: #fff; border-radius: 20px; padding: 36px; box-shadow: 0 4px 28px rgba(92,35,24,0.07); margin-bottom: 28px; }
+    .q-block { margin-bottom: 32px; }
+    .q-block:last-child { margin-bottom: 0; }
+    .q-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 8px; display: block; }
+    .q-text { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: #5c2318; line-height: 1.6; margin-bottom: 12px; }
+
+    .closing-card { background: #5c2318; border-radius: 20px; padding: 40px 36px; color: #faf5ee; margin-bottom: 28px; }
+    .closing-card .section-label { color: #c4967a; }
+    .closing-card h2 { color: #fff; }
+    .closing-card p { color: #e8d8cc; }
+    .closing-quote { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #fff; font-style: italic; line-height: 1.75; margin-top: 20px; border-top: 1px solid rgba(196,150,122,0.3); padding-top: 20px; }
+
+    .bottom-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 48px; flex-wrap: wrap; gap: 14px; }
+    .print-btn { background: none; border: 1.5px solid #c4967a; color: #5c2318; border-radius: 30px; padding: 11px 26px; font-family: 'Lato', sans-serif; font-size: 0.85rem; letter-spacing: 0.05em; cursor: pointer; transition: all 0.2s; }
+    .print-btn:hover { background: #c4967a; color: #fff; }
+    .nav-link { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: #c4967a; text-decoration: none; }
+    .nav-link:hover { color: #5c2318; }
+
+    @media print {
+      body { background: #fff; }
+      .bottom-bar, textarea { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="brand">Inner Compass · Melissa Melrose</div>
+  <div class="module-tag">Foundations of Self · Facilitator Lens · Module Six</div>
+
+  <!-- Cover -->
+  <div class="cover">
+    <img src="/fl-m6-cover.jpeg" alt="" class="cover-img">
+    <h1>Shift from Blame<br>to Self-Responsibility</h1>
+    <div class="subtitle">The Facilitator Lens</div>
+    <div class="divider"></div>
+    <div class="opening-quote">
+      "Your task is not to seek for love, but merely to seek and find all the barriers within yourself that you have built against it."<br>
+      <span style="font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; font-style: normal; color: #9a7d6e;">Rumi</span>
+    </div>
+  </div>
+
+  <!-- From Reaction to Responsibility -->
+  <div class="content-card">
+    <span class="section-label">Foundation</span>
+    <h2>From Reaction to Responsibility</h2>
+    <p>In this module, we move from reaction to responsibility, from the story of who hurt me to the power of how I respond now.</p>
+    <p>Through the Foundations of Self journey, your clients have already begun to see their patterns, reconnect to their body, and bring unconscious beliefs into awareness. Now they reach the pivotal stage where healing becomes empowerment: the shift from blame to self-responsibility.</p>
+    <p>This is where love returns, not as a concept, but as an embodied frequency. By the time clients reach this stage, they have revealed and felt parts of themselves once hidden or protected. Your role as facilitator is to help them integrate these discoveries with compassion, to transmute shame and blame into responsibility and self-love.</p>
+    <div class="tinted-card">
+      <p>This is one of the most emotionally charged modules of Foundations of Self. It asks the client to take ownership of their inner world without collapsing into guilt or self-judgement. <strong>Responsibility is not self-blame. It is self-freedom.</strong></p>
+    </div>
+    <h3 style="margin-top: 22px; margin-bottom: 14px;">Your Role</h3>
+    <div class="hold-block">
+      <div class="hold-row"><div class="hold-dot"></div><p>Create safety as they face the shadow of blame and shame.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Guide them toward understanding, not analysis.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Model compassion and neutrality so they can feel safe to be imperfect.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Encourage emotional regulation and grounding after deep realisations.</p></div>
+    </div>
+  </div>
+
+  <!-- The Return to Love -->
+  <div class="content-card">
+    <span class="section-label">The Heart of This Work</span>
+    <h2>The Return to Love</h2>
+    <p>Through the process of observation, reconnection, and regulation, your client begins to remember who they are beneath the defences. Love is not something they must find outside of themselves. It is what remains when all the barriers dissolve.</p>
+    <p>When a client begins to open their heart again, they often meet fear: fear of being hurt, fear of not being enough, fear of losing control. Your attuned presence helps them see that love and safety can coexist in the body.</p>
+    <div class="tinted-card">
+      <p style="margin-bottom: 10px;"><strong>Facilitator reminders:</strong></p>
+      <p style="margin-bottom: 8px;">Keep your energy soft and grounded. Love can feel confronting when the body is used to protection.</p>
+      <p style="margin-bottom: 8px;">Invite the client to locate love physically: warmth in the heart, ease in the chest, relaxation in the jaw.</p>
+      <p>Encourage them to breathe into that space and expand it gently.</p>
+    </div>
+  </div>
+
+  <!-- Addressing Blame and Shame -->
+  <div class="content-card">
+    <span class="section-label">Understanding the Pattern</span>
+    <h2>Addressing Blame and Shame</h2>
+    <p>Blame and shame are protective mechanisms born from pain. They keep clients from feeling their deeper vulnerability, the grief, fear, or unworthiness beneath.</p>
+    <p>When someone blames others, they project outward what they cannot yet hold within. When they blame themselves, they internalise that projection and create self-punishment. Both are rooted in disconnection.</p>
+
+    <h3 style="margin-top: 20px; margin-bottom: 14px;">Facilitator Focus</h3>
+    <div class="hold-block">
+      <div class="hold-row"><div class="hold-dot"></div><p>Validate that blame once served a purpose. It helped them survive emotionally.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Separate the behaviour from the being: "You learned to protect yourself through blame. It doesn't define who you are."</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Use curiosity, not confrontation: "What part of you feels unsafe to hold this feeling?"</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Gently redirect from external focus to internal awareness: "What does this moment bring up inside your body?"</p></div>
+    </div>
+    <div class="insight-box">
+      <span class="insight-label">Always Remember</span>
+      <p>Bring them back to the present moment and ask for the first thing that comes into their mind. Never shame what comes up. It is not logical, and it does not need to be.</p>
+    </div>
+  </div>
+
+  <!-- Moving from Blame to Self-Responsibility -->
+  <div class="content-card">
+    <span class="section-label">The Pivotal Shift</span>
+    <h2>Moving from Blame to Self-Responsibility</h2>
+    <p>This is the pivotal transformation, where the client moves from victimhood to self-empowerment. Blame says, "It's their fault." Responsibility says, "I can choose how I meet this." This shift is not mental. It is embodied. It requires nervous system regulation, awareness, and compassion.</p>
+
+    <h3 style="margin-top: 20px; margin-bottom: 12px;">Long-Term Impacts of Chronic Blame</h3>
+    <div class="tinted-card">
+      <p style="margin-bottom: 8px;">Depression, heaviness, and fatigue.</p>
+      <p style="margin-bottom: 8px;">Emotional reactivity or over-responsibility.</p>
+      <p style="margin-bottom: 8px;">Victimhood or powerlessness.</p>
+      <p style="margin-bottom: 8px;">Lack of empathy, trust, or resilience.</p>
+      <p>Disconnection from one's body and intuition.</p>
+    </div>
+    <p style="margin-top: 16px;">When you help a client release the energy of blame, they begin to access emotional flexibility and choice. They no longer live in reaction. They respond from presence.</p>
+    <div class="insight-box">
+      <span class="insight-label">Brene Brown</span>
+      <p>"Blame is the discharging of discomfort and pain. Accountability is the doorway to freedom."</p>
+    </div>
+  </div>
+
+  <!-- Facilitator Language -->
+  <div class="content-card">
+    <span class="section-label">Language</span>
+    <h2>Facilitator Language</h2>
+    <p>When guiding a client through blame or projection, use phrases that create safety and choice. Always leave a pause after you speak. These are starting points, not lines to recite.</p>
+    <div class="lang-quote">"It's okay to feel this anger. Let's stay curious about what's beneath it."</div>
+    <div class="lang-quote">"Notice what happens in your body when you tell that story."</div>
+    <div class="lang-quote">"Can you bring your awareness inward and see what this reaction is protecting?"</div>
+    <div class="lang-quote">"There's no shame in what you're feeling. This is your body showing you where love wants to return."</div>
+    <div class="lang-quote">"You can hold compassion and accountability at the same time."</div>
+  </div>
+
+  <!-- Projection and the Pain Body -->
+  <div class="content-card">
+    <span class="section-label">The Teaching</span>
+    <h2>Projection and the Pain Body</h2>
+    <p>Eckhart Tolle teaches that when our consciousness is directed outward, we project our inner pain onto the world. This projection is what he calls the pain body: emotional energy that seeks release through blame, control, or conflict.</p>
+    <p>As facilitators, our work is to guide the client from projection to presence.</p>
+
+    <h3 style="margin-top: 20px; margin-bottom: 14px;">When They Notice Themselves Blaming</h3>
+    <div class="hold-block">
+      <div class="hold-row"><div class="hold-dot"></div><p>Invite them to pause and breathe.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Ask: "What sensation is underneath this?"</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Help them feel rather than analyse.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Anchor them back into the body: "Stay here. Feel. Breathe."</p></div>
+    </div>
+    <div class="tinted-card">
+      <p>Through presence, the emotional charge begins to dissolve naturally. They realise that the external trigger was never the true cause. It was the invitation to feel what was unresolved within.</p>
+    </div>
+  </div>
+
+  <!-- Emotional Addiction -->
+  <div class="content-card">
+    <span class="section-label">Going Deeper</span>
+    <h2>The Facilitator Lens on Emotional Addiction</h2>
+    <p>Many clients are unconsciously addicted to familiar emotional states: anger, guilt, chaos, or blame. These emotions create biochemical patterns in the nervous system that feel normal.</p>
+    <p>When they begin to step out of blame, they may feel empty, bored, or disoriented. Reassure them that this is a natural recalibration. Their system is learning to rest in peace instead of drama.</p>
+    <div class="tinted-card">
+      <p style="margin-bottom: 10px;"><strong>Encourage awareness through these reflection questions:</strong></p>
+      <p style="margin-bottom: 8px;">"What emotion feels most familiar when I am triggered?"</p>
+      <p style="margin-bottom: 8px;">"What part of me benefits from staying in this pattern?"</p>
+      <p>"What would peace feel like instead?"</p>
+    </div>
+    <div class="insight-box">
+      <span class="insight-label">Remember</span>
+      <p>If a client says "That doesn't even make sense," that is okay. Ask for the first thing that comes into their mind and never shame what comes up.</p>
+    </div>
+  </div>
+
+  <!-- Breath and Body Reset -->
+  <div class="content-card">
+    <span class="section-label">Regulation Tool</span>
+    <h2>Presence Practice: Breath and Body Reset</h2>
+    <p>A short regulation tool to guide clients back into the body during reactivity. Use this whenever the nervous system activates during a session.</p>
+    <div class="breath-step">
+      <div class="bs-num">1</div>
+      <p>Close eyes. One hand on belly, one on heart.</p>
+    </div>
+    <div class="breath-step">
+      <div class="bs-num">2</div>
+      <p>Inhale through the nose for 4 counts.</p>
+    </div>
+    <div class="breath-step">
+      <div class="bs-num">3</div>
+      <p>Hold for 2.</p>
+    </div>
+    <div class="breath-step">
+      <div class="bs-num">4</div>
+      <p>Exhale through the mouth for 6 to 8 with a soft sigh.</p>
+    </div>
+    <div class="breath-step">
+      <div class="bs-num">5</div>
+      <p>Repeat 3 to 5 rounds, saying softly: "In this moment, I choose to stay. I choose presence."</p>
+    </div>
+    <p style="margin-top: 16px;">Invite them to notice sensations in the body — warmth, tightness, vibration — without trying to change them. This teaches emotional safety and co-regulation.</p>
+  </div>
+
+  <!-- Meditation Script -->
+  <div class="content-card">
+    <span class="section-label">Facilitator Script</span>
+    <h2>Meditation for Presence</h2>
+    <p style="margin-bottom: 20px;">You can guide this live or record it for clients. Read slowly, with real pauses between lines.</p>
+    <div class="tinted-card" style="font-family: 'Playfair Display', serif; font-size: 0.98rem; color: #5c2318; line-height: 2; font-style: italic;">
+      <p style="margin-bottom: 0;">"Close your eyes. One hand on your heart, one on your belly.</p>
+      <p style="margin-bottom: 0;">Inhale slowly through your nose, feeling your belly rise. Exhale softly through your mouth with a sigh.</p>
+      <p style="margin-bottom: 0;">Let the story fall away.</p>
+      <p style="margin-bottom: 0;">Focus only on the emotion that's present. Feel it, without naming or judging.</p>
+      <p style="margin-bottom: 0;">Whisper to yourself: I am safe to feel. I am safe to stay.</p>
+      <p style="margin-bottom: 0;">Bring awareness to the one who is witnessing, the calm, steady presence beneath all movement. This is you. This is your power.</p>
+      <p style="margin-bottom: 0;">Breathe here for a few moments. Let whatever is ready to move, move.</p>
+      <p>You have just broken the cycle, not through resistance, but through presence."</p>
+    </div>
+    <div class="insight-box" style="margin-top: 20px;">
+      <span class="insight-label">Facilitator Tip</span>
+      <p>Slow down, lower your voice, and leave real pauses between the lines. Your steady body tells theirs it is safe to stay.</p>
+    </div>
+  </div>
+
+  <!-- Blame Observation Practice -->
+  <div class="content-card">
+    <span class="section-label">Practice</span>
+    <h2>Observing Shame and Blame Triggers</h2>
+    <p>Blame is often a shield for shame. Shame says "I am wrong." Blame says "You are wrong." Both prevent authentic connection. Help clients become the observer of their reactions with compassion.</p>
+
+    <div class="observe-step" style="margin-top: 20px;">
+      <span class="observe-label">Step One: Breathe and Return to the Body</span>
+      <p>Close eyes, take three slow breaths. Place a hand on the heart. Feel what is present without judgement.</p>
+    </div>
+    <div class="observe-step">
+      <span class="observe-label">Step Two: Ask Awareness Questions</span>
+      <p>What emotion am I truly feeling beneath this blame? Who or what am I protecting myself from? Does this remind me of an earlier wound or pattern? Am I trying to discharge pain rather than hold it?</p>
+    </div>
+    <div class="observe-step">
+      <span class="observe-label">Step Three: Write It Down</span>
+      <p>Invite journaling directly after a session or at home. Encourage free writing to bypass the analytical mind.</p>
+    </div>
+    <div class="observe-step">
+      <span class="observe-label">Step Four: Anchor with Breath</span>
+      <p>Place a hand on the body and affirm: "I am safe to feel. I am safe to see."</p>
+    </div>
+    <p style="margin-top: 16px;">Each time they repeat this process, they weaken the link between reaction and protection, restoring coherence between mind, body, and emotion.</p>
+  </div>
+
+  <!-- When a Client Stays in Blame -->
+  <div class="content-card">
+    <span class="section-label">When It Gets Difficult</span>
+    <h2>When a Client Stays in Blame</h2>
+    <p>Sometimes a client returns to the story again and again. This is not resistance. It is protection. Blame once served a purpose. It helped them survive emotionally, and it keeps them from feeling the grief, fear, or unworthiness beneath.</p>
+
+    <h3 style="margin-top: 20px; margin-bottom: 12px;">What It Can Look Like</h3>
+    <div class="blame-box">
+      <span class="blame-label">Signs</span>
+      <p>Retelling the same story, or "if only they would" and "they should." Anger that rises quickly, or a need for you to agree they are right. The other side of blame: "it's all my fault" and self-punishment. Going flat or heavy when asked to feel it.</p>
+    </div>
+
+    <h3 style="margin-top: 22px; margin-bottom: 12px;">What You Can Do</h3>
+    <div class="hold-block">
+      <div class="hold-row"><div class="hold-dot"></div><p><strong>Validate first.</strong> "It's okay to feel this anger."</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p><strong>Bring them to the present moment.</strong> Slow down and ask, "What is here, right now?"</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p><strong>Move from story to sensation.</strong> "What sensation is underneath this?" Then: "Stay here. Feel. Breathe."</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Ask for the first thing that comes into their mind and never shame what comes up.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Separate the behaviour from the being. Hold compassion and accountability at the same time.</p></div>
+    </div>
+
+    <div class="tinted-card" style="margin-top: 10px;">
+      <p>Responsibility is not excusing. It does not mean what happened was okay, or that they must forgive or stay connected. It means they choose how they meet it now. And it is never about taking the blame for harm that was done to them.</p>
+    </div>
+
+    <div class="insight-box" style="margin-top: 16px;">
+      <span class="insight-label">The Rescuer Trap</span>
+      <p>Notice if you feel the pull to take sides, fix, or give advice. Model accountability through presence, not advice. If a client's story involves abuse or ongoing harm, refer them on to appropriate professional support.</p>
+    </div>
+  </div>
+
+  <!-- Facilitator Integration -->
+  <div class="content-card">
+    <span class="section-label">Signs of Progress</span>
+    <h2>Facilitator Integration</h2>
+    <p>As clients integrate self-responsibility, you will notice shifts in how they speak and move through the work.</p>
+    <div style="margin-top: 16px;">
+      <div class="integration-item"><div class="int-dot"></div><p>Language shifts from "they did" to "I notice."</p></div>
+      <div class="integration-item"><div class="int-dot"></div><p>Increased ability to regulate after triggers.</p></div>
+      <div class="integration-item"><div class="int-dot"></div><p>Greater compassion for self and others.</p></div>
+      <div class="integration-item"><div class="int-dot"></div><p>Awareness of repeating patterns without judgment.</p></div>
+      <div class="integration-item"><div class="int-dot"></div><p>Taking action aligned with truth rather than fear.</p></div>
+    </div>
+    <div class="tinted-card" style="margin-top: 20px;">
+      <p>Guiding clients from blame to self-responsibility is sacred work. It asks us to embody the same principles we teach: compassion, awareness, and accountability. In doing so, we help others step out of the story of pain and into the truth of love.</p>
+    </div>
+  </div>
+
+  <!-- Script Bank -->
+  <div class="content-card">
+    <span class="section-label">Script Bank</span>
+    <h2>What to Say</h2>
+    <p>For the moments when a client blames, defends, or feels the weight of shame. These are starting points, not lines to recite. Let your own voice, warmth, and pace shape them.</p>
+
+    <div class="tinted-card" style="margin: 20px 0;">
+      <p style="margin-bottom: 8px;"><strong>Three things to always hold:</strong></p>
+      <p style="margin-bottom: 6px;">Bring them back to the present moment. Ask: "What is here, right now?"</p>
+      <p style="margin-bottom: 6px;">Write, draw, or say the first thing that comes. No editing, no waiting for it to make sense.</p>
+      <p>Never shame what comes up. It is not logical, and it does not need to be.</p>
+    </div>
+
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"It's all their fault."</div>
+      <span class="script-you">You can say</span>
+      <div class="script-response">It's okay to feel this anger. Let's stay curious about what's beneath it. Notice what happens in your body when you tell that story.</div>
+    </div>
+
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"Why should I let them off the hook?"</div>
+      <span class="script-you">You can say</span>
+      <div class="script-response">Responsibility isn't letting anyone off the hook. It's choosing how you meet this now. You can hold compassion and accountability at the same time.</div>
+    </div>
+
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"I'm a terrible person."</div>
+      <span class="script-you">You can say</span>
+      <div class="script-response">There's no shame in what you're feeling. What part of you feels unsafe to hold this feeling? Place a hand on your heart and breathe.</div>
+    </div>
+
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"You don't understand what they did."</div>
+      <span class="script-you">You can say</span>
+      <div class="script-response">I hear that it was painful. I'm not asking you to excuse it. I'm asking what this moment brings up inside your body.</div>
+    </div>
+
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"I feel empty without the anger."</div>
+      <span class="script-you">You can say</span>
+      <div class="script-response">That's a natural recalibration. Your system is learning to rest in peace instead of drama. Let's breathe and simply notice.</div>
+    </div>
+
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"I don't want to feel this."</div>
+      <span class="script-you">You can say</span>
+      <div class="script-response">You are safe to feel. You are safe to stay. We'll go at your pace, and we can pause any time.</div>
+    </div>
+
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"That doesn't even make sense."</div>
+      <span class="script-you">You can say</span>
+      <div class="script-response">It doesn't need to make sense. Say the first thing that comes into your mind and let it be there without judging it.</div>
+    </div>
+
+    <div class="script-exchange">
+      <span class="script-says">When a client cries or goes quiet</span>
+      <div class="script-client">(Tears or silence)</div>
+      <span class="script-you">You can say</span>
+      <div class="script-response">You're safe. Nothing needs to be fixed. Place a hand on your heart and take one slow breath with me.</div>
+    </div>
+
+    <div class="insight-box" style="margin-top: 20px;">
+      <span class="insight-label">Facilitator Tip</span>
+      <p>Slow down, lower your voice, and return to your own breath before you speak. Your presence is the permission for them to stay.</p>
+    </div>
+  </div>
+
+  <!-- Divider -->
+  <img src="/fl-m6-divider.jpeg" alt="" class="divider-img">
+
+  <!-- Session Sheet -->
+  <div class="session-note-card">
+    <span class="section-label">Session Notes</span>
+    <h2>Blame to Responsibility: Session Sheet</h2>
+    <p style="margin-bottom: 24px; color: #9a7d6e; font-size: 0.88rem;">Notes auto-save to this device. For client confidentiality, do not share this page.</p>
+
+    <div class="note-row">
+      <span class="note-label">Client Initials, Date and Session Number</span>
+      <input type="text" id="sn_header" placeholder="e.g. M.R. · 29 Dec 2026 · Session 6" autocomplete="off">
+    </div>
+
+    <div class="note-row">
+      <span class="note-label">The Trigger or Story</span>
+      <div class="note-hint">In their words</div>
+      <textarea id="sn_trigger" placeholder="What they described..."></textarea>
+    </div>
+
+    <div class="note-row">
+      <span class="note-label">The Emotion Beneath the Blame</span>
+      <div class="note-hint">The grief, fear, or unworthiness underneath</div>
+      <textarea id="sn_emotion" placeholder="What surfaced beneath the story..."></textarea>
+    </div>
+
+    <div class="note-row">
+      <span class="note-label">Where They Feel It in the Body</span>
+      <div class="note-hint">And what I noticed in their breath</div>
+      <textarea id="sn_body" placeholder="Location, quality, breath pattern..."></textarea>
+    </div>
+
+    <div class="note-row">
+      <span class="note-label">Who or What They Were Protecting Themselves From</span>
+      <textarea id="sn_protect" placeholder="The person, belief, or feeling they were guarding against..."></textarea>
+    </div>
+
+    <div class="note-row">
+      <span class="note-label">Signs of Integration I Noticed</span>
+      <div style="margin-bottom: 14px;">
+        <div class="checkin-item"><div class="checkin-box" onclick="this.classList.toggle('checked')"></div><p>Language shifted from "they did" to "I notice."</p></div>
+        <div class="checkin-item"><div class="checkin-box" onclick="this.classList.toggle('checked')"></div><p>They regulated more easily after a trigger.</p></div>
+        <div class="checkin-item"><div class="checkin-box" onclick="this.classList.toggle('checked')"></div><p>Greater compassion for self and others.</p></div>
+        <div class="checkin-item"><div class="checkin-box" onclick="this.classList.toggle('checked')"></div><p>They noticed a repeating pattern without judgment.</p></div>
+        <div class="checkin-item"><div class="checkin-box" onclick="this.classList.toggle('checked')"></div><p>Taking action aligned with truth rather than fear.</p></div>
+      </div>
+    </div>
+
+    <div class="note-row">
+      <span class="note-label">Their New Choice</span>
+      <div class="note-hint">How they want to meet this now</div>
+      <textarea id="sn_choice" placeholder="The intention or commitment they named..."></textarea>
+    </div>
+
+    <div class="note-row">
+      <span class="note-label">What I Want to Reflect Back to Them Next Session</span>
+      <textarea id="sn_next" placeholder="The shift you witnessed, the opening, what to tend to next time..."></textarea>
+    </div>
+
+    <div class="save-hint">All fields auto-save as you type.</div>
+  </div>
+
+  <!-- Facilitator Journal -->
+  <div class="journal-card">
+    <span class="section-label">Your Reflection</span>
+    <h2>Facilitator Journal</h2>
+    <p style="margin-bottom: 28px;">Your own response to blame becomes the ground you hold for others.</p>
+
+    <div class="q-block">
+      <span class="q-label">Reflection One</span>
+      <div class="q-text">How do you personally respond to blame or projection in others? What arises in your body, and what does it tell you about your own unresolved material?</div>
+      <textarea id="j1" placeholder="Write freely..."></textarea>
+      <div class="save-hint">Auto-saved to this device</div>
+    </div>
+
+    <div class="q-block">
+      <span class="q-label">Reflection Two</span>
+      <div class="q-text">Do you unconsciously carry the rescuer or fixer archetype in sessions? Where do you feel the pull to take sides, give advice, or make it better?</div>
+      <textarea id="j2" placeholder="Write freely..."></textarea>
+      <div class="save-hint">Auto-saved to this device</div>
+    </div>
+
+    <div class="q-block">
+      <span class="q-label">Reflection Three</span>
+      <div class="q-text">How can you model accountability through presence rather than advice? What does that look like in practice for you?</div>
+      <textarea id="j3" placeholder="Write freely..."></textarea>
+      <div class="save-hint">Auto-saved to this device</div>
+    </div>
+
+    <div class="q-block">
+      <span class="q-label">Reflection Four</span>
+      <div class="q-text">In your facilitation, where do you see the intersection of love, safety, and truth? When does it feel most alive?</div>
+      <textarea id="j4" placeholder="Write freely..."></textarea>
+      <div class="save-hint">Auto-saved to this device</div>
+    </div>
+  </div>
+
+  <!-- Closing Card -->
+  <div class="closing-card">
+    <span class="section-label">Module Six</span>
+    <h2>When We Stop Running from Responsibility</h2>
+    <p>Guiding clients from blame to self-responsibility is sacred work. It asks us to embody the same principles we teach: compassion, awareness, and accountability.</p>
+    <p>In doing so, we help others step out of the story of pain and into the truth of love. Not love as a concept. Love as a frequency they can feel in their own body.</p>
+    <div class="closing-quote">"When we stop running from responsibility, we meet the part of ourselves that was always waiting to be loved."</div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="bottom-bar">
+    <a href="/fl-module-five" class="nav-link">← Module Five</a>
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    <a href="/fl-module-seven" class="nav-link">Module Seven →</a>
+  </div>
+
+</div>
+
+<script>
+  const PREFIX = 'fl_m6_';
+  const fields = ['sn_header','sn_trigger','sn_emotion','sn_body','sn_protect','sn_choice','sn_next','j1','j2','j3','j4'];
+  fields.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const saved = localStorage.getItem(PREFIX + id);
+    if (saved) el.value = saved;
+    el.addEventListener('input', () => localStorage.setItem(PREFIX + id, el.value));
+  });
+</script>
+</body>
+</html>
