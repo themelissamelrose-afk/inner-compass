@@ -1,799 +1,626 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FL Module Eight: Reprogram and Expand | Foundations of Self</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --cream: #faf5ee;
-    --burgundy: #5c2318;
-    --rose: #c4967a;
-    --brown: #4a3728;
-    --muted: #9a7d6e;
-    --card: #ffffff;
-    --border: #e8ddd0;
-  }
-  body { background: var(--cream); color: var(--brown); font-family: 'Lato', sans-serif; font-weight: 400; line-height: 1.7; }
-  h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FL Module 8 | Reprogram and Expand | Inner Compass</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #faf5ee; font-family: 'Lato', sans-serif; color: #4a3728; }
+    .container { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
 
-  /* Hero */
-  .hero { position: relative; height: 480px; overflow: hidden; }
-  .hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
-  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(92,35,24,0.4) 0%, rgba(92,35,24,0.65) 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; text-align: center; }
-  .hero-label { font-family: 'Lato', sans-serif; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.75); margin-bottom: 0.75rem; }
-  .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); color: #fff; font-weight: 700; line-height: 1.15; margin-bottom: 1rem; }
-  .hero-sub { font-size: 1.05rem; color: rgba(255,255,255,0.88); font-style: italic; max-width: 560px; }
+    .brand { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 10px; }
+    .module-tag { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #9a7d6e; margin-bottom: 18px; }
 
-  /* Layout */
-  .container { max-width: 860px; margin: 0 auto; padding: 0 1.5rem; }
-  .section { padding: 3rem 0; }
-  .section + .section { border-top: 1px solid var(--border); }
+    .cover { margin-bottom: 48px; }
+    .cover-img { width: 100%; height: 320px; object-fit: cover; border-radius: 20px; margin-bottom: 32px; }
+    h1 { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: #5c2318; line-height: 1.25; margin-bottom: 10px; }
+    .subtitle { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #9a7d6e; font-style: italic; margin-bottom: 20px; }
+    .divider { width: 56px; height: 2px; background: #c4967a; margin: 20px 0; }
+    .opening-quote { font-family: 'Playfair Display', serif; font-size: 1.08rem; color: #5c2318; line-height: 1.75; font-style: italic; border-left: 3px solid #c4967a; padding-left: 20px; margin: 24px 0; }
 
-  /* Cards */
-  .card { background: var(--card); border-radius: 12px; padding: 2rem; box-shadow: 0 2px 12px rgba(74,55,40,0.07); margin-bottom: 1.5rem; }
-  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-  @media (max-width: 600px) { .card-grid { grid-template-columns: 1fr; } }
+    .section-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 8px; display: block; }
+    h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #5c2318; margin-bottom: 16px; }
+    h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: #5c2318; margin-bottom: 10px; }
 
-  /* Section headings */
-  .section-label { font-family: 'Lato', sans-serif; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--rose); margin-bottom: 0.5rem; }
-  .section-title { font-size: 1.75rem; color: var(--burgundy); margin-bottom: 1rem; }
-  .section-intro { color: var(--muted); font-size: 1rem; margin-bottom: 1.75rem; max-width: 680px; }
+    .content-card { background: #fff; border-radius: 20px; padding: 32px 36px; box-shadow: 0 4px 28px rgba(92,35,24,0.07); margin-bottom: 28px; }
+    .tinted-card { background: #f9f3eb; border-radius: 16px; padding: 24px 28px; margin: 18px 0; }
 
-  /* Quote block */
-  .quote-block { border-left: 3px solid var(--rose); padding: 1.25rem 1.5rem; background: #fff8f4; border-radius: 0 8px 8px 0; margin: 1.5rem 0; }
-  .quote-block p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.1rem; color: var(--burgundy); line-height: 1.6; }
-  .quote-block cite { display: block; margin-top: 0.6rem; font-family: 'Lato', sans-serif; font-size: 0.82rem; color: var(--muted); font-style: normal; letter-spacing: 0.05em; }
+    p { font-size: 0.96rem; line-height: 1.9; color: #4a3728; margin-bottom: 14px; }
+    p:last-child { margin-bottom: 0; }
 
-  /* Lists */
-  .styled-list { list-style: none; padding: 0; }
-  .styled-list li { padding: 0.55rem 0 0.55rem 1.4rem; position: relative; border-bottom: 1px solid var(--border); font-size: 0.97rem; }
-  .styled-list li:last-child { border-bottom: none; }
-  .styled-list li::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 7px; height: 7px; border-radius: 50%; background: var(--rose); }
+    .insight-box { background: #f9f3eb; border-left: 3px solid #c4967a; border-radius: 0 12px 12px 0; padding: 18px 22px; margin: 20px 0; }
+    .insight-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 8px; display: block; }
+    .insight-box p { font-size: 0.91rem; font-style: italic; }
 
-  /* Steps */
-  .steps { counter-reset: step; }
-  .step { display: flex; gap: 1.25rem; padding: 1.1rem 0; border-bottom: 1px solid var(--border); }
-  .step:last-child { border-bottom: none; }
-  .step-num { counter-increment: step; min-width: 36px; height: 36px; background: var(--burgundy); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
-  .step-num::before { content: counter(step); }
-  .step-body h4 { font-size: 1rem; color: var(--burgundy); margin-bottom: 0.3rem; }
-  .step-body p { font-size: 0.95rem; color: var(--brown); }
+    .hold-block { margin: 18px 0; }
+    .hold-row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; padding: 12px 16px; background: #f9f3eb; border-radius: 10px; }
+    .hold-dot { width: 8px; height: 8px; border-radius: 50%; background: #c4967a; flex-shrink: 0; margin-top: 7px; }
+    .hold-row p { font-size: 0.91rem; margin: 0; }
 
-  /* Script bank */
-  .script { background: var(--card); border-radius: 10px; padding: 1.4rem 1.5rem; margin-bottom: 1rem; border: 1px solid var(--border); }
-  .script-client { font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
-  .script-says { font-style: italic; color: var(--burgundy); font-size: 1rem; margin-bottom: 0.9rem; border-left: 3px solid var(--rose); padding-left: 0.9rem; }
-  .script-response-label { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rose); margin-bottom: 0.3rem; }
-  .script-response { font-size: 0.97rem; color: var(--brown); }
+    .breath-step { background: #fff; border: 1.5px solid #e8ddd3; border-radius: 14px; padding: 16px 20px; margin: 10px 0; display: flex; gap: 14px; align-items: flex-start; }
+    .bs-num { width: 28px; height: 28px; border-radius: 50%; background: #5c2318; color: #faf5ee; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 0.8rem; flex-shrink: 0; margin-top: 2px; }
+    .breath-step p { font-size: 0.93rem; margin: 0; }
 
-  /* Practice box */
-  .practice-box { background: linear-gradient(135deg, #fff8f4 0%, #faf5ee 100%); border: 1px solid #e8d5c8; border-radius: 12px; padding: 1.75rem; margin-bottom: 1.25rem; }
-  .practice-box h4 { color: var(--burgundy); font-size: 1.1rem; margin-bottom: 0.6rem; }
-  .practice-box p { font-size: 0.95rem; color: var(--brown); }
+    .observe-step { background: #f9f3eb; border-radius: 14px; padding: 18px 22px; margin: 10px 0; }
+    .observe-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 6px; display: block; }
+    .observe-step p { font-size: 0.91rem; }
 
-  /* Divider image */
-  .divider-img { width: 100%; height: 300px; object-fit: cover; object-position: center 40%; display: block; }
+    .lang-quote { background: #f9f3eb; border-radius: 12px; padding: 16px 20px; margin: 10px 0; font-family: 'Playfair Display', serif; font-size: 0.98rem; color: #5c2318; font-style: italic; line-height: 1.7; }
 
-  /* Note box */
-  .note-box { background: #fdf6f0; border: 1px solid #e2c9b8; border-radius: 10px; padding: 1.25rem 1.5rem; margin: 1.25rem 0; }
-  .note-box h4 { color: var(--burgundy); font-size: 1rem; margin-bottom: 0.5rem; }
-  .note-box p, .note-box li { font-size: 0.95rem; color: var(--brown); }
+    .script-exchange { background: #fff; border-radius: 14px; padding: 20px 24px; margin: 12px 0; border: 1px solid #e8ddd3; }
+    .script-says { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #9a7d6e; margin-bottom: 6px; display: block; }
+    .script-client { font-family: 'Playfair Display', serif; font-size: 1rem; color: #5c2318; margin-bottom: 12px; font-style: italic; }
+    .script-you { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 6px; display: block; }
+    .script-response { font-size: 0.93rem; line-height: 1.8; color: #4a3728; }
 
-  /* Interactive note sheet */
-  .form-section { background: var(--card); border-radius: 12px; padding: 2rem; box-shadow: 0 2px 12px rgba(74,55,40,0.07); margin-bottom: 1.5rem; }
-  .form-section h3 { font-size: 1.25rem; color: var(--burgundy); margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--border); }
-  .form-row { margin-bottom: 1.25rem; }
-  .form-row label { display: block; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
-  .form-row input[type="text"], .form-row textarea { width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem 1rem; font-family: 'Lato', sans-serif; font-size: 0.95rem; color: var(--brown); background: var(--cream); resize: vertical; }
-  .form-row textarea { min-height: 80px; }
-  .form-row input:focus, .form-row textarea:focus { outline: none; border-color: var(--rose); box-shadow: 0 0 0 3px rgba(196,150,122,0.15); }
-  .checkbox-group { display: flex; flex-direction: column; gap: 0.5rem; }
-  .checkbox-label { display: flex; align-items: flex-start; gap: 0.65rem; cursor: pointer; font-size: 0.95rem; color: var(--brown); }
-  .checkbox-label input { margin-top: 3px; accent-color: var(--burgundy); flex-shrink: 0; }
-  .save-btn { background: var(--burgundy); color: #fff; border: none; border-radius: 8px; padding: 0.75rem 2rem; font-family: 'Lato', sans-serif; font-size: 0.9rem; letter-spacing: 0.08em; cursor: pointer; transition: background 0.2s; }
-  .save-btn:hover { background: #7a2f20; }
-  .save-status { font-size: 0.82rem; color: var(--muted); margin-top: 0.5rem; display: none; }
+    .integration-item { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+    .int-dot { width: 10px; height: 10px; border-radius: 50%; background: #c4967a; flex-shrink: 0; margin-top: 6px; }
+    .integration-item p { font-size: 0.93rem; margin: 0; }
 
-  /* Journal */
-  .journal-prompt { background: var(--card); border-radius: 10px; padding: 1.4rem 1.5rem; margin-bottom: 1rem; border-left: 4px solid var(--rose); }
-  .journal-prompt p { font-size: 0.97rem; color: var(--brown); margin-bottom: 0.75rem; font-style: italic; }
-  .journal-prompt textarea { width: 100%; border: 1px solid var(--border); border-radius: 6px; padding: 0.65rem 0.9rem; font-family: 'Lato', sans-serif; font-size: 0.93rem; color: var(--brown); background: var(--cream); min-height: 90px; resize: vertical; }
-  .journal-prompt textarea:focus { outline: none; border-color: var(--rose); box-shadow: 0 0 0 3px rgba(196,150,122,0.15); }
+    .divider-img { width: 100%; height: 200px; object-fit: cover; border-radius: 16px; margin: 32px 0; }
 
-  /* Capacity grid */
-  .signal-card { background: var(--card); border-radius: 10px; padding: 1.3rem 1.5rem; border-top: 4px solid var(--rose); margin-bottom: 1rem; }
-  .signal-card h4 { color: var(--burgundy); font-size: 1rem; margin-bottom: 0.4rem; }
-  .signal-card p { font-size: 0.95rem; color: var(--brown); }
-</style>
+    .session-note-card { background: #fff; border-radius: 20px; padding: 36px; box-shadow: 0 4px 28px rgba(92,35,24,0.07); margin-bottom: 28px; }
+    .note-row { margin-bottom: 24px; }
+    .note-row:last-child { margin-bottom: 0; }
+    .note-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 6px; display: block; }
+    .note-hint { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: #5c2318; margin-bottom: 10px; font-style: italic; }
+    .note-row input[type="text"] { width: 100%; border: 1.5px solid #e8ddd3; border-radius: 10px; padding: 12px 16px; font-family: 'Lato', sans-serif; font-size: 0.93rem; color: #4a3728; background: #fdf9f5; transition: border-color 0.2s; }
+    .note-row input[type="text"]:focus { outline: none; border-color: #c4967a; background: #fff; }
+    textarea { width: 100%; min-height: 110px; border: 1.5px solid #e8ddd3; border-radius: 12px; padding: 16px; font-family: 'Lato', sans-serif; font-size: 0.93rem; line-height: 1.75; color: #4a3728; background: #fdf9f5; resize: vertical; transition: border-color 0.2s; }
+    textarea:focus { outline: none; border-color: #c4967a; background: #fff; }
+    .save-hint { font-size: 0.75rem; color: #9a7d6e; margin-top: 6px; }
+
+    .checkin-item { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+    .checkin-box { width: 20px; height: 20px; border: 1.5px solid #c4967a; border-radius: 4px; flex-shrink: 0; margin-top: 2px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
+    .checkin-box.checked { background: #c4967a; }
+    .checkin-box.checked::after { content: '✓'; color: #fff; font-size: 12px; line-height: 1; }
+    .checkin-item p { font-size: 0.93rem; line-height: 1.7; }
+
+    .journal-card { background: #fff; border-radius: 20px; padding: 36px; box-shadow: 0 4px 28px rgba(92,35,24,0.07); margin-bottom: 28px; }
+    .q-block { margin-bottom: 32px; }
+    .q-block:last-child { margin-bottom: 0; }
+    .q-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #c4967a; margin-bottom: 8px; display: block; }
+    .q-text { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: #5c2318; line-height: 1.6; margin-bottom: 12px; }
+
+    .closing-card { background: #5c2318; border-radius: 20px; padding: 40px 36px; color: #faf5ee; margin-bottom: 28px; }
+    .closing-card .section-label { color: #c4967a; }
+    .closing-card h2 { color: #fff; }
+    .closing-card p { color: #e8d8cc; }
+    .closing-quote { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #fff; font-style: italic; line-height: 1.75; margin-top: 20px; border-top: 1px solid rgba(196,150,122,0.3); padding-top: 20px; }
+
+    .bottom-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 48px; flex-wrap: wrap; gap: 14px; }
+    .print-btn { background: none; border: 1.5px solid #c4967a; color: #5c2318; border-radius: 30px; padding: 11px 26px; font-family: 'Lato', sans-serif; font-size: 0.85rem; letter-spacing: 0.05em; cursor: pointer; transition: all 0.2s; }
+    .print-btn:hover { background: #c4967a; color: #fff; }
+    .nav-link { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: #c4967a; text-decoration: none; }
+    .nav-link:hover { color: #5c2318; }
+
+    @media print {
+      body { background: #fff; }
+      .bottom-bar, textarea { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
 </head>
 <body>
-
-<!-- Hero -->
-<div class="hero">
-  <img src="/fl-m8-cover.jpeg" alt="Reprogram and Expand">
-  <div class="hero-overlay">
-    <div class="hero-label">Foundations of Self &bull; Facilitator Lens &bull; Module Eight</div>
-    <h1>Reprogram and Expand</h1>
-    <p class="hero-sub">Healing is not only about what we release -- it is also about what we are now safe to let in</p>
-  </div>
-</div>
-
 <div class="container">
 
-  <!-- Opening -->
-  <div class="section">
-    <div class="section-label">The Turn</div>
-    <div class="section-title">From Releasing to Receiving</div>
-    <p style="font-size:1.05rem;color:var(--brown);margin-bottom:1.5rem;">By this point your clients have seen their patterns, learned to observe their mind, met the belief beneath it, come home to their body and begun to regulate their nervous system. They have done a great deal of releasing. Now the work turns -- from what we let go of, to what we are now safe to let in.</p>
-    <div class="quote-block">
+  <div class="brand">Inner Compass · Melissa Melrose</div>
+  <div class="module-tag">Foundations of Self · Facilitator Lens · Module Eight</div>
+
+  <!-- Cover -->
+  <div class="cover">
+    <img src="/fl-m8-cover.jpeg" alt="" class="cover-img">
+    <h1>Reprogram and Expand</h1>
+    <div class="subtitle">The Facilitator Lens</div>
+    <div class="divider"></div>
+    <div class="opening-quote">
+      "Healing is not only about what we release -- it is also about what we are now safe to let in."
+    </div>
+  </div>
+
+  <!-- The Turn -->
+  <div class="content-card">
+    <span class="section-label">The Turn</span>
+    <h2>From Releasing to Receiving</h2>
+    <p>By this point your clients have seen their patterns, learned to observe their mind, met the belief beneath it, come home to their body and begun to regulate their nervous system. They have done a great deal of releasing. Now the work turns -- from what we let go of, to what we are now safe to let in.</p>
+    <p>This is where we wake up her imagination and her ability to dream, and open her heart to let good in. As facilitators, our role is to hold the space where receiving can be practised slowly.</p>
+    <div class="tinted-card">
+      <p>Her body can only hold what it has learned is safe. We are not asking her to believe something new -- we are giving her body small, repeated tastes of her future self until it stops treating them as a threat.</p>
+    </div>
+    <div class="insight-box" style="margin-top: 10px;">
+      <span class="insight-label">Remember</span>
       <p>"Your body can only hold what it has learned is safe."</p>
     </div>
-    <p style="font-size:1rem;color:var(--brown);">This is where we wake up her imagination and her ability to dream, and open her heart to let good in. As facilitators, our role is to hold the space where receiving can be practised slowly. We are not asking her to believe something new -- we are giving her body small, repeated tastes of her future self until it stops treating them as a threat.</p>
   </div>
 
   <!-- Why Receiving is Hard -->
-  <div class="section">
-    <div class="section-label">The Foundation</div>
-    <div class="section-title">Why Receiving Is Hard</div>
-    <p class="section-intro">You cannot step into a version of yourself that your body has never felt. Her mind can imagine her, but her nervous system only trusts what it has felt before.</p>
-    <div class="card">
-      <p style="font-size:1rem;color:var(--brown);margin-bottom:1.25rem;">This is <strong>capacity</strong> -- how much good the body can hold without bracing against it. When capacity is small, good things pass straight through her or she unconsciously sabotages them. When it is built gently, they can stay.</p>
-      <h4 style="color:var(--burgundy);margin-bottom:0.9rem;">What Low Capacity Can Look Like</h4>
-      <ul class="styled-list">
-        <li>Deflecting compliments, or turning the attention back to you</li>
-        <li>Restlessness, a busy mind or a sudden need to fix something when things feel good</li>
-        <li>Waiting for the other shoe to drop</li>
-        <li>Guilt for feeling happy while others are struggling</li>
-        <li>Tears, a tight chest or numbness when someone is kind to her</li>
-      </ul>
-      <div class="note-box" style="margin-top:1.25rem;">
-        <p>None of this is resistance, and none of it is logical. It is the body protecting her from what it does not yet know is safe.</p>
-      </div>
+  <div class="content-card">
+    <span class="section-label">The Foundation</span>
+    <h2>Why Receiving Is Hard</h2>
+    <p>You cannot step into a version of yourself that your body has never felt. Her mind can imagine her, but her nervous system only trusts what it has felt before. This is <strong>capacity</strong> -- how much good the body can hold without bracing against it.</p>
+
+    <h3 style="margin-top: 20px; margin-bottom: 14px;">What Low Capacity Can Look Like</h3>
+    <div class="hold-block">
+      <div class="hold-row"><div class="hold-dot"></div><p>Deflecting compliments, or turning the attention back to you.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Restlessness, a busy mind or a sudden need to fix something when things feel good.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Waiting for the other shoe to drop.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Guilt for feeling happy while others are struggling.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Tears, a tight chest or numbness when someone is kind to her.</p></div>
     </div>
-    <div class="quote-block">
+    <div class="insight-box">
+      <span class="insight-label">Always Remember</span>
+      <p>None of this is resistance, and none of it is logical. It is the body protecting her from what it does not yet know is safe.</p>
+    </div>
+    <div class="insight-box">
+      <span class="insight-label">Core Truth</span>
       <p>"Most of us are not blocked from receiving -- we simply do not yet believe we are allowed."</p>
     </div>
   </div>
 
   <!-- Building Capacity -->
-  <div class="section">
-    <div class="section-label">Facilitator Lens</div>
-    <div class="section-title">Building Capacity Slowly</div>
-    <p class="section-intro">Every practice in this module is training for expansion, and it works through repetition and safety, never through force. Your pacing is the container that makes it possible.</p>
-    <div class="card-grid">
-      <div class="practice-box">
-        <h4>Small Doses</h4>
-        <p>A few moments of feeling is plenty. Stay with a pleasant sensation for as long as it feels safe, then let her return to the breath.</p>
-      </div>
-      <div class="practice-box">
-        <h4>Follow the Body</h4>
-        <p>When you see bracing -- a held breath, a nervous laugh or a change of subject -- she has reached her edge for today.</p>
-      </div>
-      <div class="practice-box">
-        <h4>Come Back to Now</h4>
-        <p>"What is here, right now?" Ask for the first thing that comes into her mind, and never shame what comes up.</p>
-      </div>
-      <div class="practice-box">
-        <h4>Repeat, Do Not Rush</h4>
-        <p>The practices are daily on purpose. Consistency teaches the nervous system what one big moment cannot.</p>
-      </div>
+  <div class="content-card">
+    <span class="section-label">Facilitator Lens</span>
+    <h2>Building Capacity Slowly</h2>
+    <p>Every practice in this module is training for expansion, and it works through repetition and safety, never through force. Your pacing is the container that makes it possible.</p>
+
+    <h3 style="margin-top: 20px; margin-bottom: 14px;">How to Pace It</h3>
+    <div class="hold-block">
+      <div class="hold-row"><div class="hold-dot"></div><p><strong>Small doses.</strong> A few moments of feeling is plenty. Stay with a pleasant sensation for as long as it feels safe, then let her return to the breath.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p><strong>Follow the body.</strong> When you see bracing -- a held breath, a nervous laugh or a change of subject -- she has reached her edge for today.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p><strong>Come back to now.</strong> "What is here, right now?" Ask for the first thing that comes into her mind, and never shame what comes up.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p><strong>Repeat, do not rush.</strong> The practices are daily on purpose. Consistency teaches the nervous system what one big moment cannot.</p></div>
     </div>
-    <div class="card">
-      <h4 style="color:var(--burgundy);margin-bottom:1rem;">What You Can Say</h4>
-      <ul class="styled-list">
-        <li>"You don't have to feel all of it. Just a little more than yesterday."</li>
-        <li>"Notice what happens in your body as the good feeling arrives."</li>
-        <li>"That makes sense. It's new, and new can feel unsafe."</li>
-      </ul>
-      <p style="margin-top:1rem;font-size:0.95rem;color:var(--muted);">She is learning that her nervous system can hold joy, love and peace. The aim is not a peak experience -- it is a body that slowly stops bracing.</p>
+
+    <h3 style="margin-top: 22px; margin-bottom: 12px;">What You Can Say</h3>
+    <div class="lang-quote">"You don't have to feel all of it. Just a little more than yesterday."</div>
+    <div class="lang-quote">"Notice what happens in your body as the good feeling arrives."</div>
+    <div class="lang-quote">"That makes sense. It's new, and new can feel unsafe."</div>
+
+    <div class="tinted-card" style="margin-top: 10px;">
+      <p>She is learning that her nervous system can hold joy, love and peace. The aim is not a peak experience -- it is a body that slowly stops bracing.</p>
     </div>
   </div>
 
   <!-- Gratitude Activation -->
-  <div class="section">
-    <div class="section-label">Practice One</div>
-    <div class="section-title">Facilitating the Gratitude Activation</div>
-    <p class="section-intro">Gratitude does not change what is in front of us -- it changes how we see it, and it moves the nervous system from survival towards expansion. Practised daily, it brings the heart and mind into coherence.</p>
-    <div class="card">
-      <div class="steps">
-        <div class="step">
-          <div class="step-num"></div>
-          <div class="step-body">
-            <h4>Part 1: Reframe the Challenge</h4>
-            <p>She lists one to three things that have hurt her or felt hard to forgive, then writes "I'm grateful this happened because it taught me..." and lets the lesson rise from the heart, not the mind.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num"></div>
-          <div class="step-body">
-            <h4>Part 2: Activate the Frequency</h4>
-            <p>She writes three things she is deeply grateful for today, pausing after each one to close her eyes, breathe into the feeling and let it rise in her chest. She smiles gently as she reads them aloud.</p>
-          </div>
-        </div>
-      </div>
+  <div class="content-card">
+    <span class="section-label">Practice One</span>
+    <h2>Facilitating the Gratitude Activation</h2>
+    <p>Gratitude does not change what is in front of us -- it changes how we see it, and it moves the nervous system from survival towards expansion. Practised daily, it brings the heart and mind into coherence.</p>
+
+    <div class="observe-step" style="margin-top: 20px;">
+      <span class="observe-label">Part One: Reframe the Challenge</span>
+      <p>She lists one to three things that have hurt her or felt hard to forgive, then writes "I'm grateful this happened because it taught me..." and lets the lesson rise from the heart, not the mind.</p>
     </div>
-    <div class="note-box">
-      <h4>Facilitator Notes</h4>
-      <ul class="styled-list" style="margin-top:0.5rem;">
-        <li><strong>Never force gratitude.</strong> If she is not ready to be grateful for what happened, honour it: "You don't have to be grateful that it happened. What did it teach you, or who did it help you become?"</li>
-        <li><strong>Keep it present.</strong> If Part 1 opens grief, stop writing, put a hand on her heart and take a slow breath together before going further.</li>
-        <li><strong>Small is powerful.</strong> Clean water, a kind message, the breath in her lungs. Even the smallest moments become portals to expansion.</li>
-      </ul>
+    <div class="observe-step">
+      <span class="observe-label">Part Two: Activate the Frequency</span>
+      <p>She writes three things she is deeply grateful for today, pausing after each one to close her eyes, breathe into the feeling and let it rise in her chest. She smiles gently as she reads them aloud.</p>
     </div>
-    <div class="card" style="margin-top:1.25rem;">
-      <h4 style="color:var(--burgundy);margin-bottom:1rem;">What You Can Say</h4>
-      <ul class="styled-list">
-        <li>"Pause after that one. Let it land in your chest."</li>
-        <li>"Where do you feel that gratitude in your body?"</li>
-      </ul>
+
+    <h3 style="margin-top: 22px; margin-bottom: 12px;">Facilitator Notes</h3>
+    <div class="hold-block">
+      <div class="hold-row"><div class="hold-dot"></div><p><strong>Never force gratitude.</strong> If she is not ready, honour it: "You don't have to be grateful that it happened. What did it teach you, or who did it help you become?"</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p><strong>Keep it present.</strong> If Part 1 opens grief, stop writing, put a hand on her heart and take a slow breath together before going further.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p><strong>Small is powerful.</strong> Clean water, a kind message, the breath in her lungs. Even the smallest moments become portals to expansion.</p></div>
     </div>
+
+    <div class="lang-quote">"Pause after that one. Let it land in your chest."</div>
+    <div class="lang-quote">"Where do you feel that gratitude in your body?"</div>
   </div>
 
   <!-- Future Self Journaling -->
-  <div class="section">
-    <div class="section-label">Practice Two</div>
-    <div class="section-title">Facilitating Future Self Journaling</div>
-    <p class="section-intro">Her subconscious replays old beliefs until they are replaced. Journaling as her future self trains the mind and body to believe in a new version of her, and to act in line with that identity. Inspired by The Holistic Psychologist.</p>
-    <div class="card">
-      <h4 style="color:var(--burgundy);margin-bottom:1rem;">How to Guide It</h4>
-      <ul class="styled-list">
-        <li>She chooses a pattern, belief or emotional reaction she is ready to release</li>
-        <li>She decides who she is becoming instead</li>
-        <li>She answers the prompts daily -- mornings are best, before distractions begin</li>
-        <li>One line or many. It is about consistency, not perfection</li>
-      </ul>
+  <div class="content-card">
+    <span class="section-label">Practice Two</span>
+    <h2>Facilitating Future Self Journaling</h2>
+    <p>Her subconscious replays old beliefs until they are replaced. Journaling as her future self trains the mind and body to believe in a new version of her, and to act in line with that identity. Inspired by The Holistic Psychologist.</p>
+
+    <h3 style="margin-top: 20px; margin-bottom: 12px;">How to Guide It</h3>
+    <div class="hold-block">
+      <div class="hold-row"><div class="hold-dot"></div><p>She chooses a pattern, belief or emotional reaction she is ready to release.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>She decides who she is becoming instead.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>She answers the prompts daily -- mornings are best, before distractions begin.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>One line or many. It is about consistency, not perfection.</p></div>
     </div>
-    <div class="card" style="margin-top:1.25rem;">
-      <h4 style="color:var(--burgundy);margin-bottom:1.2rem;">The Prompts -- and What Each One Does</h4>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num"></div>
-          <div class="step-body">
-            <h4>Today I am practising...</h4>
-            <p>Names the new behaviour, in the present tense, so the body starts to rehearse it.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num"></div>
-          <div class="step-body">
-            <h4>I am grateful for...</h4>
-            <p>Anchors the expansion in the heart before the mind starts to doubt.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num"></div>
-          <div class="step-body">
-            <h4>Today I am...</h4>
-            <p>Speaks from the identity she is stepping into, rather than the one she is leaving.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num"></div>
-          <div class="step-body">
-            <h4>Change in this area allows me to feel...</h4>
-            <p>Connects the change to a felt state, which is what the nervous system actually trusts.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num"></div>
-          <div class="step-body">
-            <h4>Today I will practise...</h4>
-            <p>Turns the intention into one small action she can keep.</p>
-          </div>
-        </div>
-      </div>
+
+    <h3 style="margin-top: 22px; margin-bottom: 12px;">The Prompts -- and What Each One Does</h3>
+    <div class="observe-step">
+      <span class="observe-label">Today I am practising...</span>
+      <p>Names the new behaviour, in the present tense, so the body starts to rehearse it.</p>
     </div>
-    <div class="note-box" style="margin-top:1rem;">
-      <p>If she says "I do not know who she is yet," that is welcome. Ask: "If she were here today, what would she do first?" and let her write the first thing that comes. Every time she shows up for herself she builds trust, and every repetition brings her future self closer to now.</p>
+    <div class="observe-step">
+      <span class="observe-label">I am grateful for...</span>
+      <p>Anchors the expansion in the heart before the mind starts to doubt.</p>
+    </div>
+    <div class="observe-step">
+      <span class="observe-label">Today I am...</span>
+      <p>Speaks from the identity she is stepping into, rather than the one she is leaving.</p>
+    </div>
+    <div class="observe-step">
+      <span class="observe-label">Change in this area allows me to feel...</span>
+      <p>Connects the change to a felt state, which is what the nervous system actually trusts.</p>
+    </div>
+    <div class="observe-step">
+      <span class="observe-label">Today I will practise...</span>
+      <p>Turns the intention into one small action she can keep.</p>
+    </div>
+
+    <div class="insight-box" style="margin-top: 10px;">
+      <span class="insight-label">If She Says "I Don't Know Who She Is Yet"</span>
+      <p>That is welcome. Ask: "If she were here today, what would she do first?" and let her write the first thing that comes. Every repetition brings her future self closer to now.</p>
     </div>
   </div>
 
   <!-- Divider image -->
-  <img src="/fl-m8-divider.jpeg" alt="Gratitude and expansion" class="divider-img">
+  <img src="/fl-m8-divider.jpeg" alt="" class="divider-img">
 
   <!-- 22x11 Rewiring -->
-  <div class="section">
-    <div class="section-label">Practice Three</div>
-    <div class="section-title">Facilitating the 22x11 Rewiring Method</div>
-    <p class="section-intro">A writing process that challenges limiting beliefs while gently introducing new ones her subconscious can actually accept. It differs from affirmations because it starts with safety and curiosity.</p>
-    <div class="quote-block">
-      <p>"I am wealthy" creates inner resistance when she feels broke, whereas "I'm open to feeling supported financially" begins the shift.</p>
+  <div class="content-card">
+    <span class="section-label">Practice Three</span>
+    <h2>The 22x11 Rewiring Method</h2>
+    <p>A writing process that challenges limiting beliefs while gently introducing new ones her subconscious can actually accept. It differs from affirmations because it starts with safety and curiosity -- "I am wealthy" creates inner resistance when she feels broke, whereas "I'm open to feeling supported financially" begins the shift.</p>
+
+    <h3 style="margin-top: 20px; margin-bottom: 12px;">Helping Her Choose the Belief</h3>
+    <div class="hold-block">
+      <div class="hold-row"><div class="hold-dot"></div><p>Slightly challenging, but not completely unbelievable.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Written as openness or willingness: "I am open to trusting life." / "I am willing to receive love with ease."</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Hers, in her own words. If it doesn't make her chest soften even a little, adjust it.</p></div>
     </div>
-    <div class="card">
-      <h4 style="color:var(--burgundy);margin-bottom:1rem;">Helping Her Choose the Belief</h4>
-      <ul class="styled-list">
-        <li>Slightly challenging, but not completely unbelievable</li>
-        <li>Written as openness or willingness: "I am open to trusting life." / "I am willing to receive love with ease." / "I let go of what no longer supports me."</li>
-        <li>Hers, in her own words. If it doesn't make her chest soften even a little, adjust it</li>
-      </ul>
+
+    <h3 style="margin-top: 22px; margin-bottom: 12px;">The Method</h3>
+    <div class="hold-block">
+      <div class="hold-row"><div class="hold-dot"></div><p>She writes the belief out 22 times in a notebook, every day for 11 days.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>After each line, she immediately writes her gut level response beneath it, without filtering.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Example: Line: "I am willing to feel peace." Response: "But I never have."</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>She keeps the process sacred and starts fresh if she is interrupted.</p></div>
     </div>
-    <div class="card" style="margin-top:1.25rem;">
-      <h4 style="color:var(--burgundy);margin-bottom:1rem;">The Method</h4>
-      <ul class="styled-list">
-        <li>She writes the belief out 22 times in a notebook, every day for 11 days</li>
-        <li>After each line, she immediately writes her gut level response beneath it, without filtering</li>
-        <li>Example -- Line: "I am willing to feel peace." Response: "But I never have."</li>
-        <li>She keeps the process sacred and starts fresh if she is interrupted</li>
-      </ul>
-      <div class="note-box" style="margin-top:1rem;">
-        <p>Check in partway through. Resistance can get loud in the middle days, and clients often want to stop. Normalise it: "That means it's working. Your system is showing you what's in the way." By day 11 she may notice more spaciousness, a softer inner dialogue or spontaneous new actions.</p>
-      </div>
+
+    <div class="insight-box">
+      <span class="insight-label">Check In Partway Through</span>
+      <p>Resistance can get loud in the middle days, and clients often want to stop. Normalise it: "That means it's working. Your system is showing you what's in the way." By day 11 she may notice more spaciousness, a softer inner dialogue or spontaneous new actions.</p>
     </div>
   </div>
 
   <!-- Meeting Gut Level Responses -->
-  <div class="section">
-    <div class="section-label">In the Room</div>
-    <div class="section-title">Meeting the Gut Level Responses</div>
-    <p class="section-intro">The responses she writes are her subconscious revealing what is in the way. This is shadow work through the lens of reprogramming -- her job is simply to witness them with compassion, so yours is to model that.</p>
-    <div class="note-box">
-      <p>Never argue with a response, correct it or try to make it nicer.</p>
+  <div class="content-card">
+    <span class="section-label">In the Room</span>
+    <h2>Meeting the Gut Level Responses</h2>
+    <p>The responses she writes are her subconscious revealing what is in the way. This is shadow work through the lens of reprogramming -- her job is simply to witness them with compassion, so yours is to model that. Never argue with a response, correct it or try to make it nicer.</p>
+
+    <div class="observe-step" style="margin-top: 20px;">
+      <span class="observe-label">Doubt: "But I never have."</span>
+      <p>"Of course, that's how it's been. Let's just notice it with kindness."</p>
     </div>
-    <div class="card" style="margin-top:1.25rem;">
-      <div class="steps">
-        <div class="step">
-          <div class="step-num"></div>
-          <div class="step-body">
-            <h4>Doubt: "But I never have."</h4>
-            <p>Say: "Of course, that's how it's been. Let's just notice it with kindness."</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num"></div>
-          <div class="step-body">
-            <h4>An old voice (a parent's or teacher's words)</h4>
-            <p>Ask: "Whose voice does that sound like?" and let her name it without arguing back.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num"></div>
-          <div class="step-body">
-            <h4>Grief or anger</h4>
-            <p>Slow down. Hand on heart, one long exhale. "It's okay to feel this anger." "Nothing needs to be fixed."</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num"></div>
-          <div class="step-body">
-            <h4>Numbness or nothing</h4>
-            <p>That is a response too. "Where is the nothing in your body?"</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num"></div>
-          <div class="step-body">
-            <h4>Support or softness</h4>
-            <p>"What does that feel like? Stay with it for one breath."</p>
-          </div>
-        </div>
-      </div>
-      <div class="quote-block" style="margin-top:1.25rem;">
-        <p>"The response is not the problem. The response is the doorway."</p>
-      </div>
+    <div class="observe-step">
+      <span class="observe-label">An old voice (a parent's or teacher's words)</span>
+      <p>"Whose voice does that sound like?" Let her name it without arguing back.</p>
+    </div>
+    <div class="observe-step">
+      <span class="observe-label">Grief or anger</span>
+      <p>Slow down. Hand on heart, one long exhale. "It's okay to feel this anger." "Nothing needs to be fixed."</p>
+    </div>
+    <div class="observe-step">
+      <span class="observe-label">Numbness or nothing</span>
+      <p>That is a response too. "Where is the nothing in your body?"</p>
+    </div>
+    <div class="observe-step">
+      <span class="observe-label">Support or softness</span>
+      <p>"What does that feel like? Stay with it for one breath."</p>
+    </div>
+
+    <div class="insight-box" style="margin-top: 10px;">
+      <span class="insight-label">Core Truth</span>
+      <p>"The response is not the problem. The response is the doorway."</p>
     </div>
   </div>
 
   <!-- Receiving Breath Practice -->
-  <div class="section">
-    <div class="section-label">The Closing Practice</div>
-    <div class="section-title">The Receiving Breath Practice</div>
-    <p class="section-intro">We cannot think our way into expansion -- we have to feel it, breathe it and live it. This practice helps her regulate, return to the now and anchor the energy of receiving.</p>
-    <div class="card">
-      <div class="steps">
-        <div class="step">
-          <div class="step-num"></div>
-          <div class="step-body">
-            <h4>Settle</h4>
-            <p>Sit or lie somewhere quiet and comfortable.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num"></div>
-          <div class="step-body">
-            <h4>Place the hands</h4>
-            <p>One hand on the heart, one on the belly.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num"></div>
-          <div class="step-body">
-            <h4>Breathe</h4>
-            <p>In through the nose for a count of 4, hold for 2, and exhale through the mouth for 8 -- like releasing resistance.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num"></div>
-          <div class="step-body">
-            <h4>Silently repeat</h4>
-            <p>"I am safe to receive. I am safe to expand."</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num"></div>
-          <div class="step-body">
-            <h4>Soften and stay</h4>
-            <p>Imagine the body softening, the chest opening, the heart receiving. Stay with it for 5 to 10 minutes, or until she feels a shift.</p>
-          </div>
-        </div>
-      </div>
+  <div class="content-card">
+    <span class="section-label">The Daily Anchor</span>
+    <h2>The Receiving Breath Practice</h2>
+    <p>We cannot think our way into expansion -- we have to feel it, breathe it and live it. This practice helps her regulate, return to the now and anchor the energy of receiving.</p>
+
+    <div class="breath-step" style="margin-top: 16px;">
+      <div class="bs-num">1</div>
+      <p>Sit or lie somewhere quiet and comfortable.</p>
     </div>
-    <div class="card-grid" style="margin-top:1.25rem;">
-      <div class="practice-box">
-        <h4>Your Role</h4>
-        <p>Guide it slowly and let the long exhale lead. Hold the energy of witnessing rather than directing. Notice softening, tears, sighs or laughter as signs of release.</p>
-      </div>
-      <div class="practice-box">
-        <h4>Adjust for Comfort</h4>
-        <p>If she feels dizzy, anxious or breathless, shorten the hold or let her return to natural breathing. The breath should feel safe, never forced.</p>
-      </div>
+    <div class="breath-step">
+      <div class="bs-num">2</div>
+      <p>One hand on the heart, one on the belly.</p>
+    </div>
+    <div class="breath-step">
+      <div class="bs-num">3</div>
+      <p>Breathe in through the nose for a count of 4, hold for 2, and exhale through the mouth for 8 -- like releasing resistance.</p>
+    </div>
+    <div class="breath-step">
+      <div class="bs-num">4</div>
+      <p>Silently repeat: "I am safe to receive. I am safe to expand."</p>
+    </div>
+    <div class="breath-step">
+      <div class="bs-num">5</div>
+      <p>Imagine the body softening, the chest opening, the heart receiving. Stay for 5 to 10 minutes, or until she feels a shift.</p>
+    </div>
+
+    <div class="tinted-card" style="margin-top: 10px;">
+      <p style="margin-bottom: 8px;"><strong>Your role:</strong> Guide it slowly and let the long exhale lead. Notice softening, tears, sighs or laughter as signs of release.</p>
+      <p><strong>Adjust for comfort:</strong> If she feels dizzy or breathless, shorten the hold or return to natural breathing. The breath should feel safe, never forced.</p>
     </div>
   </div>
 
-  <!-- When Receiving Brings Up Grief or Sabotage -->
-  <div class="section">
-    <div class="section-label">When It Gets Hard</div>
-    <div class="section-title">When Receiving Brings Up Grief or Sabotage</div>
-    <p class="section-intro">As capacity grows, some clients will feel worse before they feel better. Good feelings can open the grief that was waiting underneath them, and sometimes she will pull away from what she is building without knowing why.</p>
-    <div class="card">
-      <h4 style="color:var(--burgundy);margin-bottom:1rem;">What It Can Look Like</h4>
-      <ul class="styled-list">
-        <li>Tears when something good arrives, or a sudden wave of tiredness</li>
-        <li>Skipping the practice just as it begins to work</li>
-        <li>Picking a fight, cancelling, or finding a reason it won't last</li>
-        <li>"Who am I to want this?" or guilt about leaving others behind</li>
-      </ul>
+  <!-- When Receiving Brings Up Grief -->
+  <div class="content-card">
+    <span class="section-label">When It Gets Hard</span>
+    <h2>When Receiving Brings Up Grief or Sabotage</h2>
+    <p>As capacity grows, some clients will feel worse before they feel better. Good feelings can open the grief that was waiting underneath them, and sometimes she will pull away from what she is building without knowing why.</p>
+
+    <h3 style="margin-top: 20px; margin-bottom: 12px;">What It Can Look Like</h3>
+    <div class="hold-block">
+      <div class="hold-row"><div class="hold-dot"></div><p>Tears when something good arrives, or a sudden wave of tiredness.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Skipping the practice just as it begins to work.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Picking a fight, cancelling, or finding a reason it won't last.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>"Who am I to want this?" or guilt about leaving others behind.</p></div>
     </div>
-    <div class="card" style="margin-top:1.25rem;">
-      <h4 style="color:var(--burgundy);margin-bottom:1rem;">What You Can Say</h4>
-      <ul class="styled-list">
-        <li>"This makes sense. Your body is learning that good is safe, and that takes a moment."</li>
-        <li>"You don't have to earn this. What would change if you were already worthy of it?"</li>
-        <li>"Notice the pull to pull away. Can you breathe instead?"</li>
-      </ul>
+
+    <h3 style="margin-top: 22px; margin-bottom: 12px;">What You Can Say</h3>
+    <div class="lang-quote">"This makes sense. Your body is learning that good is safe, and that takes a moment."</div>
+    <div class="lang-quote">"You don't have to earn this. What would change if you were already worthy of it?"</div>
+    <div class="lang-quote">"Notice the pull to pull away. Can you breathe instead?"</div>
+
+    <div class="insight-box" style="margin-top: 10px;">
+      <span class="insight-label">The Bridge to Inner Child Work</span>
+      <p>This module is not the end. It makes space inside, and that space is where she can receive her truth. Often the grief that surfaces here belongs to the younger parts of her, and it is the doorway into the inner child work that follows.</p>
     </div>
-    <div class="note-box" style="margin-top:1rem;">
-      <h4>The Bridge to Inner Child Work</h4>
-      <p>This module is not the end. It makes space inside, and that space is where she can receive her truth. Often the grief that surfaces here belongs to the younger parts of her, and it is the doorway into the inner child work that follows. Meet it with the same softness, and let her know it is welcome.</p>
-    </div>
-    <div class="note-box" style="margin-top:1rem;">
-      <h4>When to Pause</h4>
+    <div class="insight-box">
+      <span class="insight-label">When to Pause</span>
       <p>If she freezes, dissociates or is overwhelmed, ground her before anything else. If what rises is beyond what you are trained to hold, refer her on to appropriate professional support.</p>
     </div>
   </div>
 
   <!-- When a Client Can't Receive -->
-  <div class="section">
-    <div class="section-label">Handling Guide</div>
-    <div class="section-title">When a Client Cannot Receive</div>
-    <p class="section-intro">For the moments when good feelings are met with bracing, doubt or a quick change of subject. This is not resistance, and it is not ingratitude.</p>
-    <div class="card">
-      <h4 style="color:var(--burgundy);margin-bottom:1rem;">What You Can Do</h4>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num"></div>
-          <div class="step-body">
-            <h4>Slow down and shrink it</h4>
-            <p>A few moments of feeling is plenty. "Just a little more than yesterday."</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num"></div>
-          <div class="step-body">
-            <h4>Name what you notice, without assumption</h4>
-            <p>"I notice your breath just paused. What is here, right now?"</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num"></div>
-          <div class="step-body">
-            <h4>Ask for the first thing that comes</h4>
-            <p>Ask for the first thing that comes into her mind, and never shame what comes up. It isn't logical, and it doesn't need to be.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num"></div>
-          <div class="step-body">
-            <h4>Return to the breath</h4>
-            <p>A hand on her heart and a long exhale tell the body it is safe.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num"></div>
-          <div class="step-body">
-            <h4>Soften the belief</h4>
-            <p>"I am worthy" becomes "I am open to feeling worthy."</p>
-          </div>
-        </div>
-      </div>
-      <div class="note-box" style="margin-top:1rem;">
-        <h4>Watch the Rescue</h4>
-        <p>You may feel the pull to reassure her or hand her the good feeling. Resist it. Receiving is something her body learns for itself, with you steady beside her.</p>
-      </div>
+  <div class="content-card">
+    <span class="section-label">Handling Guide</span>
+    <h2>When a Client Cannot Receive</h2>
+    <p>For the moments when good feelings are met with bracing, doubt or a quick change of subject. This is not resistance and it is not ingratitude -- her body can only hold what it has learned is safe.</p>
+
+    <h3 style="margin-top: 20px; margin-bottom: 14px;">What You Can Do</h3>
+    <div class="hold-block">
+      <div class="hold-row"><div class="hold-dot"></div><p><strong>Slow down and shrink it.</strong> A few moments of feeling is plenty. "Just a little more than yesterday."</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p><strong>Name what you notice, without assumption.</strong> "I notice your breath just paused. What is here, right now?"</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p><strong>Ask for the first thing that comes.</strong> Never shame what comes up. It isn't logical, and it doesn't need to be.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p><strong>Return to the breath.</strong> A hand on her heart and a long exhale tell the body it is safe.</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p><strong>Soften the belief.</strong> "I am worthy" becomes "I am open to feeling worthy."</p></div>
+    </div>
+
+    <div class="insight-box">
+      <span class="insight-label">Watch the Rescue</span>
+      <p>You may feel the pull to reassure her or hand her the good feeling. Resist it. Receiving is something her body learns for itself, with you steady beside her.</p>
     </div>
   </div>
 
   <!-- Script Bank -->
-  <div class="section">
-    <div class="section-label">Script Bank</div>
-    <div class="section-title">What to Say in Module Eight</div>
-    <p class="section-intro">For the moments when a client struggles to receive, doubts her future self, or wants to stop. These are starting points, not lines to recite. Always leave a pause after you speak.</p>
-    <p style="font-size:0.9rem;color:var(--muted);margin-bottom:1.5rem;font-style:italic;">Three things to always hold: bring her back to the present moment; ask for the first thing that comes (no editing); never shame what comes up.</p>
+  <div class="content-card">
+    <span class="section-label">Script Bank</span>
+    <h2>What to Say in Module Eight</h2>
+    <p>For the moments when a client struggles to receive, doubts her future self, or wants to stop. These are starting points, not lines to recite. Always leave a pause after you speak.</p>
 
-    <div class="script">
-      <div class="script-client">Client says</div>
-      <div class="script-says">"I don't deserve this."</div>
-      <div class="script-response-label">You can say</div>
+    <div class="tinted-card" style="margin: 20px 0;">
+      <p style="margin-bottom: 8px;"><strong>Three things to always hold:</strong></p>
+      <p style="margin-bottom: 6px;">Bring her back to the present moment. Ask: "What is here, right now?"</p>
+      <p style="margin-bottom: 6px;">Write, draw, or say the first thing that comes. No editing, no waiting for it to make sense.</p>
+      <p>Never shame what comes up. It is not logical, and it does not need to be.</p>
+    </div>
+
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"I don't deserve this."</div>
+      <span class="script-you">You can say</span>
       <div class="script-response">That makes sense -- it's an old belief speaking. You don't have to earn this. What would change if you were already worthy of it?</div>
     </div>
 
-    <div class="script">
-      <div class="script-client">Client says</div>
-      <div class="script-says">"It feels too good. Something's going to go wrong."</div>
-      <div class="script-response-label">You can say</div>
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"It feels too good. Something's going to go wrong."</div>
+      <span class="script-you">You can say</span>
       <div class="script-response">Of course your body is bracing -- good is new. Let's take a breath and stay with just a little of it.</div>
     </div>
 
-    <div class="script">
-      <div class="script-client">Client says</div>
-      <div class="script-says">"I feel guilty for being happy."</div>
-      <div class="script-response-label">You can say</div>
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"I feel guilty for being happy."</div>
+      <span class="script-you">You can say</span>
       <div class="script-response">That makes sense. You're allowed to feel good, and it doesn't take anything away from anyone. Where do you feel that guilt in your body?</div>
     </div>
 
-    <div class="script">
-      <div class="script-client">Client says</div>
-      <div class="script-says">"I don't know who my future self is."</div>
-      <div class="script-response-label">You can say</div>
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"I don't know who my future self is."</div>
+      <span class="script-you">You can say</span>
       <div class="script-response">That's welcome. If she were here today, what would she do first? Write the first thing that comes.</div>
     </div>
 
-    <div class="script">
-      <div class="script-client">Client says</div>
-      <div class="script-says">"The affirmation feels like a lie."</div>
-      <div class="script-response-label">You can say</div>
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"The affirmation feels like a lie."</div>
+      <span class="script-you">You can say</span>
       <div class="script-response">Then let's soften it. Try "I'm open to feeling it." And write down what your gut says in response, without filtering.</div>
     </div>
 
-    <div class="script">
-      <div class="script-client">Client says</div>
-      <div class="script-says">"I want to stop the 22x11. It's too much."</div>
-      <div class="script-response-label">You can say</div>
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"I want to stop the 22x11. It's too much."</div>
+      <span class="script-you">You can say</span>
       <div class="script-response">That means it's working. Your system is showing you what's in the way. Can we shorten it for today and come back to your breath?</div>
     </div>
 
-    <div class="script">
-      <div class="script-client">Client says</div>
-      <div class="script-says">"I feel nothing."</div>
-      <div class="script-response-label">You can say</div>
+    <div class="script-exchange">
+      <span class="script-says">When a client says</span>
+      <div class="script-client">"I feel nothing."</div>
+      <span class="script-you">You can say</span>
       <div class="script-response">Nothing is a response too. Where is the nothing in your body? Stay with it for one breath.</div>
     </div>
 
-    <div class="script">
-      <div class="script-client">Client cries when something kind is said</div>
-      <div class="script-says">(non-verbal)</div>
-      <div class="script-response-label">You can say</div>
+    <div class="script-exchange">
+      <span class="script-says">When a client cries when something kind is said</span>
+      <div class="script-client">(non-verbal)</div>
+      <span class="script-you">You can say</span>
       <div class="script-response">You're safe. It's okay to feel this. Place a hand on your heart -- nothing needs to be fixed.</div>
+    </div>
+
+    <div class="insight-box" style="margin-top: 20px;">
+      <span class="insight-label">Facilitator Tip</span>
+      <p>Let her set the pace and keep your own breath long and slow. Your steadiness shows her nervous system that good can be held safely.</p>
     </div>
   </div>
 
-  <!-- Integration -->
-  <div class="section">
-    <div class="section-label">Integration</div>
-    <div class="section-title">Signs of Expansion</div>
-    <p class="section-intro">You are not looking for a dramatic transformation. Expansion is quiet, and it is usually visible in the small ways she meets her own life.</p>
-    <div class="card">
-      <h4 style="color:var(--burgundy);margin-bottom:1rem;">What You Might Notice -- and May Want to Reflect Back</h4>
-      <ul class="styled-list">
-        <li>She receives a compliment, or help, and lets it land</li>
-        <li>She can feel something good for longer without bracing against it</li>
-        <li>Her inner dialogue sounds softer and more like a friend</li>
-        <li>She rests without needing to earn it</li>
-        <li>She asks for what she needs, out loud</li>
-        <li>She speaks about the future with curiosity rather than dread</li>
-        <li>She meets a trigger, and comes back to herself sooner</li>
-      </ul>
-    </div>
-    <div class="quote-block" style="margin-top:1.5rem;">
-      <p>Honour her courage. Each uncomfortable truth she faced, each breath she stayed with, and each new choice to love rather than abandon herself has built the foundation for this next chapter. This is not the end -- it is the beginning of receiving life with open arms and a regulated nervous system that knows how to hold it.</p>
+  <!-- Signs of Expansion -->
+  <div class="content-card">
+    <span class="section-label">Signs of Progress</span>
+    <h2>Signs of Expansion</h2>
+    <p>You are not looking for a dramatic transformation. Expansion is quiet, and it is usually visible in the small ways she meets her own life.</p>
+    <div style="margin-top: 16px;">
+      <div class="integration-item"><div class="int-dot"></div><p>She receives a compliment, or help, and lets it land.</p></div>
+      <div class="integration-item"><div class="int-dot"></div><p>She can feel something good for longer without bracing against it.</p></div>
+      <div class="integration-item"><div class="int-dot"></div><p>Her inner dialogue sounds softer and more like a friend.</p></div>
+      <div class="integration-item"><div class="int-dot"></div><p>She rests without needing to earn it.</p></div>
+      <div class="integration-item"><div class="int-dot"></div><p>She asks for what she needs, out loud.</p></div>
+      <div class="integration-item"><div class="int-dot"></div><p>She speaks about the future with curiosity rather than dread.</p></div>
+      <div class="integration-item"><div class="int-dot"></div><p>She meets a trigger, and comes back to herself sooner.</p></div>
     </div>
   </div>
 
   <!-- Facilitator Self-Inquiry -->
-  <div class="section">
-    <div class="section-label">Facilitator Reflection</div>
-    <div class="section-title">Your Own Receiving</div>
-    <p class="section-intro">Many of us who hold space for others are practised givers, and receiving can be the very thing we have not yet learned. These questions are for your own integration.</p>
-    <div class="card">
-      <ul class="styled-list">
-        <li>How easily do I receive -- in my work, my relationships and my own rest? Where do I brace?</li>
-        <li>What am I now open to receive that once felt unsafe?</li>
-        <li>Who is my future self, and what is one small way I can practise her today?</li>
-      </ul>
+  <div class="content-card">
+    <span class="section-label">Your Own Receiving</span>
+    <h2>Facilitator Reflection</h2>
+    <p>Many of us who hold space for others are practised givers, and receiving can be the very thing we have not yet learned. These questions are for your own integration.</p>
+    <div class="hold-block" style="margin-top: 16px;">
+      <div class="hold-row"><div class="hold-dot"></div><p>How easily do I receive -- in my work, my relationships and my own rest? Where do I brace?</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>What am I now open to receive that once felt unsafe?</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>Who is my future self, and what is one small way I can practise her today?</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>When a client is close to the edge of what she can receive, what do I notice in my own body?</p></div>
+      <div class="hold-row"><div class="hold-dot"></div><p>What practices help me clear what I have held, and fill myself back up after deep sessions?</p></div>
     </div>
   </div>
 
-  <!-- Holding the Ending -->
-  <div class="section">
-    <div class="section-label">Facilitator Reflection</div>
-    <div class="section-title">Holding the Ending</div>
-    <div class="card">
-      <ul class="styled-list">
-        <li>When a client is close to the edge of what she can receive, what do I notice in my own body, and how do I stay steady?</li>
-        <li>Do I ever rush to the good feeling, or to the gift, before she has felt seen? What helps me slow down?</li>
-        <li>How do I make it safe for a client to dream again, and what did dreaming mean in my own life?</li>
-        <li>What do I want each client to feel as she completes Foundations of Self?</li>
-        <li>What practices help me clear what I have held, and fill myself back up after deep sessions?</li>
-      </ul>
+  <!-- Session Note Sheet -->
+  <div class="session-note-card">
+    <span class="section-label">Session Notes</span>
+    <h2>Reprogram and Expand: Session Sheet</h2>
+    <p style="margin-bottom: 24px; color: #9a7d6e; font-size: 0.88rem;">Notes auto-save to this device. For client confidentiality, do not share this page.</p>
+
+    <div class="note-row">
+      <span class="note-label">Client Initials, Date and Session Number</span>
+      <input type="text" id="sn_header" placeholder="e.g. M.R. · 31 Dec 2026 · Session 8" autocomplete="off">
+    </div>
+
+    <div class="note-row">
+      <span class="note-label">Her 22x11 Belief (and Which Day She Is On)</span>
+      <div class="note-hint">In her own words</div>
+      <textarea id="sn_belief" placeholder="e.g. 'I am willing to receive love with ease' -- Day 4"></textarea>
+    </div>
+
+    <div class="note-row">
+      <span class="note-label">The Gut Level Responses That Came Up</span>
+      <textarea id="sn_responses" placeholder="What did her subconscious reveal?"></textarea>
+    </div>
+
+    <div class="note-row">
+      <span class="note-label">Where She Braced, and What I Noticed in Her Breath</span>
+      <textarea id="sn_bracing" placeholder="Body signals, breath changes, moments of pulling away..."></textarea>
+    </div>
+
+    <div class="note-row">
+      <span class="note-label">Her Future Self, in Her Own Words</span>
+      <textarea id="sn_future" placeholder="How does she describe who she is becoming?"></textarea>
+    </div>
+
+    <div class="note-row">
+      <span class="note-label">Signs of Expansion I Noticed</span>
+      <div style="margin-bottom: 14px;">
+        <div class="checkin-item"><div class="checkin-box" onclick="this.classList.toggle('checked')"></div><p>She received kindness, or a good feeling, and let it land.</p></div>
+        <div class="checkin-item"><div class="checkin-box" onclick="this.classList.toggle('checked')"></div><p>She stayed with a pleasant sensation for longer without bracing.</p></div>
+        <div class="checkin-item"><div class="checkin-box" onclick="this.classList.toggle('checked')"></div><p>Her inner dialogue sounded softer.</p></div>
+        <div class="checkin-item"><div class="checkin-box" onclick="this.classList.toggle('checked')"></div><p>She rested without needing to earn it.</p></div>
+        <div class="checkin-item"><div class="checkin-box" onclick="this.classList.toggle('checked')"></div><p>She asked for what she needs, out loud.</p></div>
+        <div class="checkin-item"><div class="checkin-box" onclick="this.classList.toggle('checked')"></div><p>She came back to herself sooner after a trigger.</p></div>
+      </div>
+    </div>
+
+    <div class="note-row">
+      <span class="note-label">Her New Way of Showing Up This Week</span>
+      <textarea id="sn_new_way" placeholder="What commitment or intention did she name?"></textarea>
+    </div>
+
+    <div class="note-row">
+      <span class="note-label">What I Want to Reflect Back to Her Next Session</span>
+      <textarea id="sn_next" placeholder="Themes, openings, or threads to follow..."></textarea>
+    </div>
+
+    <div class="save-hint">All fields auto-save as you type.</div>
+  </div>
+
+  <!-- Facilitator Journal -->
+  <div class="journal-card">
+    <span class="section-label">Your Reflection</span>
+    <h2>Facilitator Journal</h2>
+    <p style="margin-bottom: 28px;">Your own capacity to receive becomes the ceiling for your clients. These questions are for you.</p>
+
+    <div class="q-block">
+      <span class="q-label">Reflection One</span>
+      <div class="q-text">How easily did you receive today -- the client's trust, the depth of the work, your own tiredness? Where did you notice yourself bracing?</div>
+      <textarea id="j1" placeholder="Write freely..."></textarea>
+      <div class="save-hint">Auto-saved to this device</div>
+    </div>
+
+    <div class="q-block">
+      <span class="q-label">Reflection Two</span>
+      <div class="q-text">Who is your future self, and what is one small way you practised her today?</div>
+      <textarea id="j2" placeholder="Write freely..."></textarea>
+      <div class="save-hint">Auto-saved to this device</div>
+    </div>
+
+    <div class="q-block">
+      <span class="q-label">Reflection Three</span>
+      <div class="q-text">What do you want each client to feel as she completes Foundations of Self? And what does that reveal about what you most want for yourself?</div>
+      <textarea id="j3" placeholder="Write freely..."></textarea>
+      <div class="save-hint">Auto-saved to this device</div>
+    </div>
+
+    <div class="q-block">
+      <span class="q-label">Reflection Four</span>
+      <div class="q-text">What practices help you clear what you have held in this work, and fill yourself back up after deep sessions?</div>
+      <textarea id="j4" placeholder="Write freely..."></textarea>
+      <div class="save-hint">Auto-saved to this device</div>
     </div>
   </div>
 
-  <!-- Interactive Session Note Sheet -->
-  <div class="section">
-    <div class="section-label">Interactive Tool</div>
-    <div class="section-title">Session Note Sheet</div>
-    <p class="section-intro">Use this during or after session. Notes save automatically to this device.</p>
-
-    <div class="form-section">
-      <h3>Session Details</h3>
-      <div class="card-grid">
-        <div class="form-row">
-          <label>Client Initials</label>
-          <input type="text" id="fl8_initials" placeholder="e.g. J.S." oninput="fl8Save()">
-        </div>
-        <div class="form-row">
-          <label>Date</label>
-          <input type="text" id="fl8_date" placeholder="dd/mm/yyyy" oninput="fl8Save()">
-        </div>
-        <div class="form-row">
-          <label>Session Number</label>
-          <input type="text" id="fl8_session_num" placeholder="e.g. 8" oninput="fl8Save()">
-        </div>
-      </div>
-    </div>
-
-    <div class="form-section">
-      <h3>Reprogramming Work</h3>
-      <div class="form-row">
-        <label>Her 22x11 belief (and which day she is on)</label>
-        <textarea id="fl8_belief" placeholder="e.g. 'I am willing to receive love with ease' -- Day 4" oninput="fl8Save()"></textarea>
-      </div>
-      <div class="form-row">
-        <label>The gut level responses that came up</label>
-        <textarea id="fl8_responses" placeholder="What did her subconscious reveal?" oninput="fl8Save()"></textarea>
-      </div>
-      <div class="form-row">
-        <label>Where she braced, and what I noticed in her breath</label>
-        <textarea id="fl8_bracing" placeholder="Note any body signals, breath changes, or moments of pulling away..." oninput="fl8Save()"></textarea>
-      </div>
-      <div class="form-row">
-        <label>Her future self, in her own words</label>
-        <textarea id="fl8_future_self" placeholder="How does she describe who she is becoming?" oninput="fl8Save()"></textarea>
-      </div>
-    </div>
-
-    <div class="form-section">
-      <h3>Signs of Expansion I Noticed</h3>
-      <div class="checkbox-group">
-        <label class="checkbox-label"><input type="checkbox" id="fl8_received" onchange="fl8Save()"> She received kindness, or a good feeling, and let it land</label>
-        <label class="checkbox-label"><input type="checkbox" id="fl8_stayed" onchange="fl8Save()"> She stayed with a pleasant sensation for longer without bracing</label>
-        <label class="checkbox-label"><input type="checkbox" id="fl8_softer" onchange="fl8Save()"> Her inner dialogue sounded softer</label>
-        <label class="checkbox-label"><input type="checkbox" id="fl8_rested" onchange="fl8Save()"> She rested without needing to earn it</label>
-        <label class="checkbox-label"><input type="checkbox" id="fl8_asked" onchange="fl8Save()"> She asked for what she needs, out loud</label>
-        <label class="checkbox-label"><input type="checkbox" id="fl8_returned" onchange="fl8Save()"> She came back to herself sooner after a trigger</label>
-      </div>
-    </div>
-
-    <div class="form-section">
-      <h3>Closing Notes</h3>
-      <div class="form-row">
-        <label>Her new way of showing up this week</label>
-        <textarea id="fl8_new_way" placeholder="What commitment or intention did she name?" oninput="fl8Save()"></textarea>
-      </div>
-      <div class="form-row">
-        <label>What I want to reflect back to her next session</label>
-        <textarea id="fl8_next_session" placeholder="Themes, openings, or threads to follow..." oninput="fl8Save()"></textarea>
-      </div>
-      <button class="save-btn" onclick="fl8SaveManual()">Save Notes</button>
-      <div class="save-status" id="fl8_save_status">Notes saved.</div>
-    </div>
+  <!-- Closing Card -->
+  <div class="closing-card">
+    <span class="section-label">Module Eight</span>
+    <h2>Her Healing Made Space for Her Becoming</h2>
+    <p>Honour her courage. Each uncomfortable truth she faced, each breath she stayed with, and each new choice to love rather than abandon herself has built the foundation for this next chapter.</p>
+    <p>The journey was never meant to be linear, and she can return to these practices as often as she needs. This is not the end -- it is the beginning of receiving life with open arms and a regulated nervous system that knows how to hold it.</p>
+    <div class="closing-quote">"Feel a little more each day than you did the day before."</div>
   </div>
 
-  <!-- Journal -->
-  <div class="section">
-    <div class="section-label">Facilitator Journal</div>
-    <div class="section-title">Your Reflection After Session</div>
-
-    <div class="journal-prompt">
-      <p>How easily did you receive today -- the client's trust, the depth of the work, your own tiredness? Where did you notice yourself bracing?</p>
-      <textarea id="fl8_j1" placeholder="Your reflection..." oninput="fl8Save()"></textarea>
-    </div>
-    <div class="journal-prompt">
-      <p>Who is your future self, and what is one small way you practised her today?</p>
-      <textarea id="fl8_j2" placeholder="Your reflection..." oninput="fl8Save()"></textarea>
-    </div>
-    <div class="journal-prompt">
-      <p>What do you want each client to feel as she completes Foundations of Self? And what does that reveal about what you most want for yourself?</p>
-      <textarea id="fl8_j3" placeholder="Your reflection..." oninput="fl8Save()"></textarea>
-    </div>
+  <!-- Bottom Bar -->
+  <div class="bottom-bar">
+    <a href="/fl-module-seven" class="nav-link">← Module Seven</a>
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    <span></span>
   </div>
 
-</div><!-- /container -->
+</div>
 
 <script>
-const FL8_KEY = 'fl_m8_notes';
-
-function fl8GetData() {
-  return {
-    initials: document.getElementById('fl8_initials').value,
-    date: document.getElementById('fl8_date').value,
-    session_num: document.getElementById('fl8_session_num').value,
-    belief: document.getElementById('fl8_belief').value,
-    responses: document.getElementById('fl8_responses').value,
-    bracing: document.getElementById('fl8_bracing').value,
-    future_self: document.getElementById('fl8_future_self').value,
-    received: document.getElementById('fl8_received').checked,
-    stayed: document.getElementById('fl8_stayed').checked,
-    softer: document.getElementById('fl8_softer').checked,
-    rested: document.getElementById('fl8_rested').checked,
-    asked: document.getElementById('fl8_asked').checked,
-    returned: document.getElementById('fl8_returned').checked,
-    new_way: document.getElementById('fl8_new_way').value,
-    next_session: document.getElementById('fl8_next_session').value,
-    j1: document.getElementById('fl8_j1').value,
-    j2: document.getElementById('fl8_j2').value,
-    j3: document.getElementById('fl8_j3').value,
-  };
-}
-
-function fl8SetData(d) {
-  if (!d) return;
-  if (d.initials !== undefined) document.getElementById('fl8_initials').value = d.initials;
-  if (d.date !== undefined) document.getElementById('fl8_date').value = d.date;
-  if (d.session_num !== undefined) document.getElementById('fl8_session_num').value = d.session_num;
-  if (d.belief !== undefined) document.getElementById('fl8_belief').value = d.belief;
-  if (d.responses !== undefined) document.getElementById('fl8_responses').value = d.responses;
-  if (d.bracing !== undefined) document.getElementById('fl8_bracing').value = d.bracing;
-  if (d.future_self !== undefined) document.getElementById('fl8_future_self').value = d.future_self;
-  if (d.received !== undefined) document.getElementById('fl8_received').checked = d.received;
-  if (d.stayed !== undefined) document.getElementById('fl8_stayed').checked = d.stayed;
-  if (d.softer !== undefined) document.getElementById('fl8_softer').checked = d.softer;
-  if (d.rested !== undefined) document.getElementById('fl8_rested').checked = d.rested;
-  if (d.asked !== undefined) document.getElementById('fl8_asked').checked = d.asked;
-  if (d.returned !== undefined) document.getElementById('fl8_returned').checked = d.returned;
-  if (d.new_way !== undefined) document.getElementById('fl8_new_way').value = d.new_way;
-  if (d.next_session !== undefined) document.getElementById('fl8_next_session').value = d.next_session;
-  if (d.j1 !== undefined) document.getElementById('fl8_j1').value = d.j1;
-  if (d.j2 !== undefined) document.getElementById('fl8_j2').value = d.j2;
-  if (d.j3 !== undefined) document.getElementById('fl8_j3').value = d.j3;
-}
-
-let fl8Timer = null;
-function fl8Save() {
-  clearTimeout(fl8Timer);
-  fl8Timer = setTimeout(() => {
-    localStorage.setItem(FL8_KEY, JSON.stringify(fl8GetData()));
-  }, 600);
-}
-
-function fl8SaveManual() {
-  localStorage.setItem(FL8_KEY, JSON.stringify(fl8GetData()));
-  const s = document.getElementById('fl8_save_status');
-  s.style.display = 'block';
-  s.textContent = 'Notes saved at ' + new Date().toLocaleTimeString();
-  setTimeout(() => { s.style.display = 'none'; }, 3000);
-}
-
-window.addEventListener('DOMContentLoaded', () => {
-  try {
-    const saved = JSON.parse(localStorage.getItem(FL8_KEY));
-    fl8SetData(saved);
-  } catch(e) {}
-});
+  const PREFIX = 'fl_m8_';
+  const fields = ['sn_header','sn_belief','sn_responses','sn_bracing','sn_future','sn_new_way','sn_next','j1','j2','j3','j4'];
+  fields.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const saved = localStorage.getItem(PREFIX + id);
+    if (saved) el.value = saved;
+    el.addEventListener('input', () => localStorage.setItem(PREFIX + id, el.value));
+  });
 </script>
 </body>
 </html>
